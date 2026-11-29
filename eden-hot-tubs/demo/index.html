@@ -385,7 +385,7 @@ footer a:hover{color:#fff}
       <a class="btn btn-gold" href="#showrooms">Book a wet test</a>
       <a class="btn btn-line" href="#finder">Find your hot tub</a>
     </div>
-    <button class="watch" type="button" id="watchFilm" data-yt="kVOhL_MKl1U"><span class="c"><svg viewBox="0 0 16 16"><path d="M4 2l10 6-10 6z"/></svg></span>Watch the Jacuzzi® film</button>
+    <button class="watch" type="button" id="watchFilm" data-src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F906533345096703%2F&amp;show_text=false&amp;autoplay=true&amp;width=1100"><span class="c"><svg viewBox="0 0 16 16"><path d="M4 2l10 6-10 6z"/></svg></span>Take the showroom tour</button>
     <div class="brands">
       <img src="https://www.edenhottubs.co.uk/app/uploads/2025/06/Jacuzzi_Logo.png" alt="Jacuzzi" width="120" height="26">
       <img src="https://www.edenhottubs.co.uk/app/uploads/2025/06/Sun-and-Soul-Logo.png" alt="Sun and Soul" width="75" height="26">
@@ -595,7 +595,7 @@ footer a:hover{color:#fff}
   <a class="p" href="#showrooms"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Book a visit</a>
 </nav>
 
-<div class="film" id="film" role="dialog" aria-modal="true" aria-label="Jacuzzi film" hidden>
+<div class="film" id="film" role="dialog" aria-modal="true" aria-label="Eden Hot Tubs Cornwall showroom tour" hidden>
   <button class="x" type="button" aria-label="Close film">&times;</button>
   <div class="box"></div>
 </div>
@@ -740,13 +740,15 @@ document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
   setTimeout(()=>{if(!hero.classList.contains("playing"))document.documentElement.classList.remove("hero-video")},6000);
 })();
 
-/* ---------- film lightbox (only loads YouTube when asked) ---------- */
+/* ---------- showroom tour lightbox (Eden's own Facebook film, only loads when asked) ---------- */
 (()=>{
   const b=document.getElementById("watchFilm"),m=document.getElementById("film");if(!b||!m)return;
   const box=m.querySelector(".box"),x=m.querySelector(".x");
   const close=()=>{m.classList.remove("open");m.hidden=true;box.innerHTML="";b.focus()};
   b.addEventListener("click",()=>{
-    box.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${b.dataset.yt}?autoplay=1&rel=0&modestbranding=1&playsinline=1" title="Jacuzzi film" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+    const fr=document.createElement("iframe");fr.src=b.dataset.src;fr.title="Eden Hot Tubs Cornwall showroom tour";
+    fr.allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share; fullscreen";fr.allowFullscreen=true;
+    box.innerHTML="";box.appendChild(fr);
     m.hidden=false;m.classList.add("open");x.focus();
   });
   x.addEventListener("click",close);
