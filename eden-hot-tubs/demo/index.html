@@ -87,28 +87,101 @@ nav.main a:hover{opacity:1;border-color:var(--gold)}
 @media (max-width:900px){.trust ul{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:480px){.trust ul{grid-template-columns:1fr 1fr;gap:16px}.trust li{font-size:13px}.trust li b{font-size:14px}.trust svg{width:24px;height:24px}}
 
-/* finder */
+/* finder: "Fill your tub" game */
 .finder{background:var(--white)}
 .fhead{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:28px}
 .fhead p{max-width:480px;color:var(--muted);margin:0}
-.fpanel{background:var(--black);color:#fff;display:grid;grid-template-columns:repeat(3,1fr);border-radius:2px;position:relative;overflow:hidden}
-.fpanel::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 0% 0%,rgba(168,149,90,.18),transparent 55%);pointer-events:none}
-.q{padding:34px 30px 32px;position:relative}
-.q+.q{border-left:1px solid rgba(255,255,255,.1)}
-@media (max-width:900px){.fpanel{grid-template-columns:1fr}.q{padding:24px 18px}.q+.q{border-left:0;border-top:1px solid rgba(255,255,255,.1)}}
-.qh{display:flex;align-items:baseline;gap:14px;margin-bottom:18px}
-.qn{font:400 34px/1 var(--serif);color:var(--gold)}
-.qh .t{font:500 20px/1.2 var(--serif);color:#fff;margin:0}
-.chips{display:grid;gap:10px}
-.chip{display:grid;grid-template-columns:40px 1fr auto;align-items:center;gap:14px;text-align:left;width:100%;font:400 16px/1.25 var(--sans);background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);padding:13px 14px;border-radius:3px;cursor:pointer;transition:.18s;color:#fff}
-.chip svg{width:40px;height:40px;padding:8px;border-radius:50%;background:rgba(168,149,90,.14);stroke:var(--gold);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;transition:.18s}
-.chip small{display:block;font-size:13px;color:rgba(255,255,255,.55);margin-top:3px}
-.chip .n{font-size:12px;letter-spacing:.06em;color:rgba(255,255,255,.5);white-space:nowrap;border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:3px 9px;transition:.18s}
-.chip:hover{border-color:rgba(168,149,90,.7);background:rgba(168,149,90,.08)}
-.chip[aria-pressed="true"]{border-color:var(--gold);background:rgba(168,149,90,.16);box-shadow:inset 3px 0 0 var(--gold)}
-.chip[aria-pressed="true"] svg{background:var(--gold);stroke:var(--black)}
-.chip[aria-pressed="true"] .n{background:var(--gold);border-color:var(--gold);color:var(--black)}
-.chip.zero{opacity:.45}
+.game{background:var(--black);color:#fff;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);border-radius:2px;position:relative;overflow:hidden;min-height:520px}
+.game::before{content:"";position:absolute;inset:0;background:radial-gradient(90% 80% at 0% 0%,rgba(168,149,90,.2),transparent 60%);pointer-events:none}
+.stage{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:36px 28px;border-right:1px solid rgba(255,255,255,.08)}
+.tub{width:min(100%,340px);aspect-ratio:1;filter:drop-shadow(0 30px 40px rgba(0,0,0,.5))}
+.tub .water{transition:transform 1s cubic-bezier(.3,1.3,.5,1)}
+.tub .seat{fill:none;stroke:rgba(255,255,255,.18);stroke-width:1.5;stroke-dasharray:3 3}
+.tub .guest{fill:var(--gold);stroke:#fff;stroke-width:2;transform-box:fill-box;transform-origin:center;transform:scale(0);transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.tub .guest.on{transform:scale(1)}
+.tub .bub{fill:rgba(255,255,255,.55);opacity:0}
+.game.jets .tub .bub,.game[data-step="1"] .tub .bub.b1,.game[data-step="2"] .tub .bub.b1,.game[data-step="2"] .tub .bub.b2{animation:bub 2.2s ease-in infinite}
+.tub .bub:nth-child(2n){animation-delay:.5s!important}.tub .bub:nth-child(3n){animation-delay:1.1s!important}.tub .bub:nth-child(5n){animation-delay:1.6s!important}
+@keyframes bub{0%{opacity:0;transform:translateY(10px) scale(.6)}25%{opacity:.9}100%{opacity:0;transform:translateY(-26px) scale(1.2)}}
+.alive{text-align:center}
+.alive b{display:block;font:500 46px/1 var(--serif);color:var(--gold);transition:transform .25s}
+.alive b.pop{transform:scale(1.25)}
+.alive span{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+.play{position:relative;padding:36px 40px 32px;display:flex;flex-direction:column}
+.prog{display:flex;align-items:center;gap:10px;margin-bottom:26px;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+.prog i{flex:1;height:3px;background:rgba(255,255,255,.12);border-radius:3px;overflow:hidden;max-width:56px}
+.prog i::after{content:"";display:block;height:100%;width:0;background:var(--gold);transition:width .5s}
+.prog i.done::after{width:100%}
+.back{margin-left:auto;background:none;border:0;color:rgba(255,255,255,.7);font:500 13px var(--sans);letter-spacing:.1em;text-transform:uppercase;cursor:pointer;visibility:hidden}
+.back:hover{color:var(--gold)}
+.step{display:none;flex-direction:column;flex:1;animation:stepin .45s ease both}
+.step.on{display:flex}
+@keyframes stepin{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+.step h3{font-size:clamp(26px,3vw,36px);margin:0 0 6px}
+.step .sub{color:rgba(255,255,255,.65);margin:0 0 26px}
+.quip{min-height:26px;color:var(--gold);font:italic 400 18px var(--serif);margin:18px 0 0;transition:opacity .2s}
+.counter{display:flex;align-items:center;gap:22px}
+.counter button{width:58px;height:58px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.04);color:#fff;font:300 30px/1 var(--sans);cursor:pointer;transition:.15s}
+.counter button:hover{border-color:var(--gold);color:var(--gold)}
+.counter output{font:500 72px/1 var(--serif);min-width:70px;text-align:center}
+.counter small{font-size:15px;color:rgba(255,255,255,.6);line-height:1.3}
+.picks{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.picks button{background:none;border:1px solid rgba(255,255,255,.18);color:rgba(255,255,255,.85);font:400 14px var(--sans);padding:8px 14px;border-radius:30px;cursor:pointer}
+.picks button:hover{border-color:var(--gold);color:#fff}
+.moods{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.mood{position:relative;border:0;padding:0;cursor:pointer;border-radius:3px;overflow:hidden;aspect-ratio:3/4;background:#222;color:#fff;text-align:left;outline:2px solid transparent;outline-offset:3px;transition:outline-color .2s,transform .2s}
+.mood img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.mood::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(0,0,0,.85))}
+.mood span{position:absolute;left:14px;right:14px;bottom:14px;z-index:1;font:500 19px/1.2 var(--serif)}
+.mood span small{display:block;font:400 13px/1.35 var(--sans);color:rgba(255,255,255,.75);margin-top:5px}
+.mood:hover img{transform:scale(1.06)}
+.mood[aria-pressed="true"]{outline-color:var(--gold);transform:translateY(-4px)}
+.mood[aria-pressed="true"]::before{content:"✓";position:absolute;top:10px;right:10px;z-index:2;width:28px;height:28px;border-radius:50%;background:var(--gold);color:var(--black);display:grid;place-items:center;font-size:15px;font-weight:600}
+.budget output{display:block;font:500 54px/1 var(--serif);margin-bottom:22px}
+.budget output small{font:400 15px var(--sans);color:rgba(255,255,255,.6);margin-left:8px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:6px;background:linear-gradient(90deg,var(--gold) var(--pct,100%),rgba(255,255,255,.15) var(--pct,100%));outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:#fff;border:5px solid var(--gold);cursor:grab;box-shadow:0 4px 14px rgba(0,0,0,.4)}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:5px solid var(--gold);cursor:grab}
+.ends{display:flex;justify-content:space-between;font-size:13px;color:rgba(255,255,255,.5);margin-top:10px}
+.lineup{display:flex;flex-wrap:wrap;gap:6px;margin-top:22px}
+.lineup span{font-size:12.5px;padding:4px 10px;border-radius:20px;border:1px solid rgba(168,149,90,.5);color:#e9e2cf;transition:.3s}
+.lineup span.out{opacity:.25;text-decoration:line-through;border-color:rgba(255,255,255,.15)}
+.go{margin-top:auto;padding-top:26px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.warm{align-items:center;justify-content:center;text-align:center}
+.warm .dots{display:flex;gap:8px;margin:18px 0 26px}
+.warm .dots i{width:10px;height:10px;border-radius:50%;background:var(--gold);animation:dot 1s infinite ease-in-out}
+.warm .dots i:nth-child(2){animation-delay:.15s}.warm .dots i:nth-child(3){animation-delay:.3s}
+@keyframes dot{0%,100%{transform:translateY(0);opacity:.4}50%{transform:translateY(-10px);opacity:1}}
+.warm blockquote{margin:0;max-width:380px;font:italic 400 19px/1.45 var(--serif);color:rgba(255,255,255,.85)}
+.warm cite{display:block;margin-top:10px;font:400 13px var(--sans);font-style:normal;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+.persona{font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+.win{display:grid;grid-template-columns:150px 1fr;gap:20px;align-items:center;background:rgba(255,255,255,.05);border:1px solid rgba(168,149,90,.45);padding:16px;border-radius:3px;margin:16px 0 18px}
+.win .im{background:#fff;border-radius:2px;aspect-ratio:1;display:grid;place-items:center;padding:8px}
+.win .im img{width:100%;height:100%;object-fit:contain}
+.win h4{font:500 28px/1.1 var(--serif);margin:2px 0 4px}
+.win .pr{font:500 20px var(--serif);color:#e9e2cf}
+.score{display:inline-flex;align-items:center;gap:6px;background:var(--gold);color:var(--black);font-size:12px;font-weight:600;letter-spacing:.08em;padding:4px 10px;border-radius:20px}
+.why{list-style:none;padding:0;margin:0 0 4px;display:grid;gap:8px;font-size:15.5px;color:rgba(255,255,255,.85)}
+.why li{display:flex;gap:10px}.why li::before{content:"";flex:0 0 18px;height:18px;margin-top:3px;border-radius:50%;background:rgba(168,149,90,.2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a8955a' stroke-width='3'%3E%3Cpath d='M6 12l4 4 8-8'/%3E%3C/svg%3E") center/12px no-repeat}
+.runners{font-size:14px;color:rgba(255,255,255,.6);margin-top:12px}
+.runners a{color:#e9e2cf;text-decoration:underline;text-underline-offset:3px}
+.linkbtn{background:none;border:0;color:rgba(255,255,255,.75);font:500 13px var(--sans);letter-spacing:.1em;text-transform:uppercase;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+.linkbtn:hover{color:var(--gold)}
+.allres{display:none}.allres.on{display:block}
+@media (max-width:900px){
+  .game{grid-template-columns:1fr;min-height:0}
+  .stage{flex-direction:row;padding:18px 16px;border-right:0;border-bottom:1px solid rgba(255,255,255,.08);gap:16px}
+  .tub{width:120px;flex:0 0 120px}
+  .alive{text-align:left}.alive b{font-size:38px}
+  .play{padding:22px 16px 22px}
+  .moods{grid-template-columns:1fr;gap:10px}
+  .mood{aspect-ratio:auto;height:96px}
+  .mood span{top:50%;bottom:auto;transform:translateY(-50%);left:16px;right:50px}
+  .mood::after{background:linear-gradient(90deg,rgba(0,0,0,.85) 30%,rgba(0,0,0,.25))}
+  .counter output{font-size:60px}
+  .win{grid-template-columns:96px 1fr;gap:14px}.win h4{font-size:23px}
+}
+@media (prefers-reduced-motion:reduce){.step,.tub .bub,.warm .dots i{animation:none!important}}
 .fmeta{display:flex;justify-content:space-between;align-items:center;margin:26px 0 18px;font-size:15px;color:var(--muted)}
 .fmeta b{color:var(--gold-d);font:500 22px var(--serif);margin-right:2px}
 .reset{background:none;border:0;color:var(--gold-d);font:500 14px var(--sans);letter-spacing:.06em;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
@@ -304,26 +377,60 @@ footer a:hover{color:#fff}
 <section class="finder" id="finder">
   <div class="wrap">
     <div class="fhead reveal">
-      <div><div class="eyebrow">Hot tub finder</div><h2>Find your perfect hot tub</h2></div>
-      <p>Three quick taps and we'll narrow the range down for you. Then come and try your favourites in person.</p>
+      <div><div class="eyebrow">Hot tub finder</div><h2>Fill your tub</h2></div>
+      <p>Three quick questions, about 30 seconds. Watch your tub fill up as you go, and we'll match you with the hot tub that suits you best.</p>
     </div>
-    <div class="fpanel reveal">
-      <div class="q"><div class="qh"><span class="qn">01</span><p class="t">Who's joining you?</p></div><div class="chips" data-q="seats">
-        <button class="chip" data-v="s" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.2"/><path d="M5.5 19c.8-3.4 3.4-5 6.5-5s5.7 1.6 6.5 5"/></svg><span>Up to 3 people<small>Couples and smaller gardens</small></span><span class="n"></span></button>
-        <button class="chip" data-v="m" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="2.8"/><circle cx="16.5" cy="9.5" r="2.3"/><path d="M3.5 19c.7-3 2.8-4.5 5.5-4.5s4.8 1.5 5.5 4.5M15 14.6c2.6-.3 4.8 1 5.5 4.4"/></svg><span>4 to 5 people<small>The family favourite</small></span><span class="n"></span></button>
-        <button class="chip" data-v="l" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="2.4"/><circle cx="5.5" cy="9.5" r="2"/><circle cx="18.5" cy="9.5" r="2"/><path d="M7.5 19c.6-2.8 2.3-4.2 4.5-4.2s3.9 1.4 4.5 4.2M2 18.5c.4-2.2 1.7-3.4 3.5-3.4M22 18.5c-.4-2.2-1.7-3.4-3.5-3.4"/></svg><span>6 or more<small>Big families and entertaining</small></span><span class="n"></span></button></div></div>
-      <div class="q"><div class="qh"><span class="qn">02</span><p class="t">What's it mainly for?</p></div><div class="chips" data-q="use">
-        <button class="chip" data-v="relax" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z"/></svg><span>Relaxing<small>Unwinding after a long day</small></span><span class="n"></span></button>
-        <button class="chip" data-v="ir" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 20c-1.5-2.5 1.5-4 0-6.5S7 9 8.5 7M12 20c-1.5-2.5 1.5-4 0-6.5S12 9 13.5 7M17 20c-1.5-2.5 1.5-4 0-6.5S17 9 18.5 7"/></svg><span>Therapy &amp; recovery<small>Infrared and deep massage</small></span><span class="n"></span></button>
-        <button class="chip" data-v="let" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l2.5 2.5M14 9l2 2"/></svg><span>Holiday let<small>Tough, simple, guest-proof</small></span><span class="n"></span></button></div></div>
-      <div class="q"><div class="qh"><span class="qn">03</span><p class="t">What's your budget?</p></div><div class="chips" data-q="budget">
-        <button class="chip" data-v="a" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 19v-5" style="opacity:1"/><path d="M12 19v-9" style="opacity:0.3"/><path d="M17 19v-13" style="opacity:0.3"/></svg><span>Under £7,000<small>Great value and easy to run</small></span><span class="n"></span></button>
-        <button class="chip" data-v="b" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 19v-5" style="opacity:1"/><path d="M12 19v-9" style="opacity:1"/><path d="M17 19v-13" style="opacity:0.3"/></svg><span>£7,000 to £10,000<small>Our most popular range</small></span><span class="n"></span></button>
-        <button class="chip" data-v="c" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 19v-5" style="opacity:1"/><path d="M12 19v-9" style="opacity:1"/><path d="M17 19v-13" style="opacity:1"/></svg><span>£10,000+<small>Premium and infrared</small></span><span class="n"></span></button></div></div>
+    <div class="game reveal" id="game" data-step="0">
+      <div class="stage">
+        <svg class="tub" viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="wg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5a9aa6"/><stop offset="1" stop-color="#235460"/></linearGradient><clipPath id="basin"><rect x="22" y="22" width="156" height="156" rx="22"/></clipPath></defs><rect x="5" y="5" width="190" height="190" rx="30" fill="#2a2620" stroke="#6e6040" stroke-width="2"/><rect x="22" y="22" width="156" height="156" rx="22" fill="#171d1f"/><g clip-path="url(#basin)"><g class="water" id="water" style="transform:translateY(156px)"><rect x="0" y="22" width="200" height="190" fill="url(#wg)"/><path d="M0 22q12-5 25 0t25 0 25 0 25 0 25 0 25 0 25 0 25 0" fill="none" stroke="#c9b67e" stroke-width="2"/></g><circle class="bub b1" cx="70" cy="80" r="2"/><circle class="bub b2" cx="120" cy="70" r="3"/><circle class="bub b3" cx="95" cy="110" r="4"/><circle class="bub b1" cx="130" cy="125" r="2"/><circle class="bub b2" cx="65" cy="125" r="3"/><circle class="bub b3" cx="110" cy="90" r="4"/><circle class="bub b1" cx="85" cy="140" r="2"/><circle class="bub b2" cx="140" cy="95" r="3"/><circle class="bub b3" cx="100" cy="75" r="4"/><circle class="bub b1" cx="75" cy="100" r="2"/></g><circle class="seat" cx="56" cy="48" r="13"/><circle class="seat" cx="100" cy="42" r="13"/><circle class="seat" cx="144" cy="48" r="13"/><circle class="seat" cx="158" cy="100" r="13"/><circle class="seat" cx="144" cy="152" r="13"/><circle class="seat" cx="100" cy="158" r="13"/><circle class="seat" cx="56" cy="152" r="13"/><circle class="seat" cx="42" cy="100" r="13"/><circle class="guest" cx="56" cy="48" r="11"/><circle class="guest" cx="100" cy="42" r="11"/><circle class="guest" cx="144" cy="48" r="11"/><circle class="guest" cx="158" cy="100" r="11"/><circle class="guest" cx="144" cy="152" r="11"/><circle class="guest" cx="100" cy="158" r="11"/><circle class="guest" cx="56" cy="152" r="11"/><circle class="guest" cx="42" cy="100" r="11"/></svg>
+        <div class="alive" aria-live="polite"><b id="alive">11</b><span>tubs in the running</span></div>
+      </div>
+      <div class="play">
+        <div class="prog"><span id="stepLbl">Step 1 of 3</span><i></i><i></i><i></i><button class="back" id="back" type="button">← Back</button></div>
+
+        <div class="step on" data-s="0">
+          <h3>Who's getting in?</h3>
+          <p class="sub">Count everyone who'll regularly be in the tub.</p>
+          <div class="counter"><button type="button" id="minus" aria-label="One fewer person">−</button><output id="ppl">2</output><button type="button" id="plus" aria-label="One more person">+</button><small id="pplLbl">people</small></div>
+          <div class="picks"><button type="button" data-p="2">Just the two of us</button><button type="button" data-p="4">The family</button><button type="button" data-p="6">The whole gang</button></div>
+          <p class="quip" id="quip1"></p>
+          <div class="go"><button class="btn btn-gold" type="button" data-next>Next: your perfect evening</button></div>
+        </div>
+
+        <div class="step" data-s="1">
+          <h3>Picture your perfect evening</h3>
+          <p class="sub">Pick the one that sounds most like you.</p>
+          <div class="moods">
+            <button class="mood" type="button" data-use="relax" aria-pressed="false"><img loading="lazy" src="https://www.edenhottubs.co.uk/app/uploads/2025/06/UK_J475-2100x1400-d9d6551c-1da2-4262-9fc0-013e649d24ea-1024x683.jpg" alt=""><span>Stargazing after work<small>Long, slow soaks to switch off</small></span></button>
+            <button class="mood" type="button" data-use="ir" aria-pressed="false"><img loading="lazy" src="https://www.edenhottubs.co.uk/app/uploads/2025/06/0217_jacuzzi_003_view_06_J-355_02_16x9-SRGB-Medium-2100x1182-dadec5a0-e536-4d5a-841a-4953886d2695-1024x577.jpg" alt=""><span>Easing sore muscles<small>Infrared therapy and deep massage</small></span></button>
+            <button class="mood" type="button" data-use="let" aria-pressed="false"><img loading="lazy" src="https://www.edenhottubs.co.uk/app/uploads/2025/06/j225_lifestyle.jpg" alt=""><span>Guests arriving Saturday<small>A holiday let that earns its keep</small></span></button>
+          </div>
+          <p class="quip" id="quip2"></p>
+        </div>
+
+        <div class="step budget" data-s="2">
+          <h3>What would you like to spend?</h3>
+          <p class="sub">Slide to set your limit. Finance is available on every tub.</p>
+          <output id="bud">£15,000<small>or more</small></output>
+          <input type="range" id="budget" min="6000" max="15000" step="250" value="15000" aria-label="Budget">
+          <div class="ends"><span>£6,000</span><span>£15,000+</span></div>
+          <div class="lineup" id="lineup"></div>
+          <div class="go"><button class="btn btn-gold" type="button" id="reveal">Find my match</button></div>
+        </div>
+
+        <div class="step warm" data-s="3">
+          <h3>Warming up the water…</h3>
+          <div class="dots"><i></i><i></i><i></i></div>
+          <blockquote>“Very helpful and didn't pressure us when we visited.”<cite>Jeremy Gilson · ★★★★★</cite></blockquote>
+        </div>
+
+        <div class="step" data-s="4" id="result"></div>
+      </div>
     </div>
-    <div class="fmeta"><span id="count"></span><button class="reset" id="reset">Clear choices</button></div>
-    <div class="grid" id="grid"></div>
-    <div class="empty" id="empty">No exact match. Try clearing one choice, or <a href="tel:08003687870" style="text-decoration:underline">call us on 0800 368 7870</a> for advice.</div>
+    <div class="allres" id="allres">
+      <div class="fmeta"><span id="count"></span></div>
+      <div class="grid" id="grid"></div>
+    </div>
   </div>
 </section>
 
@@ -473,44 +580,88 @@ const P=[
  {n:"J-345IP™",b:"Jacuzzi®",s:7,seat:"6 to 7 seats",p:13999,img:"jacuzzi-j-345-ir.png",use:["ir","relax"],tag:"Infrared",ir:1},
  {n:"J-355IP™",b:"Jacuzzi®",s:6,seat:"5 to 6 seats",p:14499,img:"jacuzzi-j-355-ir.png",use:["ir","relax"],tag:"Infrared",ir:1}
 ];
-const state={seats:null,use:null,budget:null};
-const fmt=n=>"£"+n.toLocaleString("en-GB");
-function match(x){
-  if(state.seats==="s"&&x.s>3)return false;
-  if(state.seats==="m"&&(x.s<4||x.s>5))return false;
-  if(state.seats==="l"&&x.s<6)return false;
-  if(state.use&&!x.use.includes(state.use))return false;
-  if(state.budget==="a"&&x.p>=7000)return false;
-  if(state.budget==="b"&&(x.p<7000||x.p>10000))return false;
-  if(state.budget==="c"&&x.p<=10000)return false;
-  return true;
+const st={ppl:2,use:null,budget:15000};
+const $=id=>document.getElementById(id);
+const game=$("game"),fmt=n=>"£"+n.toLocaleString("en-GB");
+const fits=(x,o=st)=>x.s>=o.ppl&&(!o.use||x.use.includes(o.use))&&(o.budget>=15000||x.p<=o.budget);
+let step=0,lastAlive=11;
+function alive(){
+  const n=P.filter(x=>fits(x,step<1?{...st,use:null,budget:15000}:step<2?{...st,budget:15000}:st)).length;
+  const b=$("alive");b.textContent=n;
+  if(n!==lastAlive){b.classList.remove("pop");void b.offsetWidth;b.classList.add("pop");setTimeout(()=>b.classList.remove("pop"),250);lastAlive=n}
 }
-function counts(){
-  document.querySelectorAll(".chips").forEach(c=>{const q=c.dataset.q;c.querySelectorAll(".chip").forEach(b=>{
-    const keep=state[q];state[q]=b.dataset.v;const n=P.filter(match).length;state[q]=keep;
-    b.querySelector(".n").textContent=n+(n===1?" tub":" tubs");b.classList.toggle("zero",!n);})});
+function water(){const lvl=[.22,.5,.75,.88,.95][step];$("water").style.transform=`translateY(${156*(1-lvl)}px)`}
+function guests(){document.querySelectorAll(".tub .guest").forEach((g,i)=>g.classList.toggle("on",i<st.ppl))}
+function go(s){
+  step=s;game.dataset.step=s;
+  document.querySelectorAll(".step").forEach(el=>el.classList.toggle("on",+el.dataset.s===s));
+  document.querySelectorAll(".prog i").forEach((el,i)=>el.classList.toggle("done",i<s));
+  $("stepLbl").textContent=s<3?`Step ${s+1} of 3`:s===3?"Matching":"Your match";
+  $("back").style.visibility=(s>0&&s!==3)?"visible":"hidden";
+  game.classList.toggle("jets",s>=3);
+  water();alive();
+  if(s===2)lineup();
 }
-function render(){
-  counts();
-  const list=P.filter(match);
-  const g=document.getElementById("grid");
-  g.innerHTML=list.map(x=>`<a class="card" href="${x.href||"#"}">${x.tag?`<span class="tag ${x.ir?"ir":""}">${x.tag}</span>`:""}<div class="im"><img loading="lazy" src="${U+x.img}" alt="${x.b} ${x.n} hot tub"></div><div class="bd"><span class="br">${x.b}</span><h3>${x.n}</h3><div class="meta"><span>${x.seat}</span></div><div class="pr"><b>${fmt(x.p)}</b><small>Finance available</small></div></div></a>`).join("");
-  document.getElementById("empty").style.display=list.length?"none":"block";
-  const any=Object.values(state).some(Boolean);
-  document.getElementById("count").innerHTML=any?`<b>${list.length}</b> hot tub${list.length===1?"":"s"} match your choices`:`Showing <b>${list.length}</b> popular hot tubs`;
-  document.getElementById("reset").style.visibility=any?"visible":"hidden";
+// step 1: people
+const quips1={1:"A tub all to yourself. We like your style.",2:"Cosy for two. Date nights sorted.",3:"Room for three, with space to stretch out.",4:"Family-sized. Everyone gets a seat.",5:"Five in the tub. Nobody's left out.",6:"Party time. Only the bigger tubs fit this crew.",7:"Seven! You'll need one of our largest tubs."};
+function setPpl(n){
+  st.ppl=Math.max(1,Math.min(7,n));$("ppl").textContent=st.ppl;$("pplLbl").textContent=st.ppl===1?"person":"people";
+  $("quip1").textContent=quips1[st.ppl];guests();alive();
 }
-document.querySelectorAll(".chips").forEach(c=>{
-  c.addEventListener("click",e=>{
-    const b=e.target.closest(".chip");if(!b)return;
-    const q=c.dataset.q,v=b.dataset.v;
-    state[q]=state[q]===v?null:v;
-    c.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.v===state[q])));
-    render();
-  });
+$("minus").onclick=()=>setPpl(st.ppl-1);$("plus").onclick=()=>setPpl(st.ppl+1);
+document.querySelectorAll(".picks button").forEach(b=>b.onclick=()=>setPpl(+b.dataset.p));
+document.querySelectorAll("[data-next]").forEach(b=>b.onclick=()=>go(step+1));
+// step 2: mood
+const quips2={relax:"Good choice. Nothing beats a soak under Cornish skies.",ir:"Smart. Infrared warms muscles deeper than water alone.",let:"Guests love a hot tub. It's often what gets a let booked."};
+document.querySelectorAll(".mood").forEach(b=>b.onclick=()=>{
+  st.use=b.dataset.use;document.querySelectorAll(".mood").forEach(m=>m.setAttribute("aria-pressed",String(m===b)));
+  $("quip2").textContent=quips2[st.use];alive();setTimeout(()=>{if(step===1)go(2)},1100);
 });
-document.getElementById("reset").onclick=()=>{Object.keys(state).forEach(k=>state[k]=null);document.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed","false"));render()};
-render();
+// step 3: budget
+const rng=$("budget");
+function lineup(){
+  const pool=P.filter(x=>fits(x,{...st,budget:15000}));
+  $("lineup").innerHTML=pool.map(x=>`<span class="${x.p<=st.budget||st.budget>=15000?"":"out"}">${x.n}</span>`).join("");
+}
+rng.oninput=()=>{
+  st.budget=+rng.value;rng.style.setProperty("--pct",(st.budget-6000)/90+"%");
+  $("bud").innerHTML=st.budget>=15000?"£15,000<small>or more</small>":fmt(st.budget)+"<small>maximum</small>";
+  lineup();alive();
+};
+// reveal
+const persona=()=>st.use==="ir"?"The Recovery Seeker":st.use==="let"?"The Five-Star Host":st.ppl<=3?"The Stargazer":st.ppl<=5?"The Family Unwinder":"The Garden Host";
+function ranked(){
+  let list=P.filter(x=>fits(x)),stretch=false;
+  if(!list.length){list=P.filter(x=>fits(x,{...st,budget:15000}));stretch=true}
+  if(!list.length){list=P.filter(x=>x.s>=st.ppl);stretch=true}
+  const sc=x=>{let s=99-5*Math.max(0,x.s-st.ppl);if(st.budget<15000)s-=Math.abs(st.budget-x.p)/600;if(x.p>st.budget&&st.budget<15000)s-=6;return Math.max(72,Math.round(s))};
+  return {list:list.map(x=>({...x,score:sc(x)})).sort((a,b)=>b.score-a.score),stretch};
+}
+const useWhy={relax:"Made for long, unhurried soaks at the end of the day",ir:"Infrared therapy to ease aching muscles",let:"Simple to use and built for a busy changeover schedule"};
+$("reveal").onclick=()=>{
+  go(3);
+  setTimeout(()=>{
+    const {list,stretch}=ranked(),w=list[0];
+    const why=[`Seats ${w.seat.replace(" seats","")}, so there's room for all ${st.ppl===1?"of you":st.ppl}`,useWhy[st.use||"relax"],
+      stretch?`${fmt(w.p)}, just over your budget, with finance to spread the cost`:st.budget>=15000?`${fmt(w.p)}, with finance available`:`${fmt(w.p)}, within your ${fmt(st.budget)} budget`];
+    const ru=list.slice(1,3);
+    $("result").innerHTML=`<div class="persona">You're ${persona()}</div><h3>Meet your match</h3>
+      <div class="win"><div class="im"><img src="${U+w.img}" alt="${w.b} ${w.n} hot tub"></div><div><span class="score">${w.score}% match</span><h4>${w.n}</h4><div style="color:rgba(255,255,255,.6);font-size:14px">${w.b} · ${w.seat}</div><div class="pr">${fmt(w.p)}</div></div></div>
+      <ul class="why">${why.map(t=>`<li>${t}</li>`).join("")}</ul>
+      ${ru.length?`<p class="runners">Also worth a look: ${ru.map(x=>`<a href="${x.href||"#"}">${x.n}</a> (${x.score}%)`).join(" and ")}</p>`:""}
+      <div class="go"><a class="btn btn-gold" href="#showrooms">Book a wet test</a><a class="btn btn-line" href="${w.href||"#"}">View ${w.n}</a><button class="linkbtn" type="button" id="again">Start again</button></div>`;
+    go(4);
+    renderAll(list);
+    $("again").onclick=()=>{st.use=null;st.budget=15000;rng.value=15000;rng.oninput();document.querySelectorAll(".mood").forEach(m=>m.setAttribute("aria-pressed","false"));$("quip2").textContent="";$("allres").classList.remove("on");go(0)};
+  },1800);
+};
+function renderAll(list){
+  $("grid").innerHTML=list.map(x=>`<a class="card" href="${x.href||"#"}">${x.tag?`<span class="tag ${x.ir?"ir":""}">${x.tag}</span>`:""}<div class="im"><img loading="lazy" src="${U+x.img}" alt="${x.b} ${x.n} hot tub"></div><div class="bd"><span class="br">${x.b} · ${x.score}% match</span><h3>${x.n}</h3><div class="meta"><span>${x.seat}</span></div><div class="pr"><b>${fmt(x.p)}</b><small>Finance available</small></div></div></a>`).join("");
+  $("count").innerHTML=`All <b>${list.length}</b> hot tub${list.length===1?"":"s"} that suit you`;
+  $("allres").classList.add("on");
+}
+$("back").onclick=()=>go(Math.max(0,step===4?2:step-1));
+setPpl(2);go(0);
 const dr=document.getElementById("drawer");
 document.getElementById("burger").onclick=()=>{dr.classList.add("open");dr.setAttribute("aria-hidden","false")};
 document.getElementById("closeD").onclick=()=>{dr.classList.remove("open");dr.setAttribute("aria-hidden","true")};
