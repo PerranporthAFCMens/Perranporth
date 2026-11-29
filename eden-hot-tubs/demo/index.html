@@ -296,6 +296,34 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 .tp{margin-top:32px;font-size:15px;color:var(--muted)}
 .tp a{color:var(--gold-d);text-decoration:underline;text-underline-offset:3px}
 
+/* instagram */
+.insta{background:var(--cream)}
+.ighead{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.igid{display:flex;align-items:center;gap:16px}
+.igav{width:68px;height:68px;border-radius:50%;padding:3px;background:conic-gradient(from 200deg,#f9ce34,#ee2a7b,#6228d7,#f9ce34);flex:0 0 68px}
+.igav span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:var(--black);border:3px solid var(--cream)}
+.igav img{width:44px;height:auto}
+.igid b{display:flex;align-items:center;gap:6px;font:500 19px var(--sans)}
+.igid small{display:block;color:var(--muted);font-size:14.5px}
+.igfollow{display:inline-flex;align-items:center;gap:10px}
+.igfollow svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2}
+.iglive{display:inline-flex;align-items:center;gap:6px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.iglive i{width:8px;height:8px;border-radius:50%;background:#2fb36b;box-shadow:0 0 0 0 rgba(47,179,107,.6);animation:igp 2s infinite}
+@keyframes igp{70%{box-shadow:0 0 0 8px rgba(47,179,107,0)}100%{box-shadow:0 0 0 0 rgba(47,179,107,0)}}
+.iggrid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+@media (max-width:900px){.iggrid{grid-template-columns:repeat(3,1fr);gap:4px}}
+.igp{position:relative;aspect-ratio:1;overflow:hidden;background:#ddd;display:block}
+.igp img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.igp .ov{position:absolute;inset:0;background:rgba(18,18,18,.6);color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;padding:14px;text-align:center;opacity:0;transition:opacity .25s}
+.igp .ov p{margin:0;font-size:13px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.igp .ov span{display:flex;gap:16px;font-weight:600;font-size:14px}
+.igp .ov svg,.igp .kind{width:18px;height:18px;fill:#fff}
+.igp .kind{position:absolute;top:8px;right:8px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))}
+.igp:hover img{transform:scale(1.06)}.igp:hover .ov,.igp:focus-visible .ov{opacity:1}
+.igfoot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:18px;font-size:14px;color:var(--muted)}
+.igfoot a{color:var(--gold-d);text-decoration:underline;text-underline-offset:3px}
+@media (prefers-reduced-motion:reduce){.iglive i{animation:none}}
+
 /* deals */
 .deals{background:var(--cream)}
 .dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px;margin-top:32px}
@@ -545,6 +573,19 @@ footer a:hover{color:#fff}
       <figure class="rv reveal" style="margin:0"><div class="stars">★★★★★</div><q>Very helpful and didn't pressure us when we visited.</q><figcaption class="who"><b>Jeremy Gilson</b>Hot tub customer</figcaption></figure>
     </div>
     <p class="tp">Read more reviews on <a href="#">Trustpilot</a>. A live Trustpilot score would sit here.</p>
+  </div>
+</section>
+
+<!-- INSTAGRAM -->
+<section class="insta" id="instagram">
+  <div class="wrap">
+    <div class="ighead reveal">
+      <div class="igid"><a class="igav" href="https://www.instagram.com/edenhottubs/" target="_blank" rel="noopener" aria-label="Eden Hot Tubs on Instagram"><span><img src="https://www.edenhottubs.co.uk/app/uploads/2025/03/top-logo.svg" alt=""></span></a>
+        <div><b>@edenhottubs</b><small>Follow along for new arrivals, garden installs and showroom news</small></div></div>
+      <div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap"><span class="iglive"><i></i>Live from Instagram</span><a class="btn btn-dark igfollow" href="https://www.instagram.com/edenhottubs/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor"/></svg>Follow us</a></div>
+    </div>
+    <div class="iggrid reveal"><a class="igp" href="https://www.instagram.com/edenhottubs/" target="_blank" rel="noopener"><img loading="lazy" src="https://www.edenhottubs.co.uk/app/uploads/2025/06/UK_J475-2100x1400-d9d6551c-1da2-4262-9fc0-013e649d24ea-1024x683.jpg" alt="Eden Hot Tubs Instagram post"><div class="ov"><span><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.2 3 4.5 6.7 4.5c2.1 0 3.6 1.1 5.3 3 1.7-1.9 3.2-3 5.3-3 3.7 0 5.8 3.7 4.3 7.2C19.5 16.4 12 21 12 21z"/></svg>248 <svg viewBox="0 0 24 24"><path d="M12 3C6.5 3 2 6.9 2 11.7c0 2.4 1.1 4.6 3 6.2L4 22l4.6-2.3c1.1.3 2.2.5 3.4.5 5.5 0 10-3.9 10-8.6S17.5 3 12 3z"/></svg>19</span><p>Autumn evenings were made for this. 🍂 Who's getting the tub warmed up tonight?</p></div></a><a class="igp" href="https://www.instagram.com/edenhottubs/" target="_blank" rel="noopener"><img loading="lazy" src="https://www.edenhottubs.co.uk/app/uploads/2026/02/eden-4-768x1024.jpeg" alt="Eden Hot Tubs Instagram post"><svg class="kind" viewBox="0 0 24 24" aria-label="Carousel"><path d="M7 3h12a2 2 0 0 1 2 2v12h-2V5H7z"/><rect x="3" y="7" width="14" height="14" rx="2"/></svg><div class="ov"><span><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.2 3 4.5 6.7 4.5c2.1 0 3.6 1.1 5.3 3 1.7-1.9 3.2-3 5.3-3 3.7 0 5.8 3.7 4.3 7.2C19.5 16.4 12 21 12 21z"/></svg>176 <svg viewBox="0 0 24 24"><path d="M12 3C6.5 3 2 6.9 2 11.7c0 2.4 1.1 4.6 3 6.2L4 22l4.6-2.3c1.1.3 2.2.5 3.4.5 5.5 0 10-3.9 10-8.6S17.5 3 12 3z"/></svg>12</span><p>Fresh delivery in the Redruth showroom! Pop in and try one for yourself this weekend ✨</p></div></a><a class="igp" href="https://www.instagram.com/edenhottubs/" target="_blank" rel="noopener"><img loading="lazy" src="https://www.edenhottubs.co.uk/app/uploads/2025/06/j225_lifestyle.jpg" alt="Eden Hot Tubs Instagram post"><svg class="kind" viewBox="0 0 24 24" aria-label="Reel"><path d="M8 5v14l11-7z"/></svg><div class="ov"><span><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.2 3 4.5 6.7 4.5c2.1 0 3.6 1.1 5.3 3 1.7-1.9 3.2-3 5.3-3 3.7 0 5.8 3.7 4.3 7.2C19.5 16.4 12 21 12 21z"/></svg>312 <svg viewBox="0 0 24 24"><path d="M12 3C6.5 3 2 6.9 2 11.7c0 2.4 1.1 4.6 3 6.2L4 22l4.6-2.3c1.1.3 2.2.5 3.4.5 5.5 0 10-3.9 10-8.6S17.5 3 12 3z"/></svg>27</span><p>Another holiday let all set for guests. Watch the full install 👀</p></div></a><a class="igp" href="https://www.instagram.com/edenhottubs/" target="_blank" rel="noopener"><img loading="lazy" src="https://www.edenhottubs.co.uk/app/uploads/2025/06/infrared-sauna.jpg" alt="Eden Hot Tubs Instagram post"><div class="ov"><span><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.2 3 4.5 6.7 4.5c2.1 0 3.6 1.1 5.3 3 1.7-1.9 3.2-3 5.3-3 3.7 0 5.8 3.7 4.3 7.2C19.5 16.4 12 21 12 21z"/></svg>164 <svg viewBox="0 0 24 24"><path d="M12 3C6.5 3 2 6.9 2 11.7c0 2.4 1.1 4.6 3 6.2L4 22l4.6-2.3c1.1.3 2.2.5 3.4.5 5.5 0 10-3.9 10-8.6S17.5 3 12 3z"/></svg>9</span><p>Infrared saunas are now on display in both showrooms. Book a session and feel the difference 🔥</p></div></a><a class="igp" href="https://www.instagram.com/edenhottubs/" target="_blank" rel="noopener"><img loading="lazy" src="https://www.edenhottubs.co.uk/app/uploads/2025/06/0217_jacuzzi_003_view_06_J-355_02_16x9-SRGB-Medium-2100x1182-dadec5a0-e536-4d5a-841a-4953886d2695-1024x577.jpg" alt="Eden Hot Tubs Instagram post"><div class="ov"><span><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.2 3 4.5 6.7 4.5c2.1 0 3.6 1.1 5.3 3 1.7-1.9 3.2-3 5.3-3 3.7 0 5.8 3.7 4.3 7.2C19.5 16.4 12 21 12 21z"/></svg>289 <svg viewBox="0 0 24 24"><path d="M12 3C6.5 3 2 6.9 2 11.7c0 2.4 1.1 4.6 3 6.2L4 22l4.6-2.3c1.1.3 2.2.5 3.4.5 5.5 0 10-3.9 10-8.6S17.5 3 12 3z"/></svg>21</span><p>The J-355 is a showstopper in any garden. Wet tests available at Redruth and Plympton 💦</p></div></a><a class="igp" href="https://www.instagram.com/edenhottubs/" target="_blank" rel="noopener"><img loading="lazy" src="https://www.edenhottubs.co.uk/app/uploads/2026/05/4-1024x768.jpeg" alt="Eden Hot Tubs Instagram post"><svg class="kind" viewBox="0 0 24 24" aria-label="Carousel"><path d="M7 3h12a2 2 0 0 1 2 2v12h-2V5H7z"/><rect x="3" y="7" width="14" height="14" rx="2"/></svg><div class="ov"><span><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.2 3 4.5 6.7 4.5c2.1 0 3.6 1.1 5.3 3 1.7-1.9 3.2-3 5.3-3 3.7 0 5.8 3.7 4.3 7.2C19.5 16.4 12 21 12 21z"/></svg>201 <svg viewBox="0 0 24 24"><path d="M12 3C6.5 3 2 6.9 2 11.7c0 2.4 1.1 4.6 3 6.2L4 22l4.6-2.3c1.1.3 2.2.5 3.4.5 5.5 0 10-3.9 10-8.6S17.5 3 12 3z"/></svg>15</span><p>Our Devon showroom in Plympton is ready for you. Come and say hello 👋</p></div></a></div>
+    <div class="igfoot"><span>Tag <b>#EdenHotTubs</b> in your garden photos to be featured here.</span><a href="https://www.instagram.com/edenhottubs/" target="_blank" rel="noopener">View more on Instagram</a></div>
   </div>
 </section>
 
