@@ -7,6 +7,10 @@
 <meta name="description" content="Concept homepage for Eden Hot Tubs, built from the existing site's own photography and content.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://www.edenhottubs.co.uk">
+<link rel="preconnect" href="https://player.vimeo.com">
+<link rel="preconnect" href="https://f.vimeocdn.com">
+<script>/* Video-first hero: skip the photo unless the visitor prefers less motion or saves data */
+(()=>{const c=navigator.connection||{};if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&!c.saveData&&!/(^|-)2g$/.test(c.effectiveType||""))document.documentElement.classList.add("hero-video")})();</script>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -79,6 +83,7 @@ nav.main a:hover{opacity:1;border-color:var(--gold)}
 /* hero video: the still is the poster; video fades in only once it is actually playing */
 .hero .vid{position:absolute;inset:0;overflow:hidden;pointer-events:none;opacity:0;transition:opacity 1.2s ease}
 .hero.playing .vid{opacity:1}
+.hero-video .hero img.bg{display:none}.hero-video .hero .vid{transition-duration:.6s}
 .hero .vid iframe{position:absolute;top:50%;left:50%;border:0;transform:translate(-50%,-50%)}
 .vid-toggle{position:absolute;z-index:3;right:24px;bottom:24px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.6);background:rgba(10,9,7,.45);color:#fff;display:none;align-items:center;justify-content:center;cursor:pointer;backdrop-filter:blur(4px)}
 .hero.has-video .vid-toggle{display:flex}
@@ -364,8 +369,8 @@ footer a:hover{color:#fff}
 <section class="hero" style="padding:0">
   <img class="bg" src="https://www.edenhottubs.co.uk/app/uploads/2025/06/4P9A1002-2100x1400-9e576bbd-0014-4845-aa56-3091278d540c-1536x1024.jpg"
        srcset="https://www.edenhottubs.co.uk/app/uploads/2025/06/4P9A1002-2100x1400-9e576bbd-0014-4845-aa56-3091278d540c-768x512.jpg 768w, https://www.edenhottubs.co.uk/app/uploads/2025/06/4P9A1002-2100x1400-9e576bbd-0014-4845-aa56-3091278d540c-1536x1024.jpg 1536w"
-       sizes="100vw" alt="Family relaxing together in a Jacuzzi hot tub" fetchpriority="high">
-  <!-- Background film: Eden's own hero video (Vimeo). Loaded after the page, on all screen sizes,
+       sizes="100vw" alt="Family relaxing together in a Jacuzzi hot tub" loading="lazy">
+  <!-- Background film: Eden's own hero video (Vimeo). Starts straight away on all screen sizes (photo is the backup),
        never for reduced-motion or data-saver users. Swap data-vimeo for new footage. -->
   <div class="vid" id="heroVid" data-vimeo="1099958688" data-hash="651849faf2" aria-hidden="true"></div>
   <button class="vid-toggle" id="vidToggle" type="button" aria-label="Pause background video">
@@ -704,9 +709,7 @@ document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
 /* ---------- hero background video ---------- */
 (()=>{
   const hero=document.querySelector(".hero"),box=document.getElementById("heroVid"),btn=document.getElementById("vidToggle");
-  const mqMotion=matchMedia("(prefers-reduced-motion: reduce)");
-  const c=navigator.connection||{};
-  if(!box||mqMotion.matches||c.saveData||/(^|-)2g$/.test(c.effectiveType||""))return; // keep the still
+  if(!box||!document.documentElement.classList.contains("hero-video"))return; // keep the still
   let f;
   const send=(method,value)=>f&&f.contentWindow.postMessage(JSON.stringify(value===undefined?{method}:{method,value}),"https://player.vimeo.com");
   const size=()=>{if(!f)return;const w=hero.clientWidth,h=hero.clientHeight;
@@ -732,7 +735,9 @@ document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
   // Stop playing when the hero is off screen, unless the visitor paused it themselves
   new IntersectionObserver(([en])=>{if(!f||hero.classList.contains("paused"))return;send(en.isIntersecting?"play":"pause")}).observe(hero);
   // Wait until the page (and the hero still) has loaded, so the video never slows the first view
-  if(document.readyState==="complete")setTimeout(load,300);else addEventListener("load",()=>setTimeout(load,300));
+  load();
+  // Backup: if the video hasn't started within 6 seconds, show the photo instead
+  setTimeout(()=>{if(!hero.classList.contains("playing"))document.documentElement.classList.remove("hero-video")},6000);
 })();
 
 /* ---------- film lightbox (only loads YouTube when asked) ---------- */
