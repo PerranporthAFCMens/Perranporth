@@ -442,8 +442,8 @@ footer a:hover{color:#fff}
     </div>
     <div class="game reveal" id="game" data-step="0">
       <div class="stage">
-        <svg class="tub" viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="wg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5a9aa6"/><stop offset="1" stop-color="#235460"/></linearGradient><clipPath id="basin"><rect x="22" y="22" width="156" height="156" rx="22"/></clipPath></defs><rect x="5" y="5" width="190" height="190" rx="30" fill="#2a2620" stroke="#6e6040" stroke-width="2"/><rect x="22" y="22" width="156" height="156" rx="22" fill="#171d1f"/><g clip-path="url(#basin)"><g class="water" id="water" style="transform:translateY(156px)"><rect x="0" y="22" width="200" height="190" fill="url(#wg)"/><path d="M0 22q12-5 25 0t25 0 25 0 25 0 25 0 25 0 25 0 25 0" fill="none" stroke="#c9b67e" stroke-width="2"/></g><circle class="bub b1" cx="70" cy="80" r="2"/><circle class="bub b2" cx="120" cy="70" r="3"/><circle class="bub b3" cx="95" cy="110" r="4"/><circle class="bub b1" cx="130" cy="125" r="2"/><circle class="bub b2" cx="65" cy="125" r="3"/><circle class="bub b3" cx="110" cy="90" r="4"/><circle class="bub b1" cx="85" cy="140" r="2"/><circle class="bub b2" cx="140" cy="95" r="3"/><circle class="bub b3" cx="100" cy="75" r="4"/><circle class="bub b1" cx="75" cy="100" r="2"/></g><circle class="seat" cx="56" cy="48" r="13"/><circle class="seat" cx="100" cy="42" r="13"/><circle class="seat" cx="144" cy="48" r="13"/><circle class="seat" cx="158" cy="100" r="13"/><circle class="seat" cx="144" cy="152" r="13"/><circle class="seat" cx="100" cy="158" r="13"/><circle class="seat" cx="56" cy="152" r="13"/><circle class="seat" cx="42" cy="100" r="13"/><circle class="guest" cx="56" cy="48" r="11"/><circle class="guest" cx="100" cy="42" r="11"/><circle class="guest" cx="144" cy="48" r="11"/><circle class="guest" cx="158" cy="100" r="11"/><circle class="guest" cx="144" cy="152" r="11"/><circle class="guest" cx="100" cy="158" r="11"/><circle class="guest" cx="56" cy="152" r="11"/><circle class="guest" cx="42" cy="100" r="11"/></svg>
-        <div class="alive" aria-live="polite"><b id="alive">11</b><span>tubs in the running</span></div>
+        <svg class="tub" viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="wg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5a9aa6"/><stop offset="1" stop-color="#235460"/></linearGradient><clipPath id="basin"><rect x="22" y="22" width="156" height="156" rx="22"/></clipPath></defs><rect x="5" y="5" width="190" height="190" rx="30" fill="#2a2620" stroke="#6e6040" stroke-width="2"/><rect x="22" y="22" width="156" height="156" rx="22" fill="#171d1f"/><g clip-path="url(#basin)"><g class="water" id="water" style="transform:translateY(156px)"><rect x="0" y="22" width="200" height="190" fill="url(#wg)"/><path d="M0 22q12-5 25 0t25 0 25 0 25 0 25 0 25 0 25 0 25 0" fill="none" stroke="#c9b67e" stroke-width="2"/></g><circle class="bub b1" cx="70" cy="80" r="2"/><circle class="bub b2" cx="120" cy="70" r="3"/><circle class="bub b3" cx="95" cy="110" r="4"/><circle class="bub b1" cx="130" cy="125" r="2"/><circle class="bub b2" cx="65" cy="125" r="3"/><circle class="bub b3" cx="110" cy="90" r="4"/><circle class="bub b1" cx="85" cy="140" r="2"/><circle class="bub b2" cx="140" cy="95" r="3"/><circle class="bub b3" cx="100" cy="75" r="4"/><circle class="bub b1" cx="75" cy="100" r="2"/></g><circle class="seat" cx="56" cy="48" r="13"/><circle class="seat" cx="100" cy="42" r="13"/><circle class="seat" cx="144" cy="48" r="13"/><circle class="seat" cx="158" cy="100" r="13"/><circle class="seat" cx="144" cy="152" r="13"/><circle class="seat" cx="100" cy="158" r="13"/><circle class="seat" cx="56" cy="152" r="13"/><rect class="seat" x="30" y="76" width="24" height="48" rx="12"/><circle class="guest" cx="56" cy="48" r="11"/><circle class="guest" cx="100" cy="42" r="11"/><circle class="guest" cx="144" cy="48" r="11"/><circle class="guest" cx="158" cy="100" r="11"/><circle class="guest" cx="144" cy="152" r="11"/><circle class="guest" cx="100" cy="158" r="11"/><circle class="guest" cx="56" cy="152" r="11"/></svg>
+        <div class="alive" aria-live="polite"><b id="alive">11</b><span id="aliveLbl">tubs in the running</span></div>
       </div>
       <div class="play">
         <div class="prog"><span id="stepLbl">Step 1 of 3</span><i></i><i></i><i></i><button class="back" id="back" type="button">← Back</button></div>
@@ -662,9 +662,11 @@ const st={ppl:2,use:null,budget:15000};
 const $=id=>document.getElementById(id);
 const game=$("game"),fmt=n=>"£"+n.toLocaleString("en-GB");
 const fits=(x,o=st)=>x.s>=o.ppl&&(!o.use||x.use.includes(o.use))&&(o.budget>=15000||x.p<=o.budget);
-let step=0,lastAlive=11;
+let step=0,lastAlive=11,res=null;
 function alive(){
-  const n=P.filter(x=>fits(x,step<1?{...st,use:null,budget:15000}:step<2?{...st,budget:15000}:st)).length;
+  let n=P.filter(x=>fits(x,step<1?{...st,use:null,budget:15000}:step<2?{...st,budget:15000}:st)).length,lbl="tubs in the running";
+  if(step===4&&res){n=res.list.length;lbl=res.stretch?(n===1?"close alternative":"close alternatives"):(n===1?"tub matches you":"tubs match you")}
+  $("aliveLbl").textContent=lbl;
   const b=$("alive");b.textContent=n;
   if(n!==lastAlive){b.classList.remove("pop");void b.offsetWidth;b.classList.add("pop");setTimeout(()=>b.classList.remove("pop"),250);lastAlive=n}
 }
@@ -693,7 +695,7 @@ document.querySelectorAll("[data-next]").forEach(b=>b.onclick=()=>go(step+1));
 const quips2={relax:"Good choice. Nothing beats a soak under Cornish skies.",ir:"Smart. Infrared warms muscles deeper than water alone.",let:"Guests love a hot tub. It's often what gets a let booked."};
 document.querySelectorAll(".mood").forEach(b=>b.onclick=()=>{
   st.use=b.dataset.use;document.querySelectorAll(".mood").forEach(m=>m.setAttribute("aria-pressed",String(m===b)));
-  $("quip2").textContent=quips2[st.use];alive();setTimeout(()=>{if(step===1)go(2)},1100);
+  $("quip2").textContent=P.some(x=>fits(x,{...st,budget:15000}))?quips2[st.use]:`None of our ${useName[st.use]} tubs seat ${st.ppl}, so we'll find your closest fit.`;alive();setTimeout(()=>{if(step===1)go(2)},1100);
 });
 // step 3: budget
 const rng=$("budget");
@@ -708,29 +710,35 @@ rng.oninput=()=>{
 };
 // reveal
 const persona=()=>st.use==="ir"?"The Recovery Seeker":st.use==="let"?"The Five-Star Host":st.ppl<=3?"The Stargazer":st.ppl<=5?"The Family Unwinder":"The Garden Host";
+const useName={relax:"relaxation",ir:"infrared",let:"holiday-let"};
 function ranked(){
-  let list=P.filter(x=>fits(x)),stretch=false;
-  if(!list.length){list=P.filter(x=>fits(x,{...st,budget:15000}));stretch=true}
-  if(!list.length){list=P.filter(x=>x.s>=st.ppl);stretch=true}
-  const sc=x=>{let s=99-5*Math.max(0,x.s-st.ppl);if(st.budget<15000)s-=Math.abs(st.budget-x.p)/600;if(x.p>st.budget&&st.budget<15000)s-=6;return Math.max(72,Math.round(s))};
+  const any={...st,budget:15000},tiers=[
+    [x=>fits(x),null],[x=>fits(x,any),"budget"],
+    [x=>fits(x,{...any,ppl:st.ppl-1}),"seats"],[x=>x.s>=st.ppl,"use"],[()=>true,"use"]];
+  let list=[],stretch=null;
+  for(const [t,k] of tiers){list=P.filter(t);if(list.length){stretch=k;break}}
+  const pen={budget:8,seats:12,use:16}[stretch]||0;
+  const sc=x=>{let v=99-pen-5*Math.abs(x.s-st.ppl);if(st.budget<15000)v-=Math.abs(st.budget-x.p)/600;if(st.use&&!x.use.includes(st.use))v-=10;return Math.max(60,Math.min(stretch?88:99,Math.round(v)))};
   return {list:list.map(x=>({...x,score:sc(x)})).sort((a,b)=>b.score-a.score),stretch};
 }
 const useWhy={relax:"Made for long, unhurried soaks at the end of the day",ir:"Infrared therapy to ease aching muscles",let:"Simple to use and built for a busy changeover schedule"};
+const stretchNote={budget:"Nothing quite fits that budget, so here's the nearest fit.",seats:"Nothing ticks every box for a group your size, so here's the nearest fit.",use:"Nothing ticks every box, so here's the nearest fit."};
 $("reveal").onclick=()=>{
   go(3);
   setTimeout(()=>{
-    const {list,stretch}=ranked(),w=list[0];
-    const why=[`Seats ${w.seat.replace(" seats","")}, so there's room for all ${st.ppl===1?"of you":st.ppl}`,useWhy[st.use||"relax"],
-      stretch?`${fmt(w.p)}, just over your budget, with finance to spread the cost`:st.budget>=15000?`${fmt(w.p)}, with finance available`:`${fmt(w.p)}, within your ${fmt(st.budget)} budget`];
+    res=ranked();const {list,stretch}=res,w=list[0],u=st.use||"relax",seats=w.seat.replace(" seats","");
+    const why=[w.s>=st.ppl?`Seats ${seats}, so there's room for ${st.ppl===1?"you to stretch out":st.ppl===2?"both of you":"all "+st.ppl}`:`Seats ${seats}, the roomiest ${useName[u]} tub we have`,
+      w.use.includes(u)?useWhy[u]:`Not a dedicated ${useName[u]} model, but the best fit for ${st.ppl} people`,
+      st.budget>=15000?`${fmt(w.p)}, with finance available`:w.p>st.budget?`${fmt(w.p)}, just over your budget, with finance to spread the cost`:`${fmt(w.p)}, within your ${fmt(st.budget)} budget`];
     const ru=list.slice(1,3);
-    $("result").innerHTML=`<div class="persona">You're ${persona()}</div><h3>Meet your match</h3>
+    $("result").innerHTML=`<div class="persona">You're ${persona()}</div><h3>${stretch?"Your closest match":"Meet your match"}</h3>${stretch?`<p class="sub" style="margin:0">${stretchNote[stretch]}</p>`:""}
       <div class="win"><div class="im"><img src="${U+w.img}" alt="${w.b} ${w.n} hot tub"></div><div><span class="score">${w.score}% match</span><h4>${w.n}</h4><div style="color:rgba(255,255,255,.6);font-size:14px">${w.b} · ${w.seat}</div><div class="pr">${fmt(w.p)}</div></div></div>
       <ul class="why">${why.map(t=>`<li>${t}</li>`).join("")}</ul>
       ${ru.length?`<p class="runners">Also worth a look: ${ru.map(x=>`<a href="${x.href||"#"}">${x.n}</a> (${x.score}%)`).join(" and ")}</p>`:""}
       <div class="go"><a class="btn btn-gold" href="#showrooms">Book a wet test</a><a class="btn btn-line" href="${w.href||"#"}">View ${w.n}</a><button class="linkbtn" type="button" id="again">Start again</button></div>`;
     go(4);
     renderAll(list);
-    $("again").onclick=()=>{st.use=null;st.budget=15000;rng.value=15000;rng.oninput();document.querySelectorAll(".mood").forEach(m=>m.setAttribute("aria-pressed","false"));$("quip2").textContent="";$("allres").classList.remove("on");go(0)};
+    $("again").onclick=()=>{res=null;st.use=null;st.budget=15000;rng.value=15000;rng.oninput();document.querySelectorAll(".mood").forEach(m=>m.setAttribute("aria-pressed","false"));$("quip2").textContent="";$("allres").classList.remove("on");go(0)};
   },1800);
 };
 function renderAll(list){
