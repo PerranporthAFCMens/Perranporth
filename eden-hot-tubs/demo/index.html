@@ -76,6 +76,25 @@ nav.main a:hover{opacity:1;border-color:var(--gold)}
 .hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
 .hero .brands{display:flex;align-items:center;gap:28px;margin-top:44px;opacity:.85}
 .hero .brands img{height:26px;width:auto;filter:brightness(0) invert(1)}
+/* hero video: the still is the poster; video fades in only once it is actually playing */
+.hero .vid{position:absolute;inset:0;overflow:hidden;pointer-events:none;opacity:0;transition:opacity 1.2s ease}
+.hero.playing .vid{opacity:1}
+.hero .vid iframe{position:absolute;top:50%;left:50%;border:0;transform:translate(-50%,-50%)}
+.vid-toggle{position:absolute;z-index:3;right:24px;bottom:24px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.6);background:rgba(10,9,7,.45);color:#fff;display:none;align-items:center;justify-content:center;cursor:pointer;backdrop-filter:blur(4px)}
+.hero.has-video .vid-toggle{display:flex}
+.vid-toggle:hover{background:rgba(10,9,7,.7)}.vid-toggle:focus-visible{outline:2px solid #e3d3a3;outline-offset:3px}
+.vid-toggle svg{width:16px;height:16px;fill:currentColor}
+.vid-toggle .i-play{display:none}.hero.paused .vid-toggle .i-play{display:block}.hero.paused .vid-toggle .i-pause{display:none}
+.watch{display:inline-flex;align-items:center;gap:10px;margin-top:22px;background:none;border:0;padding:0;color:#fff;font:500 13px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;cursor:pointer;opacity:.92}
+.watch span.c{width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.7);display:flex;align-items:center;justify-content:center;transition:.2s}
+.watch:hover span.c{background:var(--gold);border-color:var(--gold)}
+.watch svg{width:13px;height:13px;fill:#fff;margin-left:2px}
+.film{position:fixed;inset:0;z-index:100;background:rgba(8,7,5,.92);display:none;align-items:center;justify-content:center;padding:24px}
+.film.open{display:flex}
+.film .box{width:min(1100px,100%);aspect-ratio:16/9;background:#000}
+.film iframe{width:100%;height:100%;border:0;display:block}
+.film .x{position:absolute;top:16px;right:16px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:none;color:#fff;font-size:26px;line-height:1;cursor:pointer}
+@media (max-width:640px){.vid-toggle{right:16px;bottom:16px}}
 @media (max-width:640px){.hero{min-height:88vh}.hero::after{background:linear-gradient(0deg,rgba(10,9,7,.9) 0%,rgba(10,9,7,.55) 55%,rgba(10,9,7,.15) 100%)}.hero .wrap{padding-bottom:40px}.hero .ctas{flex-direction:column}.hero .btn{justify-content:center;width:100%}.hero .brands{margin-top:28px}}
 
 /* trust */
@@ -273,6 +292,13 @@ footer a:hover{color:#fff}
   <img class="bg" src="https://www.edenhottubs.co.uk/app/uploads/2025/06/4P9A1002-2100x1400-9e576bbd-0014-4845-aa56-3091278d540c-1536x1024.jpg"
        srcset="https://www.edenhottubs.co.uk/app/uploads/2025/06/4P9A1002-2100x1400-9e576bbd-0014-4845-aa56-3091278d540c-768x512.jpg 768w, https://www.edenhottubs.co.uk/app/uploads/2025/06/4P9A1002-2100x1400-9e576bbd-0014-4845-aa56-3091278d540c-1536x1024.jpg 1536w"
        sizes="100vw" alt="Family relaxing together in a Jacuzzi hot tub" fetchpriority="high">
+  <!-- Background film: Eden's own hero video (Vimeo). Loaded after the page, desktop only,
+       never for reduced-motion or data-saver users. Swap data-vimeo for new footage. -->
+  <div class="vid" id="heroVid" data-vimeo="1099958688" data-hash="651849faf2" aria-hidden="true"></div>
+  <button class="vid-toggle" id="vidToggle" type="button" aria-label="Pause background video">
+    <svg class="i-pause" viewBox="0 0 16 16"><rect x="3" y="2" width="3.5" height="12"/><rect x="9.5" y="2" width="3.5" height="12"/></svg>
+    <svg class="i-play" viewBox="0 0 16 16"><path d="M4 2l10 6-10 6z"/></svg>
+  </button>
   <div class="wrap">
     <div class="eyebrow" style="color:#e3d3a3">Official Jacuzzi® dealer · Cornwall &amp; Devon</div>
     <h1>Try it before you <em>buy it.</em></h1>
@@ -281,6 +307,7 @@ footer a:hover{color:#fff}
       <a class="btn btn-gold" href="#showrooms">Book a wet test</a>
       <a class="btn btn-line" href="#finder">Find your hot tub</a>
     </div>
+    <button class="watch" type="button" id="watchFilm" data-yt="kVOhL_MKl1U"><span class="c"><svg viewBox="0 0 16 16"><path d="M4 2l10 6-10 6z"/></svg></span>Watch the Jacuzzi® film</button>
     <div class="brands">
       <img src="https://www.edenhottubs.co.uk/app/uploads/2025/06/Jacuzzi_Logo.png" alt="Jacuzzi" width="120" height="26">
       <img src="https://www.edenhottubs.co.uk/app/uploads/2025/06/Sun-and-Soul-Logo.png" alt="Sun and Soul" width="75" height="26">
@@ -456,6 +483,11 @@ footer a:hover{color:#fff}
   <a class="p" href="#showrooms"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Book a visit</a>
 </nav>
 
+<div class="film" id="film" role="dialog" aria-modal="true" aria-label="Jacuzzi film" hidden>
+  <button class="x" type="button" aria-label="Close film">&times;</button>
+  <div class="box"></div>
+</div>
+
 <div class="concept">Concept demo</div>
 
 <script>
@@ -517,6 +549,54 @@ document.getElementById("closeD").onclick=()=>{dr.classList.remove("open");dr.se
 dr.addEventListener("click",e=>{if(e.target===dr||e.target.tagName==="A"){dr.classList.remove("open")}});
 const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target)}}),{threshold:.12});
 document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+
+/* ---------- hero background video ---------- */
+(()=>{
+  const hero=document.querySelector(".hero"),box=document.getElementById("heroVid"),btn=document.getElementById("vidToggle");
+  const mqMotion=matchMedia("(prefers-reduced-motion: reduce)"),mqSmall=matchMedia("(max-width: 640px)");
+  const c=navigator.connection||{};
+  if(!box||mqMotion.matches||mqSmall.matches||c.saveData||/(^|-)2g$/.test(c.effectiveType||""))return; // keep the still
+  let f;
+  const send=(method,value)=>f&&f.contentWindow.postMessage(JSON.stringify(value===undefined?{method}:{method,value}),"https://player.vimeo.com");
+  const size=()=>{if(!f)return;const w=hero.clientWidth,h=hero.clientHeight;
+    if(w/h>16/9){f.style.width=w+"px";f.style.height=Math.ceil(w*9/16)+"px"}else{f.style.height=h+"px";f.style.width=Math.ceil(h*16/9)+"px"}};
+  const load=()=>{
+    f=document.createElement("iframe");
+    f.src=`https://player.vimeo.com/video/${box.dataset.vimeo}?h=${box.dataset.hash}&background=1&autoplay=1&loop=1&muted=1&dnt=1&playsinline=1`;
+    f.allow="autoplay; fullscreen; picture-in-picture";f.title="";f.tabIndex=-1;f.setAttribute("loading","eager");
+    f.addEventListener("load",()=>{send("addEventListener","play");send("addEventListener","playing")});
+    box.appendChild(f);size();addEventListener("resize",size,{passive:true});
+  };
+  addEventListener("message",e=>{
+    if(e.origin!=="https://player.vimeo.com"||!f||e.source!==f.contentWindow)return;
+    let d;try{d=typeof e.data==="string"?JSON.parse(e.data):e.data}catch(_){return}
+    if(d.event==="ready"){send("addEventListener","play");send("addEventListener","playing");send("addEventListener","pause")}
+    if(d.event==="play"||d.event==="playing"){hero.classList.add("playing","has-video");hero.classList.remove("paused")}
+  });
+  btn.addEventListener("click",()=>{
+    const paused=hero.classList.toggle("paused");
+    send(paused?"pause":"play");
+    btn.setAttribute("aria-label",paused?"Play background video":"Pause background video");
+  });
+  // Stop playing when the hero is off screen, unless the visitor paused it themselves
+  new IntersectionObserver(([en])=>{if(!f||hero.classList.contains("paused"))return;send(en.isIntersecting?"play":"pause")}).observe(hero);
+  // Wait until the page (and the hero still) has loaded, so the video never slows the first view
+  if(document.readyState==="complete")setTimeout(load,300);else addEventListener("load",()=>setTimeout(load,300));
+})();
+
+/* ---------- film lightbox (only loads YouTube when asked) ---------- */
+(()=>{
+  const b=document.getElementById("watchFilm"),m=document.getElementById("film");if(!b||!m)return;
+  const box=m.querySelector(".box"),x=m.querySelector(".x");
+  const close=()=>{m.classList.remove("open");m.hidden=true;box.innerHTML="";b.focus()};
+  b.addEventListener("click",()=>{
+    box.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${b.dataset.yt}?autoplay=1&rel=0&modestbranding=1&playsinline=1" title="Jacuzzi film" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+    m.hidden=false;m.classList.add("open");x.focus();
+  });
+  x.addEventListener("click",close);
+  m.addEventListener("click",e=>{if(e.target===m)close()});
+  addEventListener("keydown",e=>{if(e.key==="Escape"&&m.classList.contains("open"))close()});
+})();
 </script>
 </body>
 </html>
