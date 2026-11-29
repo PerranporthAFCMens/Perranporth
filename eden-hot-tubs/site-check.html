@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eden Site Check</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#161616;--muted:#5f5d58;--line:#e2ded4;--bg:#f6f4ee;--card:#fff;--gold:#a8955a;--bad:#b5462f;--mid:#c07d1a;--ok:#2f7d4f;--soft:#efebe0}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--ink:#ece9e2;--muted:#a9a59b;--line:#33312c;--bg:#121110;--card:#1b1a18;--gold:#c9b37a;--bad:#e27a62;--mid:#e2a54a;--ok:#6cc08a;--soft:#24221f}}
+:root[data-theme="dark"]{--ink:#ece9e2;--muted:#a9a59b;--line:#33312c;--bg:#121110;--card:#1b1a18;--gold:#c9b37a;--bad:#e27a62;--mid:#e2a54a;--ok:#6cc08a;--soft:#24221f}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Jost,system-ui,sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:600;line-height:1.2;margin:0 0 .5em}
+h1{font-size:clamp(2rem,5vw,3rem)}h2{font-size:clamp(1.4rem,3.4vw,2rem)}h3{font-size:1.1rem}
+section{padding:48px 0;border-top:1px solid var(--line)}
+header{padding:64px 0 36px}
+.eyebrow{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:.6em}
+.lede{font-size:1.12rem;color:var(--muted);max-width:740px}
+.muted{color:var(--muted)}
+.grid{display:grid;gap:14px}.g4{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.stat{font-family:"Playfair Display",serif;font-size:2.1rem;line-height:1.1;color:var(--ink)}
+.stat small{font-family:Jost;font-size:.9rem;color:var(--muted);display:block;margin-top:4px;line-height:1.4}
+.f{display:grid;grid-template-columns:92px 1fr;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
+.f:last-child{border-bottom:0}
+.sev{font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;padding:3px 8px;border-radius:99px;height:fit-content;text-align:center}
+.high{background:color-mix(in srgb,var(--bad) 15%,transparent);color:var(--bad)}
+.med{background:color-mix(in srgb,var(--mid) 15%,transparent);color:var(--mid)}
+.low{background:var(--soft);color:var(--muted)}
+.f p{margin:.2em 0 0}.f b{font-weight:600}
+.fix{color:var(--ok);font-size:.93rem;margin-top:4px}
+figure{margin:0}figure img{width:100%;height:auto;border-radius:10px;border:1px solid var(--line);display:block}
+figcaption{font-size:.85rem;color:var(--muted);margin-top:6px}
+.shots{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));margin-top:18px}
+table{width:100%;border-collapse:collapse;font-size:.92rem}th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);font-weight:500}
+.tw{overflow-x:auto}
+.note{font-size:.87rem;color:var(--muted);background:var(--soft);border-radius:10px;padding:12px 14px}
+ol.top li{margin-bottom:10px}
+footer{padding:36px 0 60px;color:var(--muted);font-size:.88rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="eyebrow">Site check · edenhottubs.co.uk · 29 November 2026</div>
+  <h1>What isn't working</h1>
+  <p class="lede">We checked all 150 pages on the site and tried the menus, tabs and search, on desktop and on a phone. Most things work well. These are the things that don't.</p>
+</header>
+</div>
+
+<section><div class="wrap">
+  <h2>Broken links</h2>
+  <div class="card">
+    <div class="f"><span class="sev high">404</span><div><b>J-LX collection link</b><p>On the Energy Efficient Hot Tubs page, the "J-LX® collection" link goes to a page that doesn't exist (/product/jacuzzi-j-lx/).</p></div></div>
+    <div class="f"><span class="sev high">404</span><div><b>"Get in touch" link in an article</b><p>In "Why hot tubs are a must-have for holiday homes", the "Get in touch" link goes to /contact-eden-hot-tubs/, which doesn't exist. The real contact page is /contact/.</p></div></div>
+    <div class="f"><span class="sev high">404</span><div><b>"Saunas" link in an article</b><p>In "What is a swim spa and is it worth it?", the "saunas" link goes to /product-category/all-hot-tubs/range/, which doesn't exist.</p></div></div>
+    <div class="f"><span class="sev low">Redirect</span><div><b>Five links go through a redirect</b><p>The Luxury and Energy Efficient Hot Tubs menu links, the Jacuzzi® brand link, one sauna article link and one contact link use old addresses. They still arrive at the right page, but each one adds a redirect.</p></div></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Wrong or conflicting information</h2>
+  <div class="card">
+    <div class="f"><span class="sev high">Specs</span><div><b>J-225 seats and power</b><p>The same page says 4 person, 4 seater, 5 person and 5 to 7 seats. It shows 13 amp in the text and 32 amp on the icon, and the breadcrumb files it under "6+ Person Hot Tubs".</p></div></div>
+    <div class="f"><span class="sev med">Address</span><div><b>Two Cornwall addresses</b><p>The contact page says Unit 1 Scorrier Retail Park. The Cornwall showroom page says Cornwall Business Park West, Enterprise Park. Both use TR16 5EZ.</p></div></div>
+    <div class="f"><span class="sev med">Warranty</span><div><b>Warranty and delivery wording</b><p>The product page lists a 2-year equipment warranty, but the servicing page says 1 year. Delivery is described as free on one page and £499 on the J-225.</p></div></div>
+  </div>
+  <div class="shots">
+    <figure><img src="screenshots/08-j225-icons-5person-32amp.jpg" alt="J-225 page showing 5 person and 32 amp icons"><figcaption>The J-225 icons say 5 person and 32 amp…</figcaption></figure>
+    <figure><img src="screenshots/09-j225-13amp-5-7-seats.jpg" alt="J-225 description saying 13 amp and 5 to 7 seats"><figcaption>…while the description says 13 amp and 5 to 7 seats.</figcaption></figure>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>On a phone</h2>
+  <div class="card">
+    <div class="f"><span class="sev high">Overlap</span><div><b>The chat bubble covers buttons</b><p>The "Got a question?" bubble sits on top of Visit Our Showroom, Buy Now and Filter Products on every page we checked.</p></div></div>
+    <div class="f"><span class="sev med">Overlap</span><div><b>The Black Friday roundel covers the logo</b><p>On the first screen of the homepage, the sale roundel sits over the Eden logo.</p></div></div>
+  </div>
+  <div class="shots">
+    <figure><img src="screenshots/10-mobile-first-screen.jpg" alt="Phone views with roundel over logo and chat bubble over buttons"><figcaption>Phone view: the roundel over the logo and the chat bubble over the buttons.</figcaption></figure>
+    <figure><img src="screenshots/11-mobile-chat-covers-buttons.jpg" alt="Chat bubble covering Buy Now and Filter buttons"><figcaption>The chat bubble over Buy Now and Filter Products.</figcaption></figure>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Checked and working</h2>
+  <p class="muted">All 150 pages load apart from the three above. Site search, the homepage collection tabs and every menu link work.</p>
+</div></section>
+
+<div class="wrap"><footer>Checked on 29 November 2026 in Chrome on desktop and at phone width. Forms were not submitted, so we didn't send test enquiries to Eden.</footer></div>
+</body>
+</html>
