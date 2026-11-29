@@ -365,7 +365,7 @@ footer a:hover{color:#fff}
   <img class="bg" src="https://www.edenhottubs.co.uk/app/uploads/2025/06/4P9A1002-2100x1400-9e576bbd-0014-4845-aa56-3091278d540c-1536x1024.jpg"
        srcset="https://www.edenhottubs.co.uk/app/uploads/2025/06/4P9A1002-2100x1400-9e576bbd-0014-4845-aa56-3091278d540c-768x512.jpg 768w, https://www.edenhottubs.co.uk/app/uploads/2025/06/4P9A1002-2100x1400-9e576bbd-0014-4845-aa56-3091278d540c-1536x1024.jpg 1536w"
        sizes="100vw" alt="Family relaxing together in a Jacuzzi hot tub" fetchpriority="high">
-  <!-- Background film: Eden's own hero video (Vimeo). Loaded after the page, desktop only,
+  <!-- Background film: Eden's own hero video (Vimeo). Loaded after the page, on all screen sizes,
        never for reduced-motion or data-saver users. Swap data-vimeo for new footage. -->
   <div class="vid" id="heroVid" data-vimeo="1099958688" data-hash="651849faf2" aria-hidden="true"></div>
   <button class="vid-toggle" id="vidToggle" type="button" aria-label="Pause background video">
@@ -704,9 +704,9 @@ document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
 /* ---------- hero background video ---------- */
 (()=>{
   const hero=document.querySelector(".hero"),box=document.getElementById("heroVid"),btn=document.getElementById("vidToggle");
-  const mqMotion=matchMedia("(prefers-reduced-motion: reduce)"),mqSmall=matchMedia("(max-width: 640px)");
+  const mqMotion=matchMedia("(prefers-reduced-motion: reduce)");
   const c=navigator.connection||{};
-  if(!box||mqMotion.matches||mqSmall.matches||c.saveData||/(^|-)2g$/.test(c.effectiveType||""))return; // keep the still
+  if(!box||mqMotion.matches||c.saveData||/(^|-)2g$/.test(c.effectiveType||""))return; // keep the still
   let f;
   const send=(method,value)=>f&&f.contentWindow.postMessage(JSON.stringify(value===undefined?{method}:{method,value}),"https://player.vimeo.com");
   const size=()=>{if(!f)return;const w=hero.clientWidth,h=hero.clientHeight;
