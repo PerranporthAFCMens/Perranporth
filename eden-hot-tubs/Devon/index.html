@@ -1,0 +1,803 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eden Hot Tubs Devon · Hot Spring® Showroom</title>
+<meta name="description" content="Prototype homepage for Eden Hot Tubs Devon, a dedicated Hot Spring® hot tub showroom.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://www.edenhottubs.co.uk">
+<link rel="preconnect" href="https://www.hotspring.co.uk">
+<link rel="preconnect" href="https://player.vimeo.com">
+<link rel="preconnect" href="https://f.vimeocdn.com">
+<script>/* Video-first hero: skip the photo unless the visitor prefers less motion or saves data */
+(()=>{const c=navigator.connection||{};if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&!c.saveData&&!/(^|-)2g$/.test(c.effectiveType||""))document.documentElement.classList.add("hero-video")})();</script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#121212; --ink:#1b1b1b; --muted:#6b675f; --line:#e6e1d6; --cream:#f4f1ea; --cream-2:#ebe6da;
+  --gold:#a8955a; --gold-d:#8c7a44; --white:#fff;
+  --serif:"Playfair Display",Georgia,serif; --sans:Jost,system-ui,sans-serif;
+  --U:"https://www.edenhottubs.co.uk/app/uploads/";
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+html,body{margin:0}
+body{background:var(--white);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+@media (max-width:640px){.wrap{padding:0 16px}}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.15;margin:0 0 .4em;letter-spacing:.005em}
+h2{font-size:clamp(28px,3.6vw,42px)}
+.eyebrow{font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:500;margin-bottom:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;font:500 14px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;padding:16px 24px;border-radius:2px;border:1px solid transparent;cursor:pointer;transition:.2s}
+.btn-gold{background:var(--gold);color:#fff}.btn-gold:hover{background:var(--gold-d)}
+.btn-line{border-color:rgba(255,255,255,.7);color:#fff}.btn-line:hover{background:#fff;color:var(--black)}
+.btn-dark{background:var(--black);color:#fff}.btn-dark:hover{background:#000}
+.btn-outline{border-color:var(--black);color:var(--black)}.btn-outline:hover{background:var(--black);color:#fff}
+section{padding:96px 0}
+@media (max-width:640px){section{padding:64px 0}}
+
+/* concept tag */
+.concept{position:fixed;left:12px;bottom:12px;z-index:60;background:rgba(18,18,18,.85);color:#e9e2cf;font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:6px 10px;border-radius:3px}
+@media (max-width:820px){.concept{display:none}}
+
+/* promo */
+.promo{background:var(--gold);color:#fff;text-align:center;font-size:13.5px;letter-spacing:.04em;padding:9px 16px}
+.promo a{text-decoration:underline;text-underline-offset:3px;margin-left:6px}
+
+/* header */
+header.site{position:sticky;top:0;z-index:50;background:var(--black);color:#fff}
+.hbar{display:flex;align-items:center;justify-content:space-between;gap:24px;height:78px}
+.logo img{height:44px;width:auto}
+nav.main{display:flex;gap:30px;font-size:14px;letter-spacing:.12em;text-transform:uppercase}
+nav.main a{white-space:nowrap;opacity:.88;padding:6px 0;border-bottom:1px solid transparent}
+nav.main a:hover{opacity:1;border-color:var(--gold)}
+.hright{display:flex;align-items:center;gap:20px}
+.hphone{font-size:15px;letter-spacing:.04em;opacity:.9;white-space:nowrap}
+.hphone small{display:block;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);opacity:1}
+.burger{display:none;background:none;border:0;color:#fff;width:44px;height:44px;cursor:pointer}
+.burger span{display:block;width:24px;height:1.5px;background:#fff;margin:6px auto}
+.hright .btn{white-space:nowrap}
+@media (max-width:1200px){nav.main{display:none}.burger{display:block}}
+@media (max-width:760px){.hphone{display:none}}
+@media (max-width:640px){.hright .btn{display:none}.hbar{height:66px}.logo img{height:36px}}
+.drawer{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:.25s}
+.drawer.open{opacity:1;pointer-events:auto}
+.drawer .panel{position:absolute;right:0;top:0;bottom:0;width:min(360px,88vw);background:var(--black);color:#fff;padding:24px;transform:translateX(100%);transition:.3s;display:flex;flex-direction:column;gap:6px}
+.drawer.open .panel{transform:none}
+.drawer .panel a{font-family:var(--serif);font-size:24px;padding:10px 0;border-bottom:1px solid #2b2b2b}
+.drawer .close{align-self:flex-end;background:none;border:0;color:#fff;font-size:30px;cursor:pointer;line-height:1}
+
+/* hero */
+.hero{position:relative;min-height:min(86vh,820px);display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:#1a1712}
+.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,9,7,.82) 0%,rgba(10,9,7,.45) 45%,rgba(10,9,7,.05) 75%),linear-gradient(0deg,rgba(10,9,7,.55),transparent 40%)}
+.hero .wrap{position:relative;z-index:2;padding-bottom:88px;padding-top:120px;width:100%}
+.hero h1{font-size:clamp(40px,6vw,76px);max-width:720px;font-weight:400}
+.hero h1 em{font-style:italic;color:#e3d3a3}
+.hero p.sub{font-size:clamp(17px,1.6vw,20px);max-width:540px;opacity:.92;font-weight:300;margin:0 0 32px}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
+.hero .brands{display:flex;align-items:center;gap:28px;margin-top:44px;opacity:.85}
+.hero .brands img{height:26px;width:auto;filter:brightness(0) invert(1)}
+/* hero video: the still is the poster; video fades in only once it is actually playing */
+.hero .vid{position:absolute;inset:0;overflow:hidden;pointer-events:none;opacity:0;transition:opacity 1.2s ease}
+.hero.playing .vid{opacity:1}
+.hero-video .hero img.bg{display:none}.hero-video .hero .vid{transition-duration:.6s}
+.hero .vid iframe{position:absolute;top:50%;left:50%;border:0;transform:translate(-50%,-50%)}
+.vid-toggle{position:absolute;z-index:3;right:24px;bottom:24px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.6);background:rgba(10,9,7,.45);color:#fff;display:none;align-items:center;justify-content:center;cursor:pointer;backdrop-filter:blur(4px)}
+.hero.has-video .vid-toggle{display:flex}
+.vid-toggle:hover{background:rgba(10,9,7,.7)}.vid-toggle:focus-visible{outline:2px solid #e3d3a3;outline-offset:3px}
+.vid-toggle svg{width:16px;height:16px;fill:currentColor}
+.vid-toggle .i-play{display:none}.hero.paused .vid-toggle .i-play{display:block}.hero.paused .vid-toggle .i-pause{display:none}
+.watch{display:inline-flex;align-items:center;gap:10px;margin-top:22px;background:none;border:0;padding:0;color:#fff;font:500 13px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;cursor:pointer;opacity:.92}
+.watch span.c{width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.7);display:flex;align-items:center;justify-content:center;transition:.2s}
+.watch:hover span.c{background:var(--gold);border-color:var(--gold)}
+.watch svg{width:13px;height:13px;fill:#fff;margin-left:2px}
+.film{position:fixed;inset:0;z-index:100;background:rgba(8,7,5,.92);display:none;align-items:center;justify-content:center;padding:24px}
+.film.open{display:flex}
+.film .box{width:min(1100px,100%);aspect-ratio:16/9;background:#000}
+.film iframe{width:100%;height:100%;border:0;display:block}
+.film .x{position:absolute;top:16px;right:16px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:none;color:#fff;font-size:26px;line-height:1;cursor:pointer}
+@media (max-width:640px){.vid-toggle{right:16px;bottom:16px}}
+@media (max-width:640px){.hero{min-height:88vh}.hero::after{background:linear-gradient(0deg,rgba(10,9,7,.9) 0%,rgba(10,9,7,.55) 55%,rgba(10,9,7,.15) 100%)}.hero .wrap{padding-bottom:40px}.hero .ctas{flex-direction:column}.hero .btn{justify-content:center;width:100%}.hero .brands{margin-top:28px}}
+
+/* trust */
+.trust{background:var(--cream);border-bottom:1px solid var(--line)}
+.trust ul{list-style:none;margin:0;padding:22px 0;display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.trust li{display:flex;gap:12px;align-items:center;font-size:14.5px;line-height:1.35}
+.trust li b{display:block;font-weight:500;font-size:15.5px}
+.trust svg{flex:none;width:30px;height:30px;stroke:var(--gold);fill:none;stroke-width:1.4}
+@media (max-width:900px){.trust ul{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:480px){.trust ul{grid-template-columns:1fr 1fr;gap:16px}.trust li{font-size:13px}.trust li b{font-size:14px}.trust svg{width:24px;height:24px}}
+
+/* finder: "Fill your tub" game */
+.finder{background:var(--white)}
+.fhead{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:28px}
+.fhead p{max-width:480px;color:var(--muted);margin:0}
+.game{background:var(--black);color:#fff;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);border-radius:2px;position:relative;overflow:hidden;min-height:520px}
+.game::before{content:"";position:absolute;inset:0;background:radial-gradient(90% 80% at 0% 0%,rgba(168,149,90,.2),transparent 60%);pointer-events:none}
+.stage{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:36px 28px;border-right:1px solid rgba(255,255,255,.08)}
+.tub{width:min(100%,340px);aspect-ratio:1;filter:drop-shadow(0 30px 40px rgba(0,0,0,.5))}
+.tub .water{transition:transform 1s cubic-bezier(.3,1.3,.5,1)}
+.tub .seat{fill:none;stroke:rgba(255,255,255,.18);stroke-width:1.5;stroke-dasharray:3 3}
+.tub .guest{fill:var(--gold);stroke:#fff;stroke-width:2;transform-box:fill-box;transform-origin:center;transform:scale(0);transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.tub .guest.on{transform:scale(1)}
+.tub .bub{fill:rgba(255,255,255,.55);opacity:0}
+.game.jets .tub .bub,.game[data-step="1"] .tub .bub.b1,.game[data-step="2"] .tub .bub.b1,.game[data-step="2"] .tub .bub.b2{animation:bub 2.2s ease-in infinite}
+.tub .bub:nth-child(2n){animation-delay:.5s!important}.tub .bub:nth-child(3n){animation-delay:1.1s!important}.tub .bub:nth-child(5n){animation-delay:1.6s!important}
+@keyframes bub{0%{opacity:0;transform:translateY(10px) scale(.6)}25%{opacity:.9}100%{opacity:0;transform:translateY(-26px) scale(1.2)}}
+.alive{text-align:center}
+.alive b{display:block;font:500 46px/1 var(--serif);color:var(--gold);transition:transform .25s}
+.alive b.pop{transform:scale(1.25)}
+.alive span{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+.play{position:relative;padding:36px 40px 32px;display:flex;flex-direction:column}
+.prog{display:flex;align-items:center;gap:10px;margin-bottom:26px;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+.prog i{flex:1;height:3px;background:rgba(255,255,255,.12);border-radius:3px;overflow:hidden;max-width:56px}
+.prog i::after{content:"";display:block;height:100%;width:0;background:var(--gold);transition:width .5s}
+.prog i.done::after{width:100%}
+.back{margin-left:auto;background:none;border:0;color:rgba(255,255,255,.7);font:500 13px var(--sans);letter-spacing:.1em;text-transform:uppercase;cursor:pointer;visibility:hidden}
+.back:hover{color:var(--gold)}
+.step{display:none;flex-direction:column;flex:1;animation:stepin .45s ease both}
+.step.on{display:flex}
+@keyframes stepin{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+.step h3{font-size:clamp(26px,3vw,36px);margin:0 0 6px}
+.step .sub{color:rgba(255,255,255,.65);margin:0 0 26px}
+.quip{min-height:26px;color:var(--gold);font:italic 400 18px var(--serif);margin:18px 0 0;transition:opacity .2s}
+.counter{display:flex;align-items:center;gap:22px}
+.counter button{width:58px;height:58px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.04);color:#fff;font:300 30px/1 var(--sans);cursor:pointer;transition:.15s}
+.counter button:hover{border-color:var(--gold);color:var(--gold)}
+.counter output{font:500 72px/1 var(--serif);min-width:70px;text-align:center}
+.counter small{font-size:15px;color:rgba(255,255,255,.6);line-height:1.3}
+.picks{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.picks button{background:none;border:1px solid rgba(255,255,255,.18);color:rgba(255,255,255,.85);font:400 14px var(--sans);padding:8px 14px;border-radius:30px;cursor:pointer}
+.picks button:hover{border-color:var(--gold);color:#fff}
+.moods{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.mood{position:relative;border:0;padding:0;cursor:pointer;border-radius:3px;overflow:hidden;aspect-ratio:3/4;background:#222;color:#fff;text-align:left;outline:2px solid transparent;outline-offset:3px;transition:outline-color .2s,transform .2s}
+.mood img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.mood::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(0,0,0,.85))}
+.mood span{position:absolute;left:14px;right:14px;bottom:14px;z-index:1;font:500 19px/1.2 var(--serif)}
+.mood span small{display:block;font:400 13px/1.35 var(--sans);color:rgba(255,255,255,.75);margin-top:5px}
+.mood:hover img{transform:scale(1.06)}
+.mood[aria-pressed="true"]{outline-color:var(--gold);transform:translateY(-4px)}
+.mood[aria-pressed="true"]::before{content:"✓";position:absolute;top:10px;right:10px;z-index:2;width:28px;height:28px;border-radius:50%;background:var(--gold);color:var(--black);display:grid;place-items:center;font-size:15px;font-weight:600}
+.budget output{display:block;font:500 54px/1 var(--serif);margin-bottom:22px}
+.budget output small{font:400 15px var(--sans);color:rgba(255,255,255,.6);margin-left:8px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:6px;background:linear-gradient(90deg,var(--gold) var(--pct,100%),rgba(255,255,255,.15) var(--pct,100%));outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:#fff;border:5px solid var(--gold);cursor:grab;box-shadow:0 4px 14px rgba(0,0,0,.4)}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:5px solid var(--gold);cursor:grab}
+.ends{display:flex;justify-content:space-between;font-size:13px;color:rgba(255,255,255,.5);margin-top:10px}
+.lineup{display:flex;flex-wrap:wrap;gap:6px;margin-top:22px}
+.lineup span{font-size:12.5px;padding:4px 10px;border-radius:20px;border:1px solid rgba(168,149,90,.5);color:#e9e2cf;transition:.3s}
+.lineup span.out{opacity:.25;text-decoration:line-through;border-color:rgba(255,255,255,.15)}
+.go{margin-top:auto;padding-top:26px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.warm{align-items:center;justify-content:center;text-align:center}
+.warm .dots{display:flex;gap:8px;margin:18px 0 26px}
+.warm .dots i{width:10px;height:10px;border-radius:50%;background:var(--gold);animation:dot 1s infinite ease-in-out}
+.warm .dots i:nth-child(2){animation-delay:.15s}.warm .dots i:nth-child(3){animation-delay:.3s}
+@keyframes dot{0%,100%{transform:translateY(0);opacity:.4}50%{transform:translateY(-10px);opacity:1}}
+.warm blockquote{margin:0;max-width:380px;font:italic 400 19px/1.45 var(--serif);color:rgba(255,255,255,.85)}
+.warm cite{display:block;margin-top:10px;font:400 13px var(--sans);font-style:normal;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+.persona{font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+.win{display:grid;grid-template-columns:150px 1fr;gap:20px;align-items:center;background:rgba(255,255,255,.05);border:1px solid rgba(168,149,90,.45);padding:16px;border-radius:3px;margin:16px 0 18px}
+.win .im{background:#fff;border-radius:2px;aspect-ratio:1;display:grid;place-items:center;padding:8px}
+.win .im img{width:100%;height:100%;object-fit:contain}
+.win h4{font:500 28px/1.1 var(--serif);margin:2px 0 4px}
+.win .pr{font:500 20px var(--serif);color:#e9e2cf}
+.score{display:inline-flex;align-items:center;gap:6px;background:var(--gold);color:var(--black);font-size:12px;font-weight:600;letter-spacing:.08em;padding:4px 10px;border-radius:20px}
+.why{list-style:none;padding:0;margin:0 0 4px;display:grid;gap:8px;font-size:15.5px;color:rgba(255,255,255,.85)}
+.why li{display:flex;gap:10px}.why li::before{content:"";flex:0 0 18px;height:18px;margin-top:3px;border-radius:50%;background:rgba(168,149,90,.2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a8955a' stroke-width='3'%3E%3Cpath d='M6 12l4 4 8-8'/%3E%3C/svg%3E") center/12px no-repeat}
+.runners{font-size:14px;color:rgba(255,255,255,.6);margin-top:12px}
+.runners a{color:#e9e2cf;text-decoration:underline;text-underline-offset:3px}
+.linkbtn{background:none;border:0;color:rgba(255,255,255,.75);font:500 13px var(--sans);letter-spacing:.1em;text-transform:uppercase;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+.linkbtn:hover{color:var(--gold)}
+.allres{display:none}.allres.on{display:block}
+@media (max-width:900px){
+  .game{grid-template-columns:1fr;min-height:0}
+  .stage{flex-direction:row;padding:18px 16px;border-right:0;border-bottom:1px solid rgba(255,255,255,.08);gap:16px}
+  .tub{width:120px;flex:0 0 120px}
+  .alive{text-align:left}.alive b{font-size:38px}
+  .play{padding:22px 16px 22px}
+  .moods{grid-template-columns:1fr;gap:10px}
+  .mood{aspect-ratio:auto;height:96px}
+  .mood span{top:50%;bottom:auto;transform:translateY(-50%);left:16px;right:50px}
+  .mood::after{background:linear-gradient(90deg,rgba(0,0,0,.85) 30%,rgba(0,0,0,.25))}
+  .counter output{font-size:60px}
+  .win{grid-template-columns:96px 1fr;gap:14px}.win h4{font-size:23px}
+}
+@media (prefers-reduced-motion:reduce){.step,.tub .bub,.warm .dots i{animation:none!important}}
+.fmeta{display:flex;justify-content:space-between;align-items:center;margin:26px 0 18px;font-size:15px;color:var(--muted)}
+.fmeta b{color:var(--gold-d);font:500 22px var(--serif);margin-right:2px}
+.reset{background:none;border:0;color:var(--gold-d);font:500 14px var(--sans);letter-spacing:.06em;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+@media (max-width:1000px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:720px){.grid{grid-template-columns:repeat(2,1fr);gap:14px}}
+.card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);transition:.2s;position:relative}
+.card:hover{border-color:var(--gold);box-shadow:0 14px 30px -18px rgba(0,0,0,.3)}
+.card .im{aspect-ratio:1/1;background:#fff;display:grid;place-items:center;padding:18px;border-bottom:1px solid var(--line)}
+.card .im img{width:100%;height:100%;object-fit:contain}
+.card .bd{padding:16px 16px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card .br{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-d)}
+.card h3{font-size:20px;margin:0}
+.card .meta{display:flex;gap:10px;font-size:13.5px;color:var(--muted);flex-wrap:wrap}
+.card .meta span{display:inline-flex;align-items:center;gap:5px}
+.card .pr{margin-top:auto;padding-top:8px;display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.card .pr b{font-family:var(--serif);font-size:22px;font-weight:500}
+.card .pr small{font-size:12.5px;color:var(--muted)}
+.card .tag{position:absolute;top:10px;left:10px;background:var(--black);color:#fff;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;padding:4px 8px}
+.card .tag.ir{background:#7b2d26}
+.empty{display:none;padding:40px;text-align:center;background:var(--cream);color:var(--muted)}
+@media (max-width:480px){.card h3{font-size:17px}.card .pr b{font-size:19px}.card .bd{padding:12px}.card .im{padding:10px}}
+
+/* range */
+.range{background:var(--black);color:#fff}
+.range .rgrid{display:grid;grid-template-columns:1.3fr 1fr 1fr;grid-template-rows:280px 280px;gap:16px;margin-top:36px}
+.tile{position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:24px;color:#fff;background:#222}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.tile:hover img{transform:scale(1.04)}
+.tile::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.7),rgba(0,0,0,0) 60%)}
+.tile div{position:relative;z-index:2}
+.tile h3{font-size:26px;margin:0 0 2px}
+.tile span{font-size:14px;letter-spacing:.08em;opacity:.85}
+.tile.big{grid-row:span 2}
+.tile.big h3{font-size:34px}
+@media (max-width:900px){.range .rgrid{grid-template-columns:1fr 1fr;grid-template-rows:none;grid-auto-rows:220px}.tile.big{grid-column:span 2;grid-row:auto}}
+@media (max-width:520px){.range .rgrid{grid-auto-rows:170px;gap:10px}.tile{padding:14px}.tile h3{font-size:20px}.tile.big h3{font-size:26px}.tile:not(.big) span{display:none}}
+
+/* showrooms */
+.shows{background:var(--cream)}
+.shead{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:40px}
+.shead p{color:var(--muted);margin:0}
+@media (max-width:820px){.shead{grid-template-columns:1fr;gap:12px}}
+.sgrid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+@media (max-width:820px){.sgrid{grid-template-columns:1fr}}
+.show{background:#fff;display:grid;grid-template-rows:auto 1fr}
+.show .ph{aspect-ratio:16/10;overflow:hidden;position:relative}
+.show .ph img{width:100%;height:100%;object-fit:cover}
+.show .ph .lbl{position:absolute;left:16px;top:16px;background:rgba(18,18,18,.82);color:#fff;font-size:12px;letter-spacing:.16em;text-transform:uppercase;padding:6px 10px}
+.show .bd{padding:28px;display:grid;gap:14px}
+.show h3{font-size:28px;margin:0}
+.show dl{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin:0;font-size:15px}
+.show dt{color:var(--muted)}
+.show dd{margin:0}
+.show .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+@media (max-width:520px){.show .bd{padding:20px}.show .acts .btn{flex:1;justify-content:center;padding:14px 12px}}
+
+/* steps */
+.steps .sg{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:40px;counter-reset:s}
+.steps .st{border-top:1px solid var(--black);padding-top:22px;counter-increment:s}
+.steps .st::before{content:"0" counter(s);font-family:var(--serif);font-size:44px;color:var(--gold);display:block;line-height:1;margin-bottom:14px}
+.steps .st h3{font-size:24px}
+.steps .st p{color:var(--muted);margin:0}
+@media (max-width:820px){.steps .sg{grid-template-columns:1fr;gap:28px}}
+
+/* split */
+.split{display:grid;grid-template-columns:1fr 1fr;min-height:560px;background:var(--black);color:#fff}
+.split .img{position:relative;overflow:hidden}
+.split .img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.split .txt{padding:80px clamp(24px,6vw,96px);display:flex;flex-direction:column;justify-content:center}
+.split .txt p{opacity:.8;font-weight:300;max-width:480px}
+.split ul{list-style:none;padding:0;margin:8px 0 28px;display:grid;gap:10px}
+.split li{display:flex;gap:12px;align-items:baseline;font-size:16px}
+.split li::before{content:"";width:18px;height:1px;background:var(--gold);flex:none;transform:translateY(-4px)}
+@media (max-width:820px){.split{grid-template-columns:1fr}.split .img{min-height:280px}.split .txt{padding:48px 16px}}
+
+/* reviews */
+.reviews{background:#fff;text-align:center}
+.rgrid2{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:44px;text-align:left}
+@media (max-width:900px){.rgrid2{grid-template-columns:1fr}}
+.rv{background:var(--cream);padding:32px;display:flex;flex-direction:column;gap:16px}
+.rv .stars{color:var(--gold);letter-spacing:3px;font-size:15px}
+.rv q{font-family:var(--serif);font-size:22px;line-height:1.35;quotes:"\201C" "\201D"}
+.rv .who{margin-top:auto;font-size:14px;color:var(--muted)}
+.rv .who b{display:block;color:var(--ink);font-weight:500;font-size:15px}
+.rv.feature{background:var(--black);color:#fff}
+.rv.feature .who{color:#bdb6a6}.rv.feature .who b{color:#fff}
+.tp{margin-top:32px;font-size:15px;color:var(--muted)}
+.tp a{color:var(--gold-d);text-decoration:underline;text-underline-offset:3px}
+
+/* instagram */
+.insta{background:var(--cream)}
+.ighead{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.igid{display:flex;align-items:center;gap:16px}
+.igav{width:68px;height:68px;border-radius:50%;padding:3px;background:conic-gradient(from 200deg,#f9ce34,#ee2a7b,#6228d7,#f9ce34);flex:0 0 68px}
+.igav span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:var(--black);border:3px solid var(--cream)}
+.igav img{width:44px;height:auto}
+.igid b{display:flex;align-items:center;gap:6px;font:500 19px var(--sans)}
+.igid small{display:block;color:var(--muted);font-size:14.5px}
+.igfollow{display:inline-flex;align-items:center;gap:10px}
+.igfollow svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2}
+.iglive{display:inline-flex;align-items:center;gap:6px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.iglive i{width:8px;height:8px;border-radius:50%;background:#2fb36b;box-shadow:0 0 0 0 rgba(47,179,107,.6);animation:igp 2s infinite}
+@keyframes igp{70%{box-shadow:0 0 0 8px rgba(47,179,107,0)}100%{box-shadow:0 0 0 0 rgba(47,179,107,0)}}
+.iggrid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+@media (max-width:900px){.iggrid{grid-template-columns:repeat(3,1fr);gap:4px}}
+.igp{position:relative;aspect-ratio:1;overflow:hidden;background:#ddd;display:block}
+.igp img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.igp .ov{position:absolute;inset:0;background:rgba(18,18,18,.6);color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;padding:14px;text-align:center;opacity:0;transition:opacity .25s}
+.igp .ov p{margin:0;font-size:13px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.igp .ov span{display:flex;gap:16px;font-weight:600;font-size:14px}
+.igp .ov svg,.igp .kind{width:18px;height:18px;fill:#fff}
+.igp .kind{position:absolute;top:8px;right:8px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))}
+.igp:hover img{transform:scale(1.06)}.igp:hover .ov,.igp:focus-visible .ov{opacity:1}
+.igfoot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:18px;font-size:14px;color:var(--muted)}
+.igfoot a{color:var(--gold-d);text-decoration:underline;text-underline-offset:3px}
+@media (prefers-reduced-motion:reduce){.iglive i{animation:none}}
+
+/* deals */
+.deals{background:var(--cream)}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px;margin-top:32px}
+.deal{min-width:0;background:#fff;display:grid;grid-template-columns:96px 1fr;gap:14px;padding:14px;align-items:center;border:1px solid var(--line)}
+.deal img{width:96px;height:96px;object-fit:contain}
+.deal .br{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.deal h3{font-size:18px;margin:2px 0}
+.deal s{color:var(--muted);font-size:14px;margin-right:6px}
+.deal b{font-family:var(--serif);font-size:20px;font-weight:500;color:#7b2d26}
+
+
+/* faq */
+.faq .fg{display:grid;grid-template-columns:1fr 1.4fr;gap:60px}
+@media (max-width:820px){.faq .fg{grid-template-columns:1fr;gap:20px}}
+details{border-bottom:1px solid var(--line);padding:20px 0}
+summary{cursor:pointer;list-style:none;font-family:var(--serif);font-size:21px;display:flex;justify-content:space-between;gap:20px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:var(--sans);font-weight:300;font-size:26px;line-height:1;color:var(--gold)}
+details[open] summary::after{content:"\2212"}
+details p{color:var(--muted);margin:12px 0 0;max-width:640px}
+
+/* footer */
+footer.site{background:var(--black);color:#cfc9bb;padding:72px 0 120px;font-size:15px}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px}
+@media (max-width:900px){.fgrid{grid-template-columns:1fr 1fr}}
+footer h4{font:500 12px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:0 0 16px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+footer a:hover{color:#fff}
+.fbot{border-top:1px solid #2b2b2b;margin-top:48px;padding-top:24px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13px;color:#8f897c}
+
+/* mobile action bar */
+.mbar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:55;background:#fff;border-top:1px solid var(--line);grid-template-columns:1fr 1fr 1.3fr}
+.mbar a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 4px 10px;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
+.mbar svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.6}
+.mbar a.p{background:var(--gold);color:#fff}
+@media (max-width:820px){.mbar{display:grid}}
+
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .7s,transform .7s}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.tile img{transition:none}}
+/* Devon prototype additions */
+.phold{display:inline-block;vertical-align:middle;font:500 10px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;background:#f3e3b5;color:#6b5410;padding:4px 7px;border-radius:2px;margin-left:6px}
+.hero .brands{gap:18px;flex-wrap:wrap;color:#fff}
+.hsword{font:500 26px/1 var(--serif);letter-spacing:.02em}.hsword sup{font-size:.45em}
+.hsline{font-size:13px;letter-spacing:.14em;text-transform:uppercase;opacity:.8}
+.tile.prod{background:radial-gradient(120% 90% at 50% 30%,#3a4b52 0%,#141a1c 70%)}
+.tile.prod img{object-fit:contain;padding:18px 18px 64px}
+.tile.big.prod img{padding:30px 30px 90px}
+.film .box.v{width:auto;height:min(86vh,900px);aspect-ratio:9/16;max-width:100%}
+</style>
+</head>
+<body>
+
+<div class="promo">Now open: Devon's dedicated Hot Spring® showroom. Wet tests every day except Sunday <a href="#showroom">Book yours</a></div>
+
+<header class="site">
+  <div class="wrap hbar">
+    <a class="logo" href="#" aria-label="Eden Hot Tubs Devon home"><img src="https://www.edenhottubs.co.uk/app/uploads/2025/03/top-logo.svg" alt="Eden Hot Tubs" width="200" height="44"></a>
+    <nav class="main" aria-label="Main">
+      <a href="#finder">Hot Tubs</a><a href="#range">Collections</a><a href="#water">Water care</a><a href="#showroom">Showroom</a><a href="#faq">Aftercare</a>
+    </nav>
+    <div class="hright">
+      <a class="hphone" href="tel:08003687870"><small>Free advice</small>0800 368 7870</a>
+      <a class="btn btn-gold" href="#showroom">Book a visit</a>
+      <button class="burger" aria-label="Open menu" id="burger"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="drawer" id="drawer" aria-hidden="true">
+  <div class="panel">
+    <button class="close" id="closeD" aria-label="Close menu">&times;</button>
+    <a href="#finder">Hot Tubs</a><a href="#range">Collections</a><a href="#water">Water care</a><a href="#showroom">Showroom</a><a href="#faq">Aftercare</a>
+    <a class="btn btn-gold" href="#showroom" style="font-family:var(--sans);font-size:14px;margin-top:20px;justify-content:center;border:0">Book a showroom visit</a>
+    <a href="tel:08003687870" style="font-family:var(--sans);font-size:16px;border:0;text-align:center">0800 368 7870</a>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero" style="padding:0">
+  <img class="bg" src="https://www.hotspring.co.uk/wp-content/uploads/2022/03/hot-spring-hlc-grandee-man-laughing-in-sun-4x3_1200x900-1024x768-1.webp"
+       sizes="100vw" alt="Friends laughing in a Hot Spring Highlife Grandee hot tub" loading="lazy">
+  <!-- Background film: Eden's own hero video (Vimeo, abstract water). Swap data-vimeo for Devon or Hot Spring footage. -->
+  <div class="vid" id="heroVid" data-vimeo="1099958688" data-hash="651849faf2" aria-hidden="true"></div>
+  <button class="vid-toggle" id="vidToggle" type="button" aria-label="Pause background video">
+    <svg class="i-pause" viewBox="0 0 16 16"><rect x="3" y="2" width="3.5" height="12"/><rect x="9.5" y="2" width="3.5" height="12"/></svg>
+    <svg class="i-play" viewBox="0 0 16 16"><path d="M4 2l10 6-10 6z"/></svg>
+  </button>
+  <div class="wrap">
+    <div class="eyebrow" style="color:#e3d3a3">Hot Spring® specialist · Devon</div>
+    <h1>Feel the water <em style="white-space:nowrap">first.</em></h1>
+    <p class="sub">Devon's showroom dedicated to Hot Spring®, with more than 40 years of hydrotherapy behind every tub. Book a wet test, try the famous Moto-Massage® jets, then let our own team deliver, install and look after your tub for years to come.</p>
+    <div class="ctas">
+      <a class="btn btn-gold" href="#showroom">Book a wet test</a>
+      <a class="btn btn-line" href="#finder">Find your hot tub</a>
+    </div>
+    <button class="watch" type="button" id="watchFilm" data-src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1663485534880707%2F&amp;show_text=false&amp;autoplay=true&amp;width=500"><span class="c"><svg viewBox="0 0 16 16"><path d="M4 2l10 6-10 6z"/></svg></span>Take the showroom tour</button>
+    <div class="brands"><span class="hsword">Hot Spring<sup>®</sup></span><span class="hsline">Highlife · Limelight · Hot Spot · Freeflow</span></div>
+  </div>
+</section>
+
+<!-- TRUST -->
+<div class="trust">
+  <div class="wrap">
+    <ul>
+      <li><svg viewBox="0 0 32 32"><path d="M16 3l3.6 7.4 8.1 1.2-5.9 5.7 1.4 8.1L16 21.6l-7.2 3.8 1.4-8.1-5.9-5.7 8.1-1.2z"/></svg><div><b>Hot Spring® specialist</b>26 models, 4 collections</div></li>
+      <li><svg viewBox="0 0 32 32"><path d="M4 28V12l12-8 12 8v16z"/><path d="M12 28v-9h8v9"/></svg><div><b>Devon showroom</b>Wet test before you buy</div></li>
+      <li><svg viewBox="0 0 32 32"><path d="M3 9h16v13H3zM19 14h6l4 4v4h-10"/><circle cx="9" cy="24" r="2.5"/><circle cx="24" cy="24" r="2.5"/></svg><div><b>Delivered &amp; installed</b>By our own team</div></li>
+      <li><svg viewBox="0 0 32 32"><path d="M16 4c5 7 8 11 8 15a8 8 0 01-16 0c0-4 3-8 8-15z"/></svg><div><b>Salt water ready</b>FreshWater® on most models</div></li>
+    </ul>
+  </div>
+</div>
+
+<!-- FINDER -->
+<section class="finder" id="finder">
+  <div class="wrap">
+    <div class="fhead reveal">
+      <div><div class="eyebrow">Hot tub finder</div><h2>Fill your tub</h2></div>
+      <p>Three quick questions, about 30 seconds. Watch your tub fill up as you go, and we'll match you with the Hot Spring® that suits you and your garden.</p>
+    </div>
+    <div class="game reveal" id="game" data-step="0">
+      <div class="stage">
+        <svg class="tub" viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="wg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5a9aa6"/><stop offset="1" stop-color="#235460"/></linearGradient><clipPath id="basin"><rect x="22" y="22" width="156" height="156" rx="22"/></clipPath></defs><rect x="5" y="5" width="190" height="190" rx="30" fill="#2a2620" stroke="#6e6040" stroke-width="2"/><rect x="22" y="22" width="156" height="156" rx="22" fill="#171d1f"/><g clip-path="url(#basin)"><g class="water" id="water" style="transform:translateY(156px)"><rect x="0" y="22" width="200" height="190" fill="url(#wg)"/><path d="M0 22q12-5 25 0t25 0 25 0 25 0 25 0 25 0 25 0 25 0" fill="none" stroke="#c9b67e" stroke-width="2"/></g><circle class="bub b1" cx="70" cy="80" r="2"/><circle class="bub b2" cx="120" cy="70" r="3"/><circle class="bub b3" cx="95" cy="110" r="4"/><circle class="bub b1" cx="130" cy="125" r="2"/><circle class="bub b2" cx="65" cy="125" r="3"/><circle class="bub b3" cx="110" cy="90" r="4"/><circle class="bub b1" cx="85" cy="140" r="2"/><circle class="bub b2" cx="140" cy="95" r="3"/><circle class="bub b3" cx="100" cy="75" r="4"/><circle class="bub b1" cx="75" cy="100" r="2"/></g><circle class="seat" cx="56" cy="48" r="13"/><circle class="seat" cx="100" cy="42" r="13"/><circle class="seat" cx="144" cy="48" r="13"/><circle class="seat" cx="158" cy="100" r="13"/><circle class="seat" cx="144" cy="152" r="13"/><circle class="seat" cx="100" cy="158" r="13"/><circle class="seat" cx="56" cy="152" r="13"/><circle class="seat" cx="42" cy="100" r="13"/><circle class="guest" cx="56" cy="48" r="11"/><circle class="guest" cx="100" cy="42" r="11"/><circle class="guest" cx="144" cy="48" r="11"/><circle class="guest" cx="158" cy="100" r="11"/><circle class="guest" cx="144" cy="152" r="11"/><circle class="guest" cx="100" cy="158" r="11"/><circle class="guest" cx="56" cy="152" r="11"/><circle class="guest" cx="42" cy="100" r="11"/></svg>
+        <div class="alive" aria-live="polite"><b id="alive">26</b><span id="aliveLbl">tubs in the running</span></div>
+      </div>
+      <div class="play">
+        <div class="prog"><span id="stepLbl">Step 1 of 3</span><i></i><i></i><i></i><button class="back" id="back" type="button">← Back</button></div>
+
+        <div class="step on" data-s="0">
+          <h3>Who's getting in?</h3>
+          <p class="sub">Count everyone who'll regularly be in the tub.</p>
+          <div class="counter"><button type="button" id="minus" aria-label="One fewer person">−</button><output id="ppl">2</output><button type="button" id="plus" aria-label="One more person">+</button><small id="pplLbl">people</small></div>
+          <div class="picks"><button type="button" data-p="2">Just the two of us</button><button type="button" data-p="4">The family</button><button type="button" data-p="7">The whole gang</button></div>
+          <p class="quip" id="quip1"></p>
+          <div class="go"><button class="btn btn-gold" type="button" data-next>Next: your perfect evening</button></div>
+        </div>
+
+        <div class="step" data-s="1">
+          <h3>Picture your perfect evening</h3>
+          <p class="sub">Pick the one that sounds most like you.</p>
+          <div class="moods">
+            <button class="mood" type="button" data-use="relax" aria-pressed="false"><img loading="lazy" src="https://www.hotspring.co.uk/wp-content/uploads/2022/04/hot-spring-couple-embracing-in-hot-tub-1200x900.jpg" alt=""><span>Stargazing after work<small>Long, slow soaks to switch off</small></span></button>
+            <button class="mood" type="button" data-use="therapy" aria-pressed="false"><img loading="lazy" src="https://www.hotspring.co.uk/wp-content/uploads/2025/08/HSS308_Legendary-Massage-1200x900-1.webp" alt=""><span>Easing sore muscles<small>Deep massage from Moto-Massage® jets</small></span></button>
+            <button class="mood" type="button" data-use="let" aria-pressed="false"><img loading="lazy" src="https://www.hotspring.co.uk/wp-content/uploads/2022/04/hot-spring-couple-admiring-spa.jpg" alt=""><span>Guests arriving Saturday<small>A holiday let that earns its keep</small></span></button>
+          </div>
+          <p class="quip" id="quip2"></p>
+        </div>
+
+        <div class="step budget" data-s="2">
+          <h3>How much space do you have?</h3>
+          <p class="sub">Slide to the longest side of the spot you have in mind. We'll check access on your free site survey.</p>
+          <output id="bud">290 cm<small>or more</small></output>
+          <input type="range" id="space" min="180" max="290" step="5" value="290" aria-label="Longest side of your space in centimetres">
+          <div class="ends"><span>1.8 m</span><span>2.9 m+</span></div>
+          <div class="lineup" id="lineup"></div>
+          <div class="go"><button class="btn btn-gold" type="button" id="reveal">Find my match</button></div>
+        </div>
+
+        <div class="step warm" data-s="3">
+          <h3>Warming up the water…</h3>
+          <div class="dots"><i></i><i></i><i></i></div>
+          <blockquote>“Very helpful and didn't pressure us when we visited.”<cite>Jeremy Gilson · ★★★★★</cite></blockquote>
+        </div>
+
+        <div class="step" data-s="4" id="result"></div>
+      </div>
+    </div>
+    <div class="allres" id="allres">
+      <div class="fmeta"><span id="count"></span></div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </div>
+</section>
+
+<!-- RANGE -->
+<section class="range" id="range">
+  <div class="wrap">
+    <div class="eyebrow">The Hot Spring® collections</div>
+    <h2 style="max-width:620px">Four collections. One showroom to try them all.</h2>
+    <div class="rgrid">
+      <a class="tile big prod" href="model.html?m=grandee"><img loading="lazy" src="https://www.hotspring.co.uk/wp-content/uploads/2024/04/hot-spring-hlc-extreme-angle-desktop-1000x564-2024.png" alt="Hot Spring Highlife hot tub"><div><h3>Highlife®</h3><span>Our best · 8 models · 3 to 7 seats</span></div></a>
+      <a class="tile prod" href="model.html?m=pulse"><img loading="lazy" src="https://www.hotspring.co.uk/wp-content/uploads/2024/04/hot-spring-llc-extreme-angle-16x9-1000x564-2024.png" alt="Hot Spring Limelight hot tub"><div><h3>Limelight®</h3><span>A cut above · 4 to 7 seats</span></div></a>
+      <a class="tile prod" href="model.html?m=rhythm"><img loading="lazy" src="https://www.hotspring.co.uk/wp-content/uploads/2024/04/hot-spring-hsc-extreme-angle-16x9-1000x564-2024.png" alt="Hot Spring Hot Spot hot tub"><div><h3>Hot Spot®</h3><span>The essentials · 2 to 7 seats</span></div></a>
+      <a class="tile prod" href="model.html?m=monterey"><img loading="lazy" src="https://www.hotspring.co.uk/wp-content/uploads/2026/04/freeflow-modelicon.png" alt="Hot Spring Freeflow hot tub"><div><h3>Freeflow®</h3><span>Light &amp; simple · 2 to 6 seats</span></div></a>
+      <a class="tile" href="#faq"><img loading="lazy" src="https://www.hotspring.co.uk/wp-content/uploads/2025/04/hot-spring-home-page-cold-plunge-section-1.jpg" alt="Hot Spring Vigor cold plunge"><div><h3>Cold plunge</h3><span>Vigor™ · hot and cold therapy</span></div></a>
+    </div>
+  </div>
+</section>
+
+<!-- SHOWROOM -->
+<section class="shows" id="showroom">
+  <div class="wrap">
+    <div class="shead reveal">
+      <div><div class="eyebrow">Visit us</div><h2>Devon's home of Hot Spring®</h2></div>
+      <p>See, sit in and wet test models from every Hot Spring® collection. No appointment needed to browse, but book a wet test and we'll have your chosen tub warm and ready. Bring your garden measurements and we'll help you plan it.</p>
+    </div>
+    <div class="sgrid">
+      <article class="show reveal">
+        <div class="ph"><img loading="lazy" src="https://www.edenhottubs.co.uk/app/uploads/2026/05/4-1024x768.jpeg" alt="Inside the Eden Hot Tubs Devon showroom"><span class="lbl">Devon</span></div>
+        <div class="bd">
+          <h3>Plymouth showroom <span class="phold">Placeholder</span></h3>
+          <dl><dt>Where</dt><dd>Strode Retail Park, Plympton PL7 4AY · 5 minutes off the A38</dd><dt>Open</dt><dd>Mon to Sat 10:00 to 16:00 · Sunday by appointment</dd><dt>Parking</dt><dd>Free, on site</dd></dl>
+          <div class="acts"><a class="btn btn-dark" href="#">Book a wet test</a><a class="btn btn-outline" href="#">Directions</a></div>
+        </div>
+      </article>
+      <article class="show reveal">
+        <div class="ph"><img loading="lazy" src="https://www.hotspring.co.uk/wp-content/uploads/2023/04/HSS40-New-image-1200x900.webp" alt="Hot Spring hot tub in a garden"><span class="lbl">At home</span></div>
+        <div class="bd">
+          <h3>Free garden survey</h3>
+          <dl><dt>Covers</dt><dd>Access, base and power supply, anywhere in Devon</dd><dt>Power</dt><dd>Most Hot Spring® tubs need a 16 or 20 amp supply. We'll tell you exactly what yours needs</dd><dt>Time</dt><dd>About 30 minutes</dd></dl>
+          <div class="acts"><a class="btn btn-dark" href="#">Book a survey</a><a class="btn btn-outline" href="tel:08003687870">Call us</a></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- STEPS -->
+<section class="steps">
+  <div class="wrap">
+    <div class="eyebrow">How it works</div>
+    <h2 style="max-width:640px">From first visit to first soak, we handle everything</h2>
+    <div class="sg">
+      <div class="st reveal"><h3>Try it</h3><p>Visit the showroom, sit in the models you like and book a wet test to feel the jets for yourself.</p></div>
+      <div class="st reveal"><h3>We plan it</h3><p>We check access to your garden, the base and the power supply, so there are no surprises on delivery day.</p></div>
+      <div class="st reveal"><h3>We install &amp; support it</h3><p>Our own team delivers, installs and hands over your hot tub, then looks after it with servicing, warranty and supplies.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SPLIT: WATER CARE -->
+<div class="split" id="water">
+  <div class="img"><img loading="lazy" src="https://www.hotspring.co.uk/wp-content/uploads/2026/04/hss-homepage-woman-touching-water-grandee.png" alt="Woman touching the water of a Hot Spring Grandee"></div>
+  <div class="txt">
+    <div class="eyebrow">Why Hot Spring®</div>
+    <h2>Smarter water starts here</h2>
+    <p>Hot Spring® has more than 40 years of hydrotherapy behind it. Most of the range is ready for the FreshWater® salt system, which makes its own chlorine from a little salt for softer water and far less upkeep.</p>
+    <ul><li>FreshWater® salt system, included on every Highlife®</li><li>Moto-Massage® DX, the jet that travels up and down your back</li><li>Energy Smart™ insulation to keep running costs down</li><li>Up to 7 years on the shell, depending on the collection</li></ul>
+    <div><a class="btn btn-gold" href="#finder">Find your hot tub</a></div>
+  </div>
+</div>
+
+<!-- REVIEWS -->
+<section class="reviews">
+  <div class="wrap">
+    <div class="eyebrow">Our customers</div>
+    <h2>Trusted across Devon and Cornwall</h2>
+    <div class="rgrid2">
+      <figure class="rv feature reveal" style="margin:0"><div class="stars">★★★★★</div><q>The service was incredible from start to finish.</q><figcaption class="who"><b>Adam Handling</b>Michelin-starred chef</figcaption></figure>
+      <figure class="rv reveal" style="margin:0"><div class="stars">★★★★★</div><q>His customer service is faultless. Great local company.</q><figcaption class="who"><b>Rudi Grenfell</b>Hot tub customer</figcaption></figure>
+      <figure class="rv reveal" style="margin:0"><div class="stars">★★★★★</div><q>Very helpful and didn't pressure us when we visited.</q><figcaption class="who"><b>Jeremy Gilson</b>Hot tub customer</figcaption></figure>
+    </div>
+    <p class="tp">Read more reviews on <a href="#">Trustpilot</a>. A live Trustpilot score would sit here.</p>
+  </div>
+</section>
+
+<!-- INSTAGRAM -->
+<section class="insta" id="instagram">
+  <div class="wrap">
+    <div class="ighead reveal">
+      <div class="igid"><a class="igav" href="https://www.instagram.com/edenhottubs/" target="_blank" rel="noopener" aria-label="Eden Hot Tubs on Instagram"><span><img src="https://www.edenhottubs.co.uk/app/uploads/2025/03/top-logo.svg" alt=""></span></a>
+        <div><b>@edenhottubs</b><small>New arrivals, Devon garden installs and showroom news</small></div></div>
+      <div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap"><span class="iglive"><i></i>Live from Instagram</span><a class="btn btn-dark igfollow" href="https://www.instagram.com/edenhottubs/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor"/></svg>Follow us</a></div>
+    </div>
+    <div class="iggrid reveal" id="iggrid"></div>
+    <div class="igfoot"><span>Tag <b>#EdenHotTubs</b> in your garden photos to be featured here.</span><a href="https://www.instagram.com/edenhottubs/" target="_blank" rel="noopener">View more on Instagram</a></div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="wrap fg">
+    <div><div class="eyebrow">Good to know</div><h2>Questions we're often asked</h2><p style="color:var(--muted)">Can't find your answer? Call 0800 368 7870 or pop into the showroom.</p></div>
+    <div>
+      <details open><summary>Do I need an appointment to visit?</summary><p>No, you can drop in Monday to Saturday, 10:00 to 16:00. To wet test a particular model, book ahead and we'll have it ready.</p></details>
+      <details><summary>Is delivery and installation included?</summary><p>Our own team delivers and installs every hot tub. We'll confirm exactly what's included for your model and garden when we survey your site.</p></details>
+      <details><summary>What power supply do I need?</summary><p>Hot Spot®, Limelight® and the smaller Highlife® models run on a 16 amp supply. The larger Highlife® models need 20 amp, and the Prism® needs 16 + 25 amp. Every product page shows this, and we'll check it on your survey.</p></details>
+      <details><summary>What is the FreshWater® salt system?</summary><p>A small cell in the tub turns a little added salt into chlorine, so the water feels softer and needs less looking after. It comes with every Highlife® and most Limelight® and Hot Spot® models are ready for it.</p></details>
+      <details><summary>What support do I get after I buy?</summary><p>Annual servicing, help with your Hot Spring® warranty, water care advice and a full range of chemicals, covers, steps and cover lifters.</p></details>
+    </div>
+  </div>
+</section>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="fgrid">
+      <div><img loading="lazy" src="https://www.edenhottubs.co.uk/app/uploads/2025/03/top-logo.svg" alt="Eden Hot Tubs" style="height:46px;width:auto;margin-bottom:18px"><p style="max-width:300px;margin:0">Eden Hot Tubs Devon, the county's dedicated Hot Spring® showroom.</p></div>
+      <div><h4>Shop</h4><ul><li><a href="model.html?m=grandee">Highlife®</a></li><li><a href="model.html?m=pulse">Limelight®</a></li><li><a href="model.html?m=rhythm">Hot Spot®</a></li><li><a href="model.html?m=monterey">Freeflow®</a></li></ul></div>
+      <div><h4>Aftercare</h4><ul><li><a href="#">Servicing &amp; warranty</a></li><li><a href="#">FreshWater® supplies</a></li><li><a href="#">User guides</a></li><li><a href="#">Report a fault</a></li></ul></div>
+      <div><h4>Showroom</h4><ul><li>Plympton, Plymouth <span class="phold">Placeholder</span></li><li><a href="tel:08003687870">0800 368 7870</a></li><li><a href="#">Contact us</a></li></ul></div>
+    </div>
+    <div class="fbot"><span>© 2026 Eden Hot Tubs</span><span>Prototype for discussion. Hot tub details and images from hotspring.co.uk. Showroom address and phone are placeholders.</span></div>
+  </div>
+</footer>
+
+<nav class="mbar" aria-label="Quick actions">
+  <a href="tel:08003687870"><svg viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 006 6L16 13l5 2v4a2 2 0 01-2 2A17 17 0 013 5a2 2 0 012-2"/></svg>Call</a>
+  <a href="#finder"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Finder</a>
+  <a class="p" href="#showroom"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Book a visit</a>
+</nav>
+
+<div class="film" id="film" role="dialog" aria-modal="true" aria-label="Eden Hot Tubs Devon showroom tour" hidden>
+  <button class="x" type="button" aria-label="Close film">&times;</button>
+  <div class="box v"></div>
+</div>
+
+<div class="concept">Devon prototype</div>
+
+<script src="data.js"></script>
+<script>
+const P=MODELS,MAXS=290;
+const st={ppl:2,use:null,space:MAXS};
+const $=id=>document.getElementById(id);
+const game=$("game"),cm=n=>n+" cm";
+const fits=(x,o=st)=>x.s>=o.ppl&&(!o.use||x.use.includes(o.use))&&(o.space>=MAXS||x.long<=o.space);
+let step=0,lastAlive=P.length,res=null;
+function alive(){
+  let n=P.filter(x=>fits(x,step<1?{...st,use:null,space:MAXS}:step<2?{...st,space:MAXS}:st)).length,lbl="tubs in the running";
+  if(step===4&&res){n=res.list.length;lbl=res.stretch?(n===1?"close alternative":"close alternatives"):(n===1?"tub matches you":"tubs match you")}
+  $("aliveLbl").textContent=lbl;
+  const b=$("alive");b.textContent=n;
+  if(n!==lastAlive){b.classList.remove("pop");void b.offsetWidth;b.classList.add("pop");setTimeout(()=>b.classList.remove("pop"),250);lastAlive=n}
+}
+function water(){const lvl=[.22,.5,.75,.88,.95][step];$("water").style.transform=`translateY(${156*(1-lvl)}px)`}
+function guests(){document.querySelectorAll(".tub .guest").forEach((g,i)=>g.classList.toggle("on",i<st.ppl))}
+function go(s){
+  step=s;game.dataset.step=s;
+  document.querySelectorAll(".step").forEach(el=>el.classList.toggle("on",+el.dataset.s===s));
+  document.querySelectorAll(".prog i").forEach((el,i)=>el.classList.toggle("done",i<s));
+  $("stepLbl").textContent=s<3?`Step ${s+1} of 3`:s===3?"Matching":"Your match";
+  $("back").style.visibility=(s>0&&s!==3)?"visible":"hidden";
+  game.classList.toggle("jets",s>=3);
+  water();alive();
+  if(s===2)lineup();
+}
+// step 1: people
+const quips1={1:"A tub all to yourself. We like your style.",2:"Cosy for two. Date nights sorted.",3:"Room for three, with space to stretch out.",4:"Family-sized. Everyone gets a seat.",5:"Five in the tub. Nobody's left out.",6:"Party time. Only the bigger tubs fit this crew.",7:"Seven! Grandee®, Prism®, Pulse®, Flash® and Rhythm® all seat seven.",8:"Eight! Our biggest tubs seat 7, so we'll find the roomiest fit."};
+function setPpl(n){
+  st.ppl=Math.max(1,Math.min(8,n));$("ppl").textContent=st.ppl;$("pplLbl").textContent=st.ppl===1?"person":"people";
+  $("quip1").textContent=quips1[st.ppl];guests();alive();
+}
+$("minus").onclick=()=>setPpl(st.ppl-1);$("plus").onclick=()=>setPpl(st.ppl+1);
+document.querySelectorAll(".picks button").forEach(b=>b.onclick=()=>setPpl(+b.dataset.p));
+document.querySelectorAll("[data-next]").forEach(b=>b.onclick=()=>go(step+1));
+// step 2: mood
+const useName={relax:"relaxation",therapy:"massage",let:"holiday-let"};
+const quips2={relax:"Good choice. Nothing beats a soak under Dartmoor skies.",therapy:"Smart. Moto-Massage® jets sweep up and down your back.",let:"Guests love a hot tub. It's often what gets a let booked."};
+document.querySelectorAll(".mood").forEach(b=>b.onclick=()=>{
+  st.use=b.dataset.use;document.querySelectorAll(".mood").forEach(m=>m.setAttribute("aria-pressed",String(m===b)));
+  $("quip2").textContent=P.some(x=>fits(x,{...st,space:MAXS}))?quips2[st.use]:`None of our ${useName[st.use]} tubs seat ${st.ppl}, so we'll find your closest fit.`;alive();setTimeout(()=>{if(step===1)go(2)},1100);
+});
+// step 3: space
+const rng=$("space");
+function lineup(){
+  const pool=P.filter(x=>fits(x,{...st,space:MAXS}));
+  $("lineup").innerHTML=pool.map(x=>`<span class="${x.long<=st.space||st.space>=MAXS?"":"out"}">${x.n}</span>`).join("");
+}
+rng.oninput=()=>{
+  st.space=+rng.value;rng.style.setProperty("--pct",(st.space-180)/1.1+"%");
+  $("bud").innerHTML=st.space>=MAXS?"290 cm<small>or more</small>":cm(st.space)+"<small>longest side</small>";
+  lineup();alive();
+};
+// reveal
+const persona=()=>st.use==="therapy"?"The Recovery Seeker":st.use==="let"?"The Five-Star Host":st.ppl<=3?"The Stargazer":st.ppl<=5?"The Family Unwinder":"The Garden Host";
+function ranked(){
+  const any={...st,space:MAXS},tiers=[
+    [x=>fits(x),null],[x=>fits(x,any),"space"],
+    [x=>fits(x,{...any,ppl:st.ppl-1}),"seats"],[x=>x.s>=st.ppl,"use"],[()=>true,"use"]];
+  let list=[],stretch=null;
+  for(const [t,k] of tiers){list=P.filter(t);if(list.length){stretch=k;break}}
+  const pen={space:8,seats:12,use:16}[stretch]||0;
+  const sc=x=>{let v=99-pen-5*Math.abs(x.s-st.ppl);if(st.space<MAXS)v-=Math.abs(st.space-x.long)/8;if(st.use&&!x.use.includes(st.use))v-=10;if(st.use&&x.use[0]===st.use)v+=3;if(st.use==="therapy")v+=Math.min(6,x.jets/10)-3;if(x.best)v+=2;return Math.max(60,Math.min(stretch?88:99,Math.round(v)))};
+  const out=list.map(x=>({...x,score:sc(x)})).sort((a,b)=>b.score-a.score||b.jets-a.jets);
+  return {list:stretch?out.slice(0,3):out,stretch};
+}
+const useWhy={relax:"Made for long, unhurried soaks at the end of the day",therapy:"Plenty of jets for a deep, targeted massage",let:"Simple to look after and built for a busy changeover schedule"};
+const stretchNote={space:"Nothing quite fits that space, so here's the nearest fit.",seats:"Nothing ticks every box for a group your size, so here's the nearest fit.",use:"Nothing ticks every box, so here's the nearest fit."};
+$("reveal").onclick=()=>{
+  go(3);
+  setTimeout(()=>{
+    res=ranked();const {list,stretch}=res,w=list[0],u=st.use||"relax",C=COLL[w.c];
+    const why=[w.s>=st.ppl?`Seats ${w.s}, so there's room for ${st.ppl===1?"you to stretch out":st.ppl===2?"both of you":"all "+st.ppl}`:`Seats ${w.s}, the roomiest ${useName[u]} tub we have`,
+      w.use.includes(u)?`${useWhy[u]}, with ${w.jets} jets`:`Not a dedicated ${useName[u]} model, but the best fit for ${st.ppl} people`,
+      st.space>=MAXS?`${w.dim[0]} × ${w.dim[1]} cm, ${w.L.toLocaleString("en-GB")} litres`:w.long>st.space?`${cm(w.long)} on its longest side, a little over your space`:`${cm(w.long)} on its longest side, so it fits your ${cm(st.space)} space`];
+    const ru=list.slice(1,3);
+    $("result").innerHTML=`<div class="persona">You're ${persona()}</div><h3>${stretch?"Your closest match":"Meet your match"}</h3>${stretch?`<p class="sub" style="margin:0">${stretchNote[stretch]}</p>`:""}
+      <div class="win"><div class="im"><img src="${w.img}" alt="Hot Spring ${w.n} hot tub"></div><div><span class="score">${w.score}% match</span><h4>${w.n}</h4><div style="color:rgba(255,255,255,.6);font-size:14px">${C.n} · ${w.s} seats · ${w.seat.toLowerCase()}</div><div class="pr">${w.jets} jets</div></div></div>
+      <ul class="why">${why.map(t=>`<li>${t}</li>`).join("")}</ul>
+      ${ru.length?`<p class="runners">Also worth a look: ${ru.map(x=>`<a href="${x.href}">${x.n}</a> (${x.score}%)`).join(" and ")}</p>`:""}
+      <div class="go"><a class="btn btn-gold" href="#showroom">Book a wet test</a><a class="btn btn-line" href="${w.href}">View ${w.n}</a><button class="linkbtn" type="button" id="again">Start again</button></div>`;
+    go(4);
+    renderAll(list);
+    $("again").onclick=()=>{res=null;st.use=null;rng.value=MAXS;rng.oninput();document.querySelectorAll(".mood").forEach(m=>m.setAttribute("aria-pressed","false"));$("quip2").textContent="";$("allres").classList.remove("on");go(0)};
+  },1800);
+};
+function renderAll(list){
+  $("grid").innerHTML=list.map(x=>`<a class="card" href="${x.href}">${x.tag?`<span class="tag">${x.tag}</span>`:""}<div class="im"><img loading="lazy" src="${x.img}" alt="Hot Spring ${x.n} hot tub"></div><div class="bd"><span class="br">${COLL[x.c].n} · ${x.score}% match</span><h3>${x.n}</h3><div class="meta"><span>${x.s} seats</span><span>${x.jets} jets</span><span>${x.dim[0]}×${x.dim[1]} cm</span></div><div class="pr"><b>Wet test</b><small>Price in showroom</small></div></div></a>`).join("");
+  $("count").innerHTML=`All <b>${list.length}</b> hot tub${list.length===1?"":"s"} that suit you`;
+  $("allres").classList.add("on");
+}
+$("back").onclick=()=>go(Math.max(0,step===4?2:step-1));
+setPpl(2);go(0);
+
+/* Instagram-style feed (sample posts; a live feed would replace these) */
+const IG=[
+ [HS+"2022/03/hot-spring-highlife-vanguard-alpinewhite-java-night-cspot-2024.jpg",261,18,"Dartmoor nights were made for this. 🌙 Who's getting the tub warmed up tonight?"],
+ [HS+"2022/03/hot-spring-highlife-vanguard-alpinewhite-java-family-cspot-1-2024.jpg",194,14,"A brand new Vanguard® for a family in Tavistock. Enjoy every soak! 💦","c"],
+ [HS+"2023/04/HSS40-New-image-1200x900.webp",318,26,"Another holiday let near Salcombe all set for guests. Watch the full install 👀","r"],
+ [HS+"2025/08/HSS308_Legendary-Massage-1200x900-1.webp",172,11,"Ever tried a Moto-Massage® jet? Come and feel it on a wet test this weekend ✨"],
+ [HS+"2022/03/hot-spring-highlife-aria-alpinewhite-charcoal-closeup-cspot-2024.jpg",287,20,"The Aria® is warm and waiting in the showroom. Pop in and say hello 👋"],
+ [HS+"2025/04/hot-spring-home-page-cold-plunge-section-1.jpg",205,16,"Hot, then cold. The new Vigor™ cold plunge has landed in Devon 🧊","c"]];
+const heart='<svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.2 3 4.5 6.7 4.5c2.1 0 3.6 1.1 5.3 3 1.7-1.9 3.2-3 5.3-3 3.7 0 5.8 3.7 4.3 7.2C19.5 16.4 12 21 12 21z"/></svg>',bub='<svg viewBox="0 0 24 24"><path d="M12 3C6.5 3 2 6.9 2 11.7c0 2.4 1.1 4.6 3 6.2L4 22l4.6-2.3c1.1.3 2.2.5 3.4.5 5.5 0 10-3.9 10-8.6S17.5 3 12 3z"/></svg>';
+const kinds={c:'<svg class="kind" viewBox="0 0 24 24" aria-label="Carousel"><path d="M7 3h12a2 2 0 0 1 2 2v12h-2V5H7z"/><rect x="3" y="7" width="14" height="14" rx="2"/></svg>',r:'<svg class="kind" viewBox="0 0 24 24" aria-label="Reel"><path d="M8 5v14l11-7z"/></svg>'};
+$("iggrid").innerHTML=IG.map(([src,l,c,t,k])=>`<a class="igp" href="https://www.instagram.com/edenhottubs/" target="_blank" rel="noopener"><img loading="lazy" src="${src}" alt="Eden Hot Tubs Instagram post">${k?kinds[k]:""}<div class="ov"><span>${heart}${l} ${bub}${c}</span><p>${t}</p></div></a>`).join("");
+
+const dr=document.getElementById("drawer");
+document.getElementById("burger").onclick=()=>{dr.classList.add("open");dr.setAttribute("aria-hidden","false")};
+document.getElementById("closeD").onclick=()=>{dr.classList.remove("open");dr.setAttribute("aria-hidden","true")};
+dr.addEventListener("click",e=>{if(e.target===dr||e.target.tagName==="A"){dr.classList.remove("open")}});
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target)}}),{threshold:.12});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+</script>
+<script>
+
+/* ---------- hero background video ---------- */
+(()=>{
+  const hero=document.querySelector(".hero"),box=document.getElementById("heroVid"),btn=document.getElementById("vidToggle");
+  if(!box||!document.documentElement.classList.contains("hero-video"))return; // keep the still
+  let f;
+  const send=(method,value)=>f&&f.contentWindow.postMessage(JSON.stringify(value===undefined?{method}:{method,value}),"https://player.vimeo.com");
+  const size=()=>{if(!f)return;const w=hero.clientWidth,h=hero.clientHeight;
+    if(w/h>16/9){f.style.width=w+"px";f.style.height=Math.ceil(w*9/16)+"px"}else{f.style.height=h+"px";f.style.width=Math.ceil(h*16/9)+"px"}};
+  const load=()=>{
+    f=document.createElement("iframe");
+    f.src=`https://player.vimeo.com/video/${box.dataset.vimeo}?h=${box.dataset.hash}&background=1&autoplay=1&loop=1&muted=1&dnt=1&playsinline=1`;
+    f.allow="autoplay; fullscreen; picture-in-picture";f.title="";f.tabIndex=-1;f.setAttribute("loading","eager");
+    f.addEventListener("load",()=>{send("addEventListener","play");send("addEventListener","playing")});
+    box.appendChild(f);size();addEventListener("resize",size,{passive:true});
+  };
+  addEventListener("message",e=>{
+    if(e.origin!=="https://player.vimeo.com"||!f||e.source!==f.contentWindow)return;
+    let d;try{d=typeof e.data==="string"?JSON.parse(e.data):e.data}catch(_){return}
+    if(d.event==="ready"){send("addEventListener","play");send("addEventListener","playing");send("addEventListener","pause")}
+    if(d.event==="play"||d.event==="playing"){hero.classList.add("playing","has-video");hero.classList.remove("paused")}
+  });
+  btn.addEventListener("click",()=>{
+    const paused=hero.classList.toggle("paused");
+    send(paused?"pause":"play");
+    btn.setAttribute("aria-label",paused?"Play background video":"Pause background video");
+  });
+  // Stop playing when the hero is off screen, unless the visitor paused it themselves
+  new IntersectionObserver(([en])=>{if(!f||hero.classList.contains("paused"))return;send(en.isIntersecting?"play":"pause")}).observe(hero);
+  // Wait until the page (and the hero still) has loaded, so the video never slows the first view
+  load();
+  // Backup: if the video hasn't started within 6 seconds, show the photo instead
+  setTimeout(()=>{if(!hero.classList.contains("playing"))document.documentElement.classList.remove("hero-video")},6000);
+})();
+
+/* ---------- showroom tour lightbox (Eden's own Facebook film, only loads when asked) ---------- */
+(()=>{
+  const b=document.getElementById("watchFilm"),m=document.getElementById("film");if(!b||!m)return;
+  const box=m.querySelector(".box"),x=m.querySelector(".x");
+  const close=()=>{m.classList.remove("open");m.hidden=true;box.innerHTML="";b.focus()};
+  b.addEventListener("click",()=>{
+    const fr=document.createElement("iframe");fr.src=b.dataset.src;fr.title="Eden Hot Tubs Devon showroom tour";
+    fr.allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share; fullscreen";fr.allowFullscreen=true;
+    box.innerHTML="";box.appendChild(fr);
+    m.hidden=false;m.classList.add("open");x.focus();
+  });
+  x.addEventListener("click",close);
+  m.addEventListener("click",e=>{if(e.target===m)close()});
+  addEventListener("keydown",e=>{if(e.key==="Escape"&&m.classList.contains("open"))close()});
+})();
+</script>
+</body>
+</html>

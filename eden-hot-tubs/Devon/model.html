@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hot Spring® Hot Tub · Eden Hot Tubs Devon</title>
+<meta name="description" content="Prototype product page for Eden Hot Tubs Devon, a dedicated Hot Spring® showroom.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://www.edenhottubs.co.uk">
+<link rel="preconnect" href="https://www.hotspring.co.uk">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#121212; --ink:#1b1b1b; --muted:#6b675f; --line:#e6e1d6; --cream:#f4f1ea; --cream-2:#ebe6da;
+  --gold:#a8955a; --gold-d:#8c7a44; --white:#fff;
+  --serif:"Playfair Display",Georgia,serif; --sans:Jost,system-ui,sans-serif;
+  --U:"https://www.edenhottubs.co.uk/app/uploads/";
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+html,body{margin:0}
+body{background:var(--white);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+@media (max-width:640px){.wrap{padding:0 16px}}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.15;margin:0 0 .4em;letter-spacing:.005em}
+h2{font-size:clamp(28px,3.6vw,42px)}
+.eyebrow{font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:500;margin-bottom:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;font:500 14px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;padding:16px 24px;border-radius:2px;border:1px solid transparent;cursor:pointer;transition:.2s}
+.btn-gold{background:var(--gold);color:#fff}.btn-gold:hover{background:var(--gold-d)}
+.btn-line{border-color:rgba(255,255,255,.7);color:#fff}.btn-line:hover{background:#fff;color:var(--black)}
+.btn-dark{background:var(--black);color:#fff}.btn-dark:hover{background:#000}
+.btn-outline{border-color:var(--black);color:var(--black)}.btn-outline:hover{background:var(--black);color:#fff}
+section{padding:96px 0}
+@media (max-width:640px){section{padding:64px 0}}
+
+/* concept tag */
+.concept{position:fixed;left:12px;bottom:12px;z-index:60;background:rgba(18,18,18,.85);color:#e9e2cf;font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:6px 10px;border-radius:3px}
+@media (max-width:820px){.concept{display:none}}
+
+/* promo */
+.promo{background:var(--gold);color:#fff;text-align:center;font-size:13.5px;letter-spacing:.04em;padding:9px 16px}
+.promo a{text-decoration:underline;text-underline-offset:3px;margin-left:6px}
+
+/* header */
+header.site{position:sticky;top:0;z-index:50;background:var(--black);color:#fff}
+.hbar{display:flex;align-items:center;justify-content:space-between;gap:24px;height:78px}
+.logo img{height:44px;width:auto}
+nav.main{display:flex;gap:30px;font-size:14px;letter-spacing:.12em;text-transform:uppercase}
+nav.main a{white-space:nowrap;opacity:.88;padding:6px 0;border-bottom:1px solid transparent}
+nav.main a:hover{opacity:1;border-color:var(--gold)}
+.hright{display:flex;align-items:center;gap:20px}
+.hphone{font-size:15px;letter-spacing:.04em;opacity:.9;white-space:nowrap}
+.hphone small{display:block;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);opacity:1}
+.burger{display:none;background:none;border:0;color:#fff;width:44px;height:44px;cursor:pointer}
+.burger span{display:block;width:24px;height:1.5px;background:#fff;margin:6px auto}
+.hright .btn{white-space:nowrap}
+@media (max-width:1200px){nav.main{display:none}.burger{display:block}}
+@media (max-width:760px){.hphone{display:none}}
+@media (max-width:640px){.hright .btn{display:none}.hbar{height:66px}.logo img{height:36px}}
+.drawer{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:.25s}
+.drawer.open{opacity:1;pointer-events:auto}
+.drawer .panel{position:absolute;right:0;top:0;bottom:0;width:min(360px,88vw);background:var(--black);color:#fff;padding:24px;transform:translateX(100%);transition:.3s;display:flex;flex-direction:column;gap:6px}
+.drawer.open .panel{transform:none}
+.drawer .panel a{font-family:var(--serif);font-size:24px;padding:10px 0;border-bottom:1px solid #2b2b2b}
+.drawer .close{align-self:flex-end;background:none;border:0;color:#fff;font-size:30px;cursor:pointer;line-height:1}
+
+/* hero */
+.hero{position:relative;min-height:min(86vh,820px);display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:#1a1712}
+.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,9,7,.82) 0%,rgba(10,9,7,.45) 45%,rgba(10,9,7,.05) 75%),linear-gradient(0deg,rgba(10,9,7,.55),transparent 40%)}
+.hero .wrap{position:relative;z-index:2;padding-bottom:88px;padding-top:120px;width:100%}
+.hero h1{font-size:clamp(40px,6vw,76px);max-width:720px;font-weight:400}
+.hero h1 em{font-style:italic;color:#e3d3a3}
+.hero p.sub{font-size:clamp(17px,1.6vw,20px);max-width:540px;opacity:.92;font-weight:300;margin:0 0 32px}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
+.hero .brands{display:flex;align-items:center;gap:28px;margin-top:44px;opacity:.85}
+.hero .brands img{height:26px;width:auto;filter:brightness(0) invert(1)}
+@media (max-width:640px){.hero{min-height:88vh}.hero::after{background:linear-gradient(0deg,rgba(10,9,7,.9) 0%,rgba(10,9,7,.55) 55%,rgba(10,9,7,.15) 100%)}.hero .wrap{padding-bottom:40px}.hero .ctas{flex-direction:column}.hero .btn{justify-content:center;width:100%}.hero .brands{margin-top:28px}}
+
+/* trust */
+.trust{background:var(--cream);border-bottom:1px solid var(--line)}
+.trust ul{list-style:none;margin:0;padding:22px 0;display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.trust li{display:flex;gap:12px;align-items:center;font-size:14.5px;line-height:1.35}
+.trust li b{display:block;font-weight:500;font-size:15.5px}
+.trust svg{flex:none;width:30px;height:30px;stroke:var(--gold);fill:none;stroke-width:1.4}
+@media (max-width:900px){.trust ul{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:480px){.trust ul{grid-template-columns:1fr 1fr;gap:16px}.trust li{font-size:13px}.trust li b{font-size:14px}.trust svg{width:24px;height:24px}}
+
+/* finder */
+.finder{background:var(--white)}
+.fhead{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:28px}
+.fhead p{max-width:520px;color:var(--muted);margin:0}
+.fpanel{background:var(--cream);padding:28px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;border-radius:2px}
+@media (max-width:900px){.fpanel{grid-template-columns:1fr;padding:20px;gap:18px}}
+.q label.t{display:block;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:400 15px var(--sans);background:#fff;border:1px solid var(--line);padding:10px 16px;border-radius:40px;cursor:pointer;transition:.15s;color:var(--ink)}
+.chip:hover{border-color:var(--gold)}
+.chip[aria-pressed="true"]{background:var(--black);border-color:var(--black);color:#fff}
+.fmeta{display:flex;justify-content:space-between;align-items:center;margin:26px 0 18px;font-size:15px;color:var(--muted)}
+.fmeta b{color:var(--ink);font-weight:500}
+.reset{background:none;border:0;color:var(--gold-d);font:500 14px var(--sans);letter-spacing:.06em;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+@media (max-width:1000px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:720px){.grid{grid-template-columns:repeat(2,1fr);gap:14px}}
+.card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);transition:.2s;position:relative}
+.card:hover{border-color:var(--gold);box-shadow:0 14px 30px -18px rgba(0,0,0,.3)}
+.card .im{aspect-ratio:1/1;background:#fff;display:grid;place-items:center;padding:18px;border-bottom:1px solid var(--line)}
+.card .im img{width:100%;height:100%;object-fit:contain}
+.card .bd{padding:16px 16px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card .br{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-d)}
+.card h3{font-size:20px;margin:0}
+.card .meta{display:flex;gap:10px;font-size:13.5px;color:var(--muted);flex-wrap:wrap}
+.card .meta span{display:inline-flex;align-items:center;gap:5px}
+.card .pr{margin-top:auto;padding-top:8px;display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.card .pr b{font-family:var(--serif);font-size:22px;font-weight:500}
+.card .pr small{font-size:12.5px;color:var(--muted)}
+.card .tag{position:absolute;top:10px;left:10px;background:var(--black);color:#fff;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;padding:4px 8px}
+.card .tag.ir{background:#7b2d26}
+.empty{display:none;padding:40px;text-align:center;background:var(--cream);color:var(--muted)}
+@media (max-width:480px){.card h3{font-size:17px}.card .pr b{font-size:19px}.card .bd{padding:12px}.card .im{padding:10px}}
+
+/* range */
+.range{background:var(--black);color:#fff}
+.range .rgrid{display:grid;grid-template-columns:1.3fr 1fr 1fr;grid-template-rows:280px 280px;gap:16px;margin-top:36px}
+.tile{position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:24px;color:#fff;background:#222}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.tile:hover img{transform:scale(1.04)}
+.tile::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.7),rgba(0,0,0,0) 60%)}
+.tile div{position:relative;z-index:2}
+.tile h3{font-size:26px;margin:0 0 2px}
+.tile span{font-size:14px;letter-spacing:.08em;opacity:.85}
+.tile.big{grid-row:span 2}
+.tile.big h3{font-size:34px}
+@media (max-width:900px){.range .rgrid{grid-template-columns:1fr 1fr;grid-template-rows:none;grid-auto-rows:220px}.tile.big{grid-column:span 2;grid-row:auto}}
+@media (max-width:520px){.range .rgrid{grid-auto-rows:170px;gap:10px}.tile{padding:14px}.tile h3{font-size:20px}.tile.big h3{font-size:26px}.tile:not(.big) span{display:none}}
+
+/* showrooms */
+.shows{background:var(--cream)}
+.shead{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:40px}
+.shead p{color:var(--muted);margin:0}
+@media (max-width:820px){.shead{grid-template-columns:1fr;gap:12px}}
+.sgrid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+@media (max-width:820px){.sgrid{grid-template-columns:1fr}}
+.show{background:#fff;display:grid;grid-template-rows:auto 1fr}
+.show .ph{aspect-ratio:16/10;overflow:hidden;position:relative}
+.show .ph img{width:100%;height:100%;object-fit:cover}
+.show .ph .lbl{position:absolute;left:16px;top:16px;background:rgba(18,18,18,.82);color:#fff;font-size:12px;letter-spacing:.16em;text-transform:uppercase;padding:6px 10px}
+.show .bd{padding:28px;display:grid;gap:14px}
+.show h3{font-size:28px;margin:0}
+.show dl{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin:0;font-size:15px}
+.show dt{color:var(--muted)}
+.show dd{margin:0}
+.show .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+@media (max-width:520px){.show .bd{padding:20px}.show .acts .btn{flex:1;justify-content:center;padding:14px 12px}}
+
+/* steps */
+.steps .sg{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:40px;counter-reset:s}
+.steps .st{border-top:1px solid var(--black);padding-top:22px;counter-increment:s}
+.steps .st::before{content:"0" counter(s);font-family:var(--serif);font-size:44px;color:var(--gold);display:block;line-height:1;margin-bottom:14px}
+.steps .st h3{font-size:24px}
+.steps .st p{color:var(--muted);margin:0}
+@media (max-width:820px){.steps .sg{grid-template-columns:1fr;gap:28px}}
+
+/* split */
+.split{display:grid;grid-template-columns:1fr 1fr;min-height:560px;background:var(--black);color:#fff}
+.split .img{position:relative;overflow:hidden}
+.split .img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.split .txt{padding:80px clamp(24px,6vw,96px);display:flex;flex-direction:column;justify-content:center}
+.split .txt p{opacity:.8;font-weight:300;max-width:480px}
+.split ul{list-style:none;padding:0;margin:8px 0 28px;display:grid;gap:10px}
+.split li{display:flex;gap:12px;align-items:baseline;font-size:16px}
+.split li::before{content:"";width:18px;height:1px;background:var(--gold);flex:none;transform:translateY(-4px)}
+@media (max-width:820px){.split{grid-template-columns:1fr}.split .img{min-height:280px}.split .txt{padding:48px 16px}}
+
+/* reviews */
+.reviews{background:#fff;text-align:center}
+.rgrid2{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:44px;text-align:left}
+@media (max-width:900px){.rgrid2{grid-template-columns:1fr}}
+.rv{background:var(--cream);padding:32px;display:flex;flex-direction:column;gap:16px}
+.rv .stars{color:var(--gold);letter-spacing:3px;font-size:15px}
+.rv q{font-family:var(--serif);font-size:22px;line-height:1.35;quotes:"\201C" "\201D"}
+.rv .who{margin-top:auto;font-size:14px;color:var(--muted)}
+.rv .who b{display:block;color:var(--ink);font-weight:500;font-size:15px}
+.rv.feature{background:var(--black);color:#fff}
+.rv.feature .who{color:#bdb6a6}.rv.feature .who b{color:#fff}
+.tp{margin-top:32px;font-size:15px;color:var(--muted)}
+.tp a{color:var(--gold-d);text-decoration:underline;text-underline-offset:3px}
+
+/* deals */
+.deals{background:var(--cream)}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px;margin-top:32px}
+.deal{min-width:0;background:#fff;display:grid;grid-template-columns:96px 1fr;gap:14px;padding:14px;align-items:center;border:1px solid var(--line)}
+.deal img{width:96px;height:96px;object-fit:contain}
+.deal .br{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.deal h3{font-size:18px;margin:2px 0}
+.deal s{color:var(--muted);font-size:14px;margin-right:6px}
+.deal b{font-family:var(--serif);font-size:20px;font-weight:500;color:#7b2d26}
+
+
+/* faq */
+.faq .fg{display:grid;grid-template-columns:1fr 1.4fr;gap:60px}
+@media (max-width:820px){.faq .fg{grid-template-columns:1fr;gap:20px}}
+details{border-bottom:1px solid var(--line);padding:20px 0}
+summary{cursor:pointer;list-style:none;font-family:var(--serif);font-size:21px;display:flex;justify-content:space-between;gap:20px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:var(--sans);font-weight:300;font-size:26px;line-height:1;color:var(--gold)}
+details[open] summary::after{content:"\2212"}
+details p{color:var(--muted);margin:12px 0 0;max-width:640px}
+
+/* footer */
+footer.site{background:var(--black);color:#cfc9bb;padding:72px 0 120px;font-size:15px}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px}
+@media (max-width:900px){.fgrid{grid-template-columns:1fr 1fr}}
+footer h4{font:500 12px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:0 0 16px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+footer a:hover{color:#fff}
+.fbot{border-top:1px solid #2b2b2b;margin-top:48px;padding-top:24px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13px;color:#8f897c}
+
+/* mobile action bar */
+.mbar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:55;background:#fff;border-top:1px solid var(--line);grid-template-columns:1fr 1fr 1.3fr}
+.mbar a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 4px 10px;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
+.mbar svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.6}
+.mbar a.p{background:var(--gold);color:#fff}
+@media (max-width:820px){.mbar{display:grid}}
+
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .7s,transform .7s}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.tile img{transition:none}}
+</style>
+</head>
+<body>
+
+<div class="promo">Now open: Devon's dedicated Hot Spring® showroom. Wet tests every day except Sunday <a href="index.html#showroom">Book yours</a></div>
+
+<header class="site">
+  <div class="wrap hbar">
+    <a class="logo" href="index.html" aria-label="Eden Hot Tubs Devon home"><img src="https://www.edenhottubs.co.uk/app/uploads/2025/03/top-logo.svg" alt="Eden Hot Tubs" width="200" height="44"></a>
+    <nav class="main" aria-label="Main">
+      <a href="index.html#finder">Hot Tubs</a><a href="index.html#range">Collections</a><a href="index.html#water">Water care</a><a href="index.html#showroom">Showroom</a><a href="index.html#faq">Aftercare</a>
+    </nav>
+    <div class="hright">
+      <a class="hphone" href="tel:08003687870"><small>Free advice</small>0800 368 7870</a>
+      <a class="btn btn-gold" href="index.html#showroom">Book a visit</a>
+      <button class="burger" aria-label="Open menu" id="burger"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="drawer" id="drawer" aria-hidden="true">
+  <div class="panel">
+    <button class="close" id="closeD" aria-label="Close menu">&times;</button>
+    <a href="index.html#finder">Hot Tubs</a><a href="index.html#range">Collections</a><a href="index.html#water">Water care</a><a href="index.html#showroom">Showroom</a><a href="index.html#faq">Aftercare</a>
+    <a class="btn btn-gold" href="index.html#showroom" style="font-family:var(--sans);font-size:14px;margin-top:20px;justify-content:center;border:0">Book a showroom visit</a>
+    <a href="tel:08003687870" style="font-family:var(--sans);font-size:16px;border:0;text-align:center">0800 368 7870</a>
+  </div>
+</div>
+
+<style>
+.crumbs{font-size:13px;letter-spacing:.06em;color:var(--muted);padding-top:18px;padding-bottom:18px}
+.crumbs a:hover{color:var(--ink)}
+.pd{display:grid;grid-template-columns:1.15fr 1fr;gap:56px;padding-bottom:72px}
+@media (max-width:960px){.pd{grid-template-columns:1fr;gap:28px}}
+.gal .main{position:relative;aspect-ratio:4/3;background:#fff;border:1px solid var(--line);display:grid;place-items:center;overflow:hidden}
+.gal .main img{width:100%;height:100%;object-fit:cover}
+.gal .main img.contain{object-fit:contain;padding:28px}
+.gal .main .cap{position:absolute;left:12px;bottom:12px;background:rgba(18,18,18,.8);color:#fff;font-size:12px;letter-spacing:.1em;text-transform:uppercase;padding:5px 9px}
+.gal .play{position:absolute;inset:0;display:grid;place-items:center;cursor:pointer;background:rgba(0,0,0,.25)}
+.gal .play span{width:76px;height:76px;border-radius:50%;background:rgba(168,149,90,.95);display:grid;place-items:center}
+.gal .play span::after{content:"";border-left:22px solid #fff;border-top:13px solid transparent;border-bottom:13px solid transparent;margin-left:6px}
+.thumbs{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:10px}
+.thumbs button{aspect-ratio:1/1;border:1px solid var(--line);background:#fff;padding:0;cursor:pointer;overflow:hidden;position:relative}
+.thumbs button img{width:100%;height:100%;object-fit:cover}
+.thumbs button.on{outline:2px solid var(--gold);outline-offset:-2px}
+.thumbs .vid::after{content:"▶";position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:20px;background:rgba(0,0,0,.35)}
+.buy .br{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-d)}
+.buy h1{font-size:clamp(34px,4vw,48px);margin:6px 0 8px}
+.buy .lede{color:var(--muted);margin:0 0 18px}
+.badges{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.badges span{font-size:12px;letter-spacing:.08em;padding:5px 10px;background:var(--cream);border:1px solid var(--line)}
+.price{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.price b{font-family:var(--serif);font-size:40px;font-weight:500}
+.price small{color:var(--muted);font-size:14px}
+.price a{font-size:14px;color:#7b2d26;text-decoration:underline;text-underline-offset:3px;margin-left:auto}
+.opt{margin:20px 0}
+.opt .t{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;display:flex;justify-content:space-between}
+.opt .t b{color:var(--ink);letter-spacing:.04em;text-transform:none;font-weight:500;font-size:15px}
+.sw{display:flex;gap:10px}
+.sw button{width:40px;height:40px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--line);cursor:pointer}
+.sw button.on{box-shadow:0 0 0 2px var(--black)}
+.pay{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:22px 0 10px}
+.pay .btn{justify-content:center}
+.incl{background:var(--cream);padding:20px 22px;margin-top:18px}
+.incl h3{font-family:var(--sans);font-size:13px;letter-spacing:.18em;text-transform:uppercase;font-weight:500;margin:0 0 10px}
+.incl ul{list-style:none;padding:0;margin:0;display:grid;gap:8px;font-size:15.5px}
+.incl li{display:flex;gap:10px}
+.incl li::before{content:"";width:16px;height:9px;border-left:2px solid var(--gold);border-bottom:2px solid var(--gold);transform:rotate(-45deg) translateY(2px);flex:none;margin-top:4px}
+.incl .up{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:14.5px;color:var(--muted)}
+.help{display:flex;gap:16px;align-items:center;margin-top:20px;font-size:15px}
+.help img{width:56px;height:56px;border-radius:50%;object-fit:cover}
+.help a{color:var(--gold-d);text-decoration:underline;text-underline-offset:3px}
+.specbar{background:var(--black);color:#fff}
+.specbar .wrap{display:grid;grid-template-columns:repeat(5,1fr);gap:1px}
+.specbar div div{padding:28px 10px;text-align:center}
+.specbar b{display:block;font-family:var(--serif);font-size:30px;font-weight:500;color:#e3d3a3}
+.specbar span{font-size:12px;letter-spacing:.16em;text-transform:uppercase;opacity:.75}
+@media (max-width:820px){.specbar .wrap{grid-template-columns:repeat(2,1fr)}.specbar div div{padding:18px 6px}.specbar b{font-size:24px}}
+.tabsec .tg{display:grid;grid-template-columns:1fr 1fr;gap:60px}
+@media (max-width:860px){.tabsec .tg{grid-template-columns:1fr;gap:28px}}
+.feat{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.feat li{padding-left:28px;position:relative}
+.feat li::before{content:"";position:absolute;left:0;top:11px;width:16px;height:1px;background:var(--gold)}
+.feat b{font-weight:500}
+table.spec{width:100%;border-collapse:collapse;font-size:15.5px}
+table.spec td{padding:12px 0;border-bottom:1px solid var(--line)}
+table.spec td:first-child{color:var(--muted);width:46%}
+.warr{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:22px}
+.warr div{background:var(--cream);padding:16px 10px;text-align:center}
+.warr b{display:block;font-family:var(--serif);font-size:30px;font-weight:500}
+.warr span{font-size:12.5px;color:var(--muted);line-height:1.3;display:block}
+@media (max-width:640px){.warr{grid-template-columns:repeat(2,1fr)}}
+.cmp{width:100%;border-collapse:collapse;min-width:620px;background:#fff}
+.cmp th,.cmp td{padding:14px 12px;border-bottom:1px solid var(--line);text-align:center;font-size:15px}
+.cmp th:first-child,.cmp td:first-child{text-align:left;color:var(--muted);font-weight:400}
+.cmp img{width:120px;height:120px;object-fit:contain;margin:0 auto}
+.cmp .me{background:var(--cream)}
+.cmp th{font-family:var(--serif);font-weight:500;font-size:19px}
+.cmpwrap{overflow-x:auto;margin-top:28px;border:1px solid var(--line)}
+.fbt{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:28px}
+@media (max-width:760px){.fbt{grid-template-columns:1fr}}
+.fbt a{display:grid;grid-template-columns:100px 1fr;gap:16px;align-items:center;background:#fff;border:1px solid var(--line);padding:14px}
+.fbt img{width:100px;height:100px;object-fit:contain}
+.fbt b{font-family:var(--serif);font-weight:500;font-size:19px;display:block}
+.sbuy{display:none;position:fixed;left:0;right:0;bottom:0;z-index:56;background:#fff;border-top:1px solid var(--line);padding:10px 16px;align-items:center;justify-content:space-between;gap:12px}
+.sbuy b{font-family:var(--serif);font-size:22px;font-weight:500;display:block;line-height:1}
+.sbuy small{font-size:12px;color:var(--muted)}
+.sbuy .btn{padding:14px 16px}
+@media (max-width:820px){.sbuy{display:flex}.mbar{display:none!important}}
+.cnote{font-size:13px;color:var(--muted);background:var(--cream);padding:12px 14px;margin-top:28px}
+
+.phold{display:inline-block;vertical-align:middle;font:500 10px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;background:#f3e3b5;color:#6b5410;padding:4px 7px;border-radius:2px;margin-left:6px}
+.price b{font-size:30px}
+</style>
+
+<div class="wrap crumbs"><a href="index.html">Home</a> › <a href="index.html#range">Hot tubs</a> › <a id="crColl" href="index.html#range">Collection</a> › <span id="crName">Model</span></div>
+
+<div class="wrap pd">
+  <div class="gal">
+    <div class="main" id="main"></div>
+    <div class="thumbs" id="thumbs"></div>
+  </div>
+
+  <div class="buy">
+    <div class="br" id="brLine">Hot Spring®</div>
+    <h1 id="h1">Hot tub</h1>
+    <p class="lede" id="lede"></p>
+    <div class="badges" id="badges"></div>
+    <div class="price"><b>Price in showroom</b><small>finance available</small><a href="index.html#showroom">Ask about ex-display</a></div>
+
+    <div class="opt"><div class="t">Cabinet <b id="cabName">Java</b></div>
+      <div class="sw" data-k="cab"><button class="on" style="background:#5a4636" data-n="Java" aria-label="Java"></button><button style="background:#3b3d40" data-n="Charcoal" aria-label="Charcoal"></button><button style="background:#2a2522" data-n="Blackwood" aria-label="Blackwood"></button><button style="background:#d8cfbf" data-n="Linen" aria-label="Linen"></button></div></div>
+    <div class="opt"><div class="t">Shell <b id="shellName">Alpine White</b></div>
+      <div class="sw" data-k="shell"><button class="on" style="background:linear-gradient(135deg,#ffffff,#e3e5e6)" data-n="Alpine White" aria-label="Alpine White"></button><button style="background:linear-gradient(135deg,#d9dde1,#9aa1a8)" data-n="Ice Grey" aria-label="Ice Grey"></button><button style="background:linear-gradient(135deg,#f3efe6,#d8d0c0)" data-n="Ivory" aria-label="Ivory"></button></div></div>
+
+    <div class="pay"><a class="btn btn-dark" href="index.html#showroom">Request a quote</a><a class="btn btn-outline" href="tel:08003687870">Call us</a></div>
+    <a class="btn btn-gold" href="index.html#showroom" style="width:100%;justify-content:center">Book a wet test</a>
+
+    <div class="incl">
+      <h3>What's included</h3>
+      <ul><li>Delivery and installation by Eden's own team</li><li>Hot Spring® insulated cover</li><li>Free site survey before delivery</li><li>Hand-over and first water balance</li></ul>
+      <div class="up"><b style="color:var(--ink);font-weight:500">Complete package:</b> add a cover lifter, steps and a water care starter kit. Ask about our package price.</div>
+    </div>
+    <div class="help"><img src="https://www.edenhottubs.co.uk/app/uploads/2026/05/4-1024x768.jpeg" alt="Eden Devon showroom"><div>Not sure it fits your garden?<br>Call <a href="tel:08003687870">0800 368 7870</a> or <a href="#">send us a photo</a>.</div></div>
+  </div>
+</div>
+
+<div class="specbar"><div class="wrap" id="specbar"></div></div>
+
+<section class="tabsec">
+  <div class="wrap tg">
+    <div>
+      <div class="eyebrow">Why you'll love it</div>
+      <h2 id="whyH">Why you'll love it</h2>
+      <ul class="feat" id="feat"></ul>
+    </div>
+    <div>
+      <div class="eyebrow">Specifications</div>
+      <table class="spec" id="spec"></table>
+      <a class="btn btn-outline" id="hsLink" href="#" target="_blank" rel="noopener" style="margin-top:20px">Full spec on hotspring.co.uk</a>
+    </div>
+  </div>
+  <div class="wrap" style="margin-top:56px">
+    <div class="eyebrow">Warranty</div>
+    <h2 style="font-size:30px" id="warrH">Hot Spring® manufacturer warranty</h2>
+    <div class="warr" id="warr"></div>
+  </div>
+</section>
+
+<section style="background:var(--cream)">
+  <div class="wrap">
+    <div class="eyebrow">Compare</div>
+    <h2 id="cmpH">How it compares</h2>
+    <div class="cmpwrap"><table class="cmp" id="cmp"></table></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="eyebrow">Complete your set-up</div>
+    <h2 id="fbtH">Often bought with it</h2>
+    <div class="fbt">
+      <a href="#"><img loading="lazy" src="https://www.hotspring.co.uk/wp-content/uploads/2022/03/hot-spring-highlife-aria-alpinewhite-charcoal-withcover-cspot.webp" alt="Hot Spring cover lifter"><div><b>Cover lifter</b>Lift the cover on your own</div></a>
+      <a href="#"><img loading="lazy" src="https://www.hotspring.co.uk/wp-content/uploads/2022/03/hot-spring-highlife-aria-alpinewhite-charcoal-spa-with-steps-cspot-2024.jpg" alt="Hot Spring spa steps"><div><b>Matching steps</b>Safe, easy access</div></a>
+      <a href="#"><img loading="lazy" src="https://www.hotspring.co.uk/wp-content/uploads/2025/08/HSS308_Easy-Water-Care-1-1200x900-1.webp" alt="Hot Spring water care"><div><b>Water care kit</b>Everything for your first month</div></a>
+    </div>
+    <p class="cnote">Prototype: specifications and images are taken from this model's page on hotspring.co.uk. Hot Spring doesn't publish UK prices, so prices would come from Eden. Colour choices vary by model and would be checked before launch.</p>
+  </div>
+</section>
+
+<div class="sbuy"><div><b>Wet test it</b><small>Devon showroom</small></div><a class="btn btn-gold" href="index.html#showroom">Book a visit</a></div>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="fgrid">
+      <div><img loading="lazy" src="https://www.edenhottubs.co.uk/app/uploads/2025/03/top-logo.svg" alt="Eden Hot Tubs" style="height:46px;width:auto;margin-bottom:18px"><p style="max-width:300px;margin:0">Eden Hot Tubs Devon, the county's dedicated Hot Spring® showroom.</p></div>
+      <div><h4>Shop</h4><ul><li><a href="model.html?m=grandee">Highlife®</a></li><li><a href="model.html?m=pulse">Limelight®</a></li><li><a href="model.html?m=rhythm">Hot Spot®</a></li><li><a href="model.html?m=monterey">Freeflow®</a></li></ul></div>
+      <div><h4>Aftercare</h4><ul><li><a href="#">Servicing &amp; warranty</a></li><li><a href="#">FreshWater® supplies</a></li><li><a href="#">User guides</a></li><li><a href="#">Report a fault</a></li></ul></div>
+      <div><h4>Showroom</h4><ul><li>Plympton, Plymouth <span class="phold">Placeholder</span></li><li><a href="tel:08003687870">0800 368 7870</a></li><li><a href="#">Contact us</a></li></ul></div>
+    </div>
+    <div class="fbot"><span>© 2026 Eden Hot Tubs</span><span>Prototype for discussion. Hot tub details and images from hotspring.co.uk. Showroom address and phone are placeholders.</span></div>
+  </div>
+</footer>
+
+<nav class="mbar" aria-label="Quick actions">
+  <a href="tel:08003687870"><svg viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 006 6L16 13l5 2v4a2 2 0 01-2 2A17 17 0 013 5a2 2 0 012-2"/></svg>Call</a>
+  <a href="index.html#finder"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Finder</a>
+  <a class="p" href="index.html#showroom"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Book a visit</a>
+</nav>
+
+<div class="concept">Devon prototype</div>
+
+<script src="data.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const id=new URLSearchParams(location.search).get("m")||"grandee";
+const M=MODELS.find(x=>x.id===id)||MODELS[0],C=COLL[M.c];
+document.title=`Hot Spring® ${M.n} Hot Tub · Eden Hot Tubs Devon`;
+$("crColl").textContent=C.n;$("crName").textContent=M.n;
+$("brLine").textContent=`Hot Spring® · ${C.n} Collection`;
+$("h1").textContent=`${M.n} Hot Tub`;
+$("lede").textContent=M.d;
+$("badges").innerHTML=[M.tag,`${M.s} seats`,M.seat+" seating","On display in Devon"].filter(Boolean).map(t=>`<span>${t}</span>`).join("");
+// gallery: overhead render first, then collection lifestyle shots
+const gal=[[M.img,`${M.n} from above`,1],...C.gal.map(([s,c])=>[HS+s,c,0])];
+$("thumbs").innerHTML=gal.map(([s,c,f],i)=>`<button class="${i?"":"on"}" data-src="${s}" data-cap="${c}" ${f?'data-fit="contain"':""}><img src="${s}" alt="${c}" ${i?'loading="lazy"':""}></button>`).join("");
+const show=b=>{$("main").innerHTML=`<img class="${b.dataset.fit?"contain":""}" src="${b.dataset.src}" alt="${b.dataset.cap}"><span class="cap">${b.dataset.cap}</span>`};
+show($("thumbs").firstElementChild);
+$("thumbs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;document.querySelectorAll("#thumbs button").forEach(x=>x.classList.toggle("on",x===b));show(b)});
+// spec bar and table
+const amps=M.amp==="230 V"?["230 V","Ask us about power"]:[M.amp.replace(" amp","A"),"230 V supply"];
+$("specbar").innerHTML=[[M.s,"Seats"],[M.jets,"Hydrotherapy jets"],[`${M.dim[0]} cm`,`${M.dim[0]} × ${M.dim[1]} × ${M.dim[2]} cm`],[M.L.toLocaleString("en-GB")+" L","Water"],amps].map(([b,s])=>`<div><div><b>${b}</b><span>${s}</span></div></div>`).join("");
+$("whyH").textContent=`${C.n}: ${C.tag}`;
+$("feat").innerHTML=C.points.map(p=>`<li>${p}</li>`).join("");
+$("spec").innerHTML=[["Collection",C.n],["Seats",`${M.s} (${M.seat.toLowerCase()})`],["Jets",M.jets],["Dimensions",`${M.dim[0]} × ${M.dim[1]} × ${M.dim[2]} cm`],["Water capacity",M.L.toLocaleString("en-GB")+" litres"],["Dry weight",M.kg+" kg"],["Power",M.amp==="230 V"?"230 V (confirm supply on survey)":`230 V / ${M.amp}, 50 Hz`]].map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join("");
+$("hsLink").href=M.url;
+$("warrH").textContent=`${C.n} manufacturer warranty`;
+$("warr").innerHTML=C.warr.map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join("");
+// compare with the nearest models in the same collection
+const sib=MODELS.filter(x=>x.c===M.c&&x.id!==M.id).sort((a,b)=>Math.abs(a.s-M.s)-Math.abs(b.s-M.s)||Math.abs(a.long-M.long)-Math.abs(b.long-M.long)).slice(0,2);
+const cols=[...sib,M];
+$("cmpH").textContent=`How the ${M.n} compares`;
+const row=(lbl,f)=>`<tr><td>${lbl}</td>${cols.map(x=>`<td class="${x===M?"me":""}">${x===M?"<b>"+f(x)+"</b>":f(x)}</td>`).join("")}</tr>`;
+$("cmp").innerHTML=`<tr><th></th>${cols.map(x=>`<th class="${x===M?"me":""}">${x.n}</th>`).join("")}</tr>`+
+  `<tr><td></td>${cols.map(x=>`<td class="${x===M?"me":""}"><img loading="lazy" src="${x.img}" alt="${x.n}"></td>`).join("")}</tr>`+
+  row("Seats",x=>x.s)+row("Jets",x=>x.jets)+row("Size",x=>`${x.dim[0]} × ${x.dim[1]} cm`)+row("Water",x=>x.L.toLocaleString("en-GB")+" L")+row("Power",x=>x.amp)+
+  `<tr><td></td>${cols.map(x=>`<td class="${x===M?"me":""}">${x===M?"<b>You're here</b>":`<a href="${x.href}" style="text-decoration:underline">View</a>`}</td>`).join("")}</tr>`;
+$("fbtH").textContent=`Often bought with the ${M.n}`;
+document.querySelectorAll('.sw').forEach(g=>g.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  g.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
+  $(g.dataset.k==='cab'?'cabName':'shellName').textContent=b.dataset.n;
+}));
+const dr=$("drawer");
+$("burger").onclick=()=>dr.classList.add("open");
+$("closeD").onclick=()=>dr.classList.remove("open");
+dr.addEventListener("click",e=>{if(e.target===dr||e.target.tagName==="A")dr.classList.remove("open")});
+</script>
+</body>
+</html>
