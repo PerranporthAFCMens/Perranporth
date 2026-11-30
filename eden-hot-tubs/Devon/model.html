@@ -233,7 +233,7 @@ footer a:hover{color:#fff}
 </head>
 <body>
 
-<div class="promo">Now open: Devon's dedicated Hot Spring® showroom. Wet tests every day except Sunday <a href="index.html#showroom">Book yours</a></div>
+<div class="promo">Now open: Devon's dedicated Hot Spring® showroom. Wet tests every day except Sunday <a href="book.html?type=wet">Book yours</a></div>
 
 <header class="site">
   <div class="wrap hbar">
@@ -243,7 +243,7 @@ footer a:hover{color:#fff}
     </nav>
     <div class="hright">
       <a class="hphone" href="tel:08003687870"><small>Free advice</small>0800 368 7870</a>
-      <a class="btn btn-gold" href="index.html#showroom">Book a visit</a>
+      <a class="btn btn-gold" href="book.html" data-book>Book a visit</a>
       <button class="burger" aria-label="Open menu" id="burger"><span></span><span></span><span></span></button>
     </div>
   </div>
@@ -253,7 +253,7 @@ footer a:hover{color:#fff}
   <div class="panel">
     <button class="close" id="closeD" aria-label="Close menu">&times;</button>
     <a href="index.html#finder">Hot Tubs</a><a href="index.html#range">Collections</a><a href="index.html#water">Water care</a><a href="index.html#showroom">Showroom</a><a href="index.html#faq">Aftercare</a>
-    <a class="btn btn-gold" href="index.html#showroom" style="font-family:var(--sans);font-size:14px;margin-top:20px;justify-content:center;border:0">Book a showroom visit</a>
+    <a class="btn btn-gold" href="book.html" data-book style="font-family:var(--sans);font-size:14px;margin-top:20px;justify-content:center;border:0">Book a showroom visit</a>
     <a href="tel:08003687870" style="font-family:var(--sans);font-size:16px;border:0;text-align:center">0800 368 7870</a>
   </div>
 </div>
@@ -357,15 +357,15 @@ table.spec td:first-child{color:var(--muted);width:46%}
     <h1 id="h1">Hot tub</h1>
     <p class="lede" id="lede"></p>
     <div class="badges" id="badges"></div>
-    <div class="price"><b>Price in showroom</b><small>finance available</small><a href="index.html#showroom">Ask about ex-display</a></div>
+    <div class="price"><b>Price in showroom</b><small>finance available</small><a href="book.html?type=quote" data-book>Ask about ex-display</a></div>
 
     <div class="opt"><div class="t">Cabinet <b id="cabName">Java</b></div>
       <div class="sw" data-k="cab"><button class="on" style="background:#5a4636" data-n="Java" aria-label="Java"></button><button style="background:#3b3d40" data-n="Charcoal" aria-label="Charcoal"></button><button style="background:#2a2522" data-n="Blackwood" aria-label="Blackwood"></button><button style="background:#d8cfbf" data-n="Linen" aria-label="Linen"></button></div></div>
     <div class="opt"><div class="t">Shell <b id="shellName">Alpine White</b></div>
       <div class="sw" data-k="shell"><button class="on" style="background:linear-gradient(135deg,#ffffff,#e3e5e6)" data-n="Alpine White" aria-label="Alpine White"></button><button style="background:linear-gradient(135deg,#d9dde1,#9aa1a8)" data-n="Ice Grey" aria-label="Ice Grey"></button><button style="background:linear-gradient(135deg,#f3efe6,#d8d0c0)" data-n="Ivory" aria-label="Ivory"></button></div></div>
 
-    <div class="pay"><a class="btn btn-dark" href="index.html#showroom">Request a quote</a><a class="btn btn-outline" href="tel:08003687870">Call us</a></div>
-    <a class="btn btn-gold" href="index.html#showroom" style="width:100%;justify-content:center">Book a wet test</a>
+    <div class="pay"><a class="btn btn-dark" href="book.html?type=quote" data-book>Request a quote</a><a class="btn btn-outline" href="tel:08003687870">Call us</a></div>
+    <a class="btn btn-gold" href="book.html?type=wet" data-book style="width:100%;justify-content:center">Book a wet test</a>
 
     <div class="incl">
       <h3>What's included</h3>
@@ -419,7 +419,7 @@ table.spec td:first-child{color:var(--muted);width:46%}
   </div>
 </section>
 
-<div class="sbuy"><div><b>Wet test it</b><small>Devon showroom</small></div><a class="btn btn-gold" href="index.html#showroom">Book a visit</a></div>
+<div class="sbuy"><div><b>Wet test it</b><small>Devon showroom</small></div><a class="btn btn-gold" href="book.html" data-book>Book a visit</a></div>
 
 <footer class="site">
   <div class="wrap">
@@ -436,7 +436,7 @@ table.spec td:first-child{color:var(--muted);width:46%}
 <nav class="mbar" aria-label="Quick actions">
   <a href="tel:08003687870"><svg viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 006 6L16 13l5 2v4a2 2 0 01-2 2A17 17 0 013 5a2 2 0 012-2"/></svg>Call</a>
   <a href="index.html#finder"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Finder</a>
-  <a class="p" href="index.html#showroom"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Book a visit</a>
+  <a class="p" href="book.html" data-book><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Book a visit</a>
 </nav>
 
 <div class="concept">Devon prototype</div>
@@ -465,6 +465,7 @@ $("whyH").textContent=`${C.n}: ${C.tag}`;
 $("feat").innerHTML=C.points.map(p=>`<li>${p}</li>`).join("");
 $("spec").innerHTML=[["Collection",C.n],["Seats",`${M.s} (${M.seat.toLowerCase()})`],["Jets",M.jets],["Dimensions",`${M.dim[0]} × ${M.dim[1]} × ${M.dim[2]} cm`],["Water capacity",M.L.toLocaleString("en-GB")+" litres"],["Dry weight",M.kg+" kg"],["Power",M.amp==="230 V"?"230 V (confirm supply on survey)":`230 V / ${M.amp}, 50 Hz`]].map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join("");
 $("hsLink").href=M.url;
+document.querySelectorAll("[data-book]").forEach(a=>{const u=new URL(a.getAttribute("href"),location.href);u.searchParams.set("m",M.id);a.href=u.pathname.split("/").pop()+u.search});
 $("warrH").textContent=`${C.n} manufacturer warranty`;
 $("warr").innerHTML=C.warr.map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join("");
 // compare with the nearest models in the same collection
