@@ -148,6 +148,7 @@ nav.main a:hover{opacity:1;border-color:var(--gold)}
 .counter{display:flex;align-items:center;gap:22px}
 .counter button{width:58px;height:58px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.04);color:#fff;font:300 30px/1 var(--sans);cursor:pointer;transition:.15s}
 .counter button:hover{border-color:var(--gold);color:var(--gold)}
+.counter button:disabled{opacity:.3;cursor:default;border-color:rgba(255,255,255,.25);color:#fff}
 .counter output{font:500 72px/1 var(--serif);min-width:70px;text-align:center}
 .counter small{font-size:15px;color:rgba(255,255,255,.6);line-height:1.3}
 .picks{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
@@ -378,7 +379,7 @@ footer a:hover{color:#fff}
 </head>
 <body>
 
-<div class="promo">Now open: Devon's dedicated Hot Spring® showroom. Wet tests every day except Sunday <a href="#showroom">Book yours</a></div>
+<div class="promo">Now open: Devon's dedicated Hot Spring® showroom. Wet tests every day except Sunday <a href="book.html?type=wet">Book yours</a></div>
 
 <header class="site">
   <div class="wrap hbar">
@@ -388,7 +389,7 @@ footer a:hover{color:#fff}
     </nav>
     <div class="hright">
       <a class="hphone" href="tel:08003687870"><small>Free advice</small>0800 368 7870</a>
-      <a class="btn btn-gold" href="#showroom">Book a visit</a>
+      <a class="btn btn-gold" href="book.html">Book a visit</a>
       <button class="burger" aria-label="Open menu" id="burger"><span></span><span></span><span></span></button>
     </div>
   </div>
@@ -398,7 +399,7 @@ footer a:hover{color:#fff}
   <div class="panel">
     <button class="close" id="closeD" aria-label="Close menu">&times;</button>
     <a href="#finder">Hot Tubs</a><a href="#range">Collections</a><a href="#water">Water care</a><a href="#showroom">Showroom</a><a href="#faq">Aftercare</a>
-    <a class="btn btn-gold" href="#showroom" style="font-family:var(--sans);font-size:14px;margin-top:20px;justify-content:center;border:0">Book a showroom visit</a>
+    <a class="btn btn-gold" href="book.html" style="font-family:var(--sans);font-size:14px;margin-top:20px;justify-content:center;border:0">Book a showroom visit</a>
     <a href="tel:08003687870" style="font-family:var(--sans);font-size:16px;border:0;text-align:center">0800 368 7870</a>
   </div>
 </div>
@@ -418,7 +419,7 @@ footer a:hover{color:#fff}
     <h1>Feel the water <em style="white-space:nowrap">first.</em></h1>
     <p class="sub">Devon's showroom dedicated to Hot Spring®, with more than 40 years of hydrotherapy behind every tub. Book a wet test, try the famous Moto-Massage® jets, then let our own team deliver, install and look after your tub for years to come.</p>
     <div class="ctas">
-      <a class="btn btn-gold" href="#showroom">Book a wet test</a>
+      <a class="btn btn-gold" href="book.html?type=wet">Book a wet test</a>
       <a class="btn btn-line" href="#finder">Find your hot tub</a>
     </div>
     <button class="watch" type="button" id="watchFilm" data-src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1663485534880707%2F&amp;show_text=false&amp;autoplay=true&amp;width=500"><span class="c"><svg viewBox="0 0 16 16"><path d="M4 2l10 6-10 6z"/></svg></span>Take the showroom tour</button>
@@ -447,7 +448,7 @@ footer a:hover{color:#fff}
     </div>
     <div class="game reveal" id="game" data-step="0">
       <div class="stage">
-        <svg class="tub" viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="wg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5a9aa6"/><stop offset="1" stop-color="#235460"/></linearGradient><clipPath id="basin"><rect x="22" y="22" width="156" height="156" rx="22"/></clipPath></defs><rect x="5" y="5" width="190" height="190" rx="30" fill="#2a2620" stroke="#6e6040" stroke-width="2"/><rect x="22" y="22" width="156" height="156" rx="22" fill="#171d1f"/><g clip-path="url(#basin)"><g class="water" id="water" style="transform:translateY(156px)"><rect x="0" y="22" width="200" height="190" fill="url(#wg)"/><path d="M0 22q12-5 25 0t25 0 25 0 25 0 25 0 25 0 25 0 25 0" fill="none" stroke="#c9b67e" stroke-width="2"/></g><circle class="bub b1" cx="70" cy="80" r="2"/><circle class="bub b2" cx="120" cy="70" r="3"/><circle class="bub b3" cx="95" cy="110" r="4"/><circle class="bub b1" cx="130" cy="125" r="2"/><circle class="bub b2" cx="65" cy="125" r="3"/><circle class="bub b3" cx="110" cy="90" r="4"/><circle class="bub b1" cx="85" cy="140" r="2"/><circle class="bub b2" cx="140" cy="95" r="3"/><circle class="bub b3" cx="100" cy="75" r="4"/><circle class="bub b1" cx="75" cy="100" r="2"/></g><circle class="seat" cx="56" cy="48" r="13"/><circle class="seat" cx="100" cy="42" r="13"/><circle class="seat" cx="144" cy="48" r="13"/><circle class="seat" cx="158" cy="100" r="13"/><circle class="seat" cx="144" cy="152" r="13"/><circle class="seat" cx="100" cy="158" r="13"/><circle class="seat" cx="56" cy="152" r="13"/><circle class="seat" cx="42" cy="100" r="13"/><circle class="guest" cx="56" cy="48" r="11"/><circle class="guest" cx="100" cy="42" r="11"/><circle class="guest" cx="144" cy="48" r="11"/><circle class="guest" cx="158" cy="100" r="11"/><circle class="guest" cx="144" cy="152" r="11"/><circle class="guest" cx="100" cy="158" r="11"/><circle class="guest" cx="56" cy="152" r="11"/><circle class="guest" cx="42" cy="100" r="11"/></svg>
+        <svg class="tub" viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="wg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5a9aa6"/><stop offset="1" stop-color="#235460"/></linearGradient><clipPath id="basin"><rect x="22" y="22" width="156" height="156" rx="22"/></clipPath></defs><rect x="5" y="5" width="190" height="190" rx="30" fill="#2a2620" stroke="#6e6040" stroke-width="2"/><rect x="22" y="22" width="156" height="156" rx="22" fill="#171d1f"/><g clip-path="url(#basin)"><g class="water" id="water" style="transform:translateY(156px)"><rect x="0" y="22" width="200" height="190" fill="url(#wg)"/><path d="M0 22q12-5 25 0t25 0 25 0 25 0 25 0 25 0 25 0 25 0" fill="none" stroke="#c9b67e" stroke-width="2"/></g><circle class="bub b1" cx="70" cy="80" r="2"/><circle class="bub b2" cx="120" cy="70" r="3"/><circle class="bub b3" cx="95" cy="110" r="4"/><circle class="bub b1" cx="130" cy="125" r="2"/><circle class="bub b2" cx="65" cy="125" r="3"/><circle class="bub b3" cx="110" cy="90" r="4"/><circle class="bub b1" cx="85" cy="140" r="2"/><circle class="bub b2" cx="140" cy="95" r="3"/><circle class="bub b3" cx="100" cy="75" r="4"/><circle class="bub b1" cx="75" cy="100" r="2"/></g><circle class="seat" cx="56" cy="50" r="13"/><circle class="seat" cx="100" cy="44" r="13"/><circle class="seat" cx="144" cy="50" r="13"/><circle class="seat" cx="156" cy="108" r="13"/><circle class="seat" cx="44" cy="108" r="13"/><circle class="seat" cx="76" cy="154" r="13"/><circle class="seat" cx="124" cy="154" r="13"/><circle class="guest" cx="56" cy="50" r="11"/><circle class="guest" cx="100" cy="44" r="11"/><circle class="guest" cx="144" cy="50" r="11"/><circle class="guest" cx="156" cy="108" r="11"/><circle class="guest" cx="44" cy="108" r="11"/><circle class="guest" cx="76" cy="154" r="11"/><circle class="guest" cx="124" cy="154" r="11"/></svg>
         <div class="alive" aria-live="polite"><b id="alive">26</b><span id="aliveLbl">tubs in the running</span></div>
       </div>
       <div class="play">
@@ -527,7 +528,7 @@ footer a:hover{color:#fff}
         <div class="bd">
           <h3>Plymouth showroom <span class="phold">Placeholder</span></h3>
           <dl><dt>Where</dt><dd>Strode Retail Park, Plympton PL7 4AY · 5 minutes off the A38</dd><dt>Open</dt><dd>Mon to Sat 10:00 to 16:00 · Sunday by appointment</dd><dt>Parking</dt><dd>Free, on site</dd></dl>
-          <div class="acts"><a class="btn btn-dark" href="#">Book a wet test</a><a class="btn btn-outline" href="#">Directions</a></div>
+          <div class="acts"><a class="btn btn-dark" href="book.html?type=wet">Book a wet test</a><a class="btn btn-outline" href="#">Directions</a></div>
         </div>
       </article>
       <article class="show reveal">
@@ -535,7 +536,7 @@ footer a:hover{color:#fff}
         <div class="bd">
           <h3>Free garden survey</h3>
           <dl><dt>Covers</dt><dd>Access, base and power supply, anywhere in Devon</dd><dt>Power</dt><dd>Most Hot Spring® tubs need a 16 or 20 amp supply. We'll tell you exactly what yours needs</dd><dt>Time</dt><dd>About 30 minutes</dd></dl>
-          <div class="acts"><a class="btn btn-dark" href="#">Book a survey</a><a class="btn btn-outline" href="tel:08003687870">Call us</a></div>
+          <div class="acts"><a class="btn btn-dark" href="book.html?type=survey">Book a survey</a><a class="btn btn-outline" href="tel:08003687870">Call us</a></div>
         </div>
       </article>
     </div>
@@ -623,7 +624,7 @@ footer a:hover{color:#fff}
 <nav class="mbar" aria-label="Quick actions">
   <a href="tel:08003687870"><svg viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 006 6L16 13l5 2v4a2 2 0 01-2 2A17 17 0 013 5a2 2 0 012-2"/></svg>Call</a>
   <a href="#finder"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Finder</a>
-  <a class="p" href="#showroom"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Book a visit</a>
+  <a class="p" href="book.html"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Book a visit</a>
 </nav>
 
 <div class="film" id="film" role="dialog" aria-modal="true" aria-label="Eden Hot Tubs Devon showroom tour" hidden>
@@ -635,7 +636,7 @@ footer a:hover{color:#fff}
 
 <script src="data.js"></script>
 <script>
-const P=MODELS,MAXS=290;
+const P=MODELS,MAXS=290,MAXP=Math.max(...MODELS.map(x=>x.s)); // most seats in the range (7)
 const st={ppl:2,use:null,space:MAXS};
 const $=id=>document.getElementById(id);
 const game=$("game"),cm=n=>n+" cm";
@@ -661,9 +662,9 @@ function go(s){
   if(s===2)lineup();
 }
 // step 1: people
-const quips1={1:"A tub all to yourself. We like your style.",2:"Cosy for two. Date nights sorted.",3:"Room for three, with space to stretch out.",4:"Family-sized. Everyone gets a seat.",5:"Five in the tub. Nobody's left out.",6:"Party time. Only the bigger tubs fit this crew.",7:"Seven! Grandee®, Prism®, Pulse®, Flash® and Rhythm® all seat seven.",8:"Eight! Our biggest tubs seat 7, so we'll find the roomiest fit."};
+const quips1={1:"A tub all to yourself. We like your style.",2:"Cosy for two. Date nights sorted.",3:"Room for three, with space to stretch out.",4:"Family-sized. Everyone gets a seat.",5:"Five in the tub. Nobody's left out.",6:"Party time. Only the bigger tubs fit this crew.",7:"Seven! Grandee®, Prism®, Pulse®, Flash® and Rhythm® all seat seven."};
 function setPpl(n){
-  st.ppl=Math.max(1,Math.min(8,n));$("ppl").textContent=st.ppl;$("pplLbl").textContent=st.ppl===1?"person":"people";
+  st.ppl=Math.max(1,Math.min(MAXP,n));$("plus").disabled=st.ppl>=MAXP;$("minus").disabled=st.ppl<=1;$("ppl").textContent=st.ppl;$("pplLbl").textContent=st.ppl===1?"person":"people";
   $("quip1").textContent=quips1[st.ppl];guests();alive();
 }
 $("minus").onclick=()=>setPpl(st.ppl-1);$("plus").onclick=()=>setPpl(st.ppl+1);
@@ -714,7 +715,7 @@ $("reveal").onclick=()=>{
       <div class="win"><div class="im"><img src="${w.img}" alt="Hot Spring ${w.n} hot tub"></div><div><span class="score">${w.score}% match</span><h4>${w.n}</h4><div style="color:rgba(255,255,255,.6);font-size:14px">${C.n} · ${w.s} seats · ${w.seat.toLowerCase()}</div><div class="pr">${w.jets} jets</div></div></div>
       <ul class="why">${why.map(t=>`<li>${t}</li>`).join("")}</ul>
       ${ru.length?`<p class="runners">Also worth a look: ${ru.map(x=>`<a href="${x.href}">${x.n}</a> (${x.score}%)`).join(" and ")}</p>`:""}
-      <div class="go"><a class="btn btn-gold" href="#showroom">Book a wet test</a><a class="btn btn-line" href="${w.href}">View ${w.n}</a><button class="linkbtn" type="button" id="again">Start again</button></div>`;
+      <div class="go"><a class="btn btn-gold" href="book.html?type=wet&amp;m=${w.id}">Book a wet test</a><a class="btn btn-line" href="${w.href}">View ${w.n}</a><button class="linkbtn" type="button" id="again">Start again</button></div>`;
     go(4);
     renderAll(list);
     $("again").onclick=()=>{res=null;st.use=null;rng.value=MAXS;rng.oninput();document.querySelectorAll(".mood").forEach(m=>m.setAttribute("aria-pressed","false"));$("quip2").textContent="";$("allres").classList.remove("on");go(0)};
