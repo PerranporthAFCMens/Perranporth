@@ -218,7 +218,7 @@ page('/', 'Home', home)
 page('/reserves/', 'First Team', two(
   f'<h2>League table 2026/27</h2><p class="meta">St Piran League Division 1 West</p>{table(FIRST)}'
   '<h2>Fixtures and results</h2>' + empty_note('First Team fixtures and results for 2026/27 will be listed here.'),
-  side([('Management', people([('Managers', ['Adam Turner', 'Jordan Myatt'])])), JOIN])),
+  side([('Management', people([('Manager', ['Adam Turner'])])), JOIN])),
   hero=('Senior · St Piran League Div 1 West', 'First Team', 'Perranporth AFC First Team, season 2026/27.'))
 
 # ---------- SECOND TEAM ----------
@@ -337,7 +337,7 @@ page('/news/', 'News', section('<div class="narrow">' + empty_note('Match report
 PERS = [('President',['Matt Burrell']),('Joint Chairmen',['Dan Tommasi','Sam Harper']),('Vice Chairman',['Glenn Mather']),
  ('Club Secretary',['Sam Harper']),('Head of Football',['Dan Tommasi']),('Club Welfare Officer and Youth Secretary',['Gemma Tommasi']),
  ('Treasurer',['Jackie Purland']),('Sponsorship',['Lucy Johnson'])]
-TEAMS = [('First Team',['Adam Turner','Jordan Myatt']),('Second Team',['Martin Jeffers','Warren Sarjantson']),
+TEAMS = [('First Team',['Adam Turner']),('Second Team',['Martin Jeffers','Warren Sarjantson']),
  ('Under 14s Thunder',['Dan Tommasi (Manager)']),('Under 12s Timberwolves',['Donovan Hodgkin (Manager)','Guy Bonham (Coach)']),
  ('Under 11s Predators',['Craig Shorter (Manager)','Donovan Hodgkin (Assistant Manager)']),('Under 9s Supersonics',['Philip Vowell (Manager)']),
  ('Under 7s',['Dan Tommasi','Harry Tommasi','James Howes']),('NexGen @ Perranporth',['Ross Maynard'])]
