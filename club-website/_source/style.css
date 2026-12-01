@@ -173,7 +173,7 @@ table.league{width:100%;border-collapse:collapse;font-size:14px;min-width:0}
 .fx-d{font-weight:600;font-size:14px}.fx-d small{display:block;font-weight:400;color:var(--muted);font-size:12px}
 .fx-m{display:flex;align-items:center;gap:10px;font:700 17px Fraunces,serif;flex-wrap:wrap}
 .sc{background:var(--navy);color:#fff;border-radius:6px;padding:2px 10px}
-.sc.rW{background:#1f7a4a}.sc.rL{background:#a33}.sc.rD{background:#6b7280}
+.sc.rW{background:var(--navy)}.sc.rL{background:#a33}.sc.rD{background:#6b7280}
 .fx-g{grid-column:2;font-size:13px;color:var(--muted)}
 
 .people{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin:10px 0 24px}

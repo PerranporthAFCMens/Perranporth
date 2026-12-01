@@ -113,22 +113,33 @@ def table(rows, us='Perranporth', compact=False):
         body += f'<tr{cls}><td>{pos}</td><td class="l">{E(team)}</td><td>{p}</td>{mid}<td><b>{pts}</b></td></tr>'
     return f'<div class="tscroll"><table class="league">{head}{body}</table></div>'
 
-FIRST = [(1,'Holman SC 1st',6,6,0,0,20,5,'+15',18),(2,'Porthleven 2nd',7,4,0,3,20,21,'-1',12),(3,'Goonhavern Athletic 1st',5,3,1,1,14,9,'+5',10),
- (4,'Probus 1st',6,3,1,2,12,11,'+1',10),(5,'Perranporth 1st',3,3,0,0,12,2,'+10',9),(6,'West Cornwall 1st',6,2,1,3,20,14,'+6',7),
- (7,'Mawnan 1st',2,2,0,0,12,0,'+12',6),(8,'RNAS Culdrose 1st',3,2,0,1,9,5,'+4',6),(9,'Lizard Argyle 1st',5,2,0,3,8,15,'-7',6),
- (10,'Frogpool & Cusgarne 1st',6,1,1,4,11,16,'-5',4),(11,'Newlyn Non-Athletico 1st',5,1,1,3,8,15,'-7',4),(12,'St. Buryan 1st',5,1,1,3,12,23,'-11',4),
- (13,'Illogan RBL 2nd',5,0,2,3,4,10,'-6',2),(14,'Falmouth United 1st',3,0,1,2,2,9,'-7',1),(15,'Wendron United 3rd',3,0,1,2,2,11,'-9',1)]
-SECOND = [(1,'Dropship 2nd',4,3,0,1,17,3,'+14',9),(2,'Penryn Athletic 2nd',3,2,1,0,12,4,'+8',7),(3,'Perranporth 2nd',2,2,0,0,8,1,'+7',6),
- (4,'Holman SC 2nd',2,2,0,0,6,0,'+6',6),(5,'Carharrack 1st',5,2,0,3,5,18,'-13',6),(6,'RNAS Culdrose 2nd',1,1,0,0,4,1,'+3',3),
- (7,'Constantine 1st',1,1,0,0,3,2,'+1',3),(8,'Mawgan 1st',3,1,0,2,4,8,'-4',3),(9,'Mullion 2nd',4,1,0,3,5,14,'-9',3),
- (10,'St. Keverne 1st',2,0,1,1,1,6,'-5',1),(11,'Stithians 1st',0,0,0,0,0,0,'0',0),(12,'Troon 2nd',0,0,0,0,0,0,'0',0),
- (13,'Probus 2nd',1,0,0,1,2,3,'-1',0),(14,'Chacewater 1st',4,0,0,4,5,12,'-7',0)]
+# Tables and results as of 1 Dec 2026 (from FA Full-Time screenshots Adam sent). Points = 3W + D.
+FIRST = [(1, 'Holman SC 1st', 10, 8, 1, 1, 24, 9, '+15', 25), (2, 'Porthleven 2nd', 12, 6, 2, 4, 29, 31, '-2', 20), (3, 'Mawnan 1st', 6, 6, 0, 0, 32, 2, '+30', 18), (4, 'Perranporth 1st', 8, 5, 2, 1, 25, 7, '+18', 17), (5, 'Goonhavern Athletic 1st', 9, 5, 1, 3, 25, 19, '+6', 16), (6, 'Newlyn Non-Athletico 1st', 10, 4, 2, 4, 25, 25, '0', 14), (7, 'Illogan RBL 2nd', 10, 4, 2, 4, 17, 20, '-3', 14), (8, 'Lizard Argyle 1st', 9, 4, 1, 4, 18, 23, '-5', 13), (9, 'RNAS Culdrose 1st', 8, 4, 0, 4, 23, 17, '+6', 12), (10, 'Probus 1st', 10, 3, 2, 5, 16, 19, '-3', 11), (11, 'West Cornwall 1st', 9, 3, 1, 5, 26, 21, '+5', 10), (12, 'Frogpool & Cusgarne 1st', 10, 2, 3, 5, 22, 28, '-6', 9), (13, 'St Buryan 1st', 9, 2, 1, 6, 20, 41, '-21', 7), (14, 'Wendron United 3rd', 9, 2, 1, 6, 11, 34, '-23', 7), (15, 'Falmouth United 1st', 7, 0, 1, 6, 5, 22, '-17', 1)]
+SECOND = [(1, 'Mawgan 1st', 9, 6, 1, 2, 31, 15, '+16', 19), (2, 'Pendeen Rovers 2nd', 7, 6, 0, 1, 15, 11, '+4', 18), (3, 'Falmouth DC 1st', 10, 5, 2, 3, 28, 25, '+3', 17), (4, 'Hayle 2nd', 8, 5, 1, 2, 33, 16, '+17', 16), (5, 'Holman SC 2nd', 7, 5, 0, 2, 50, 16, '+34', 15), (6, 'Perranporth 2nd', 10, 4, 1, 5, 27, 27, '0', 13), (7, 'Mawnan 2nd', 7, 3, 2, 2, 17, 18, '-1', 11), (8, 'Mullion 2nd', 7, 3, 1, 3, 18, 18, '0', 10), (9, 'Perranwell 2nd', 9, 3, 1, 5, 17, 24, '-7', 10), (10, 'St Just 2nd', 6, 2, 0, 4, 8, 17, '-9', 6), (11, 'Lanner 1st', 5, 1, 1, 3, 17, 19, '-2', 4), (12, 'St Agnes 2nd', 10, 1, 1, 8, 15, 38, '-23', 4), (13, 'Dropship 2nd', 7, 1, 1, 5, 8, 40, '-32', 4)]
+RESULTS1 = [
+ ('Sat 14 Nov 2026', 'St Piran League Div 1 West', 'West Cornwall 1st', 'H', '3–0', 'W', ''),
+ ('Sat 7 Nov 2026', 'St Piran League Div 1 West', 'Porthleven 2nd', 'H', '1–1', 'D', ''),
+ ('Sat 31 Oct 2026', 'St Piran League Div 1 West', 'St Buryan 1st', 'H', '7–1', 'W', ''),
+ ('Sat 24 Oct 2026', 'St Piran League Div 1 West', 'Illogan RBL 2nd', 'A', '1–2', 'L', ''),
+ ('Sat 17 Oct 2026', 'St Piran League Div 1 West', 'Porthleven 2nd', 'A', '1–1', 'D', ''),
+ ('Sat 10 Oct 2026', 'St Piran League Div 1 West', 'Falmouth United 1st', 'A', '6–0', 'W', ''),
+ ('Sat 26 Sep 2026', 'St Piran League Div 1 West', 'RNAS Culdrose 1st', 'A', '3–2', 'W', ''),
+ ('Sat 19 Sep 2026', 'Cup', 'Dropship 1st', 'H', '0–2', 'L', ''),
+ ('Sat 12 Sep 2026', 'St Piran League Div 1 West', 'Wendron United 3rd', 'A', '3–0', 'W', ''),
+ ('Sat 5 Sep 2026', 'Cup', 'Illogan RBL 2nd', 'H', '1–2', 'L', ''),
+]
 RESULTS2 = [
- ('Sat 30 Aug 2025','St Piran League Div 3 West','St. Keverne 1st','A','5–0','W','C. Walker (2), L. Taylor, D. Cox, S. Etherington'),
- ('Tue 26 Aug 2025','St Piran League Div 3 West','Carharrack 1st','A','3–1','W','B. Cox (3)'),
- ('Sat 9 Aug 2025','Pre-season friendly','Perranporth 1st','H','0–8','L',''),
- ('Tue 22 Jul 2025','Pre-season friendly','Goonhavern Athletic 2nd','A','5–4','W','L. Taylor, D. Cox, C. Walker, C. Nightingale, J. Rochford'),
- ('Fri 18 Jul 2025','Pre-season friendly','Goonhavern Athletic 2nd','H','2–2','D','D. Cox, S. Etherington'),
+ ('Sat 28 Nov 2026', 'St Piran League Div 2 West', 'Lanner 1st', 'H', '5–4', 'W', ''),
+ ('Sat 21 Nov 2026', 'St Piran League Div 2 West', 'Hayle 2nd', 'H', '0–1', 'L', ''),
+ ('Sat 7 Nov 2026', 'St Piran League Div 2 West', 'Pendeen Rovers 2nd', 'A', '1–2', 'L', ''),
+ ('Sat 17 Oct 2026', 'St Piran League Div 2 West', 'Mawgan 1st', 'H', '1–5', 'L', ''),
+ ('Sat 26 Sep 2026', 'Cup', 'Helston Athletic Old Boys', 'A', '0–7', 'L', ''),
+ ('Sat 19 Sep 2026', 'St Piran League Div 2 West', 'Falmouth DC 1st', 'A', '2–1', 'W', ''),
+ ('Sat 12 Sep 2026', 'St Piran League Div 2 West', 'Hayle 2nd', 'A', '2–7', 'L', ''),
+ ('Sat 5 Sep 2026', 'St Piran League Div 2 West', 'Mullion 2nd', 'A', '3–5', 'L', ''),
+ ('Sat 29 Aug 2026', 'St Piran League Div 2 West', 'Mawnan 2nd', 'H', '1–1', 'D', ''),
+ ('Tue 25 Aug 2026', 'St Piran League Div 2 West', 'St Agnes 2nd', 'H', '6–1', 'W', ''),
+ ('Sat 22 Aug 2026', 'St Piran League Div 2 West', 'Dropship 2nd', 'H', '6–0', 'W', ''),
 ]
 
 def results_list(rows):
@@ -202,8 +213,8 @@ home = f'''
   <a class="post" href="/under-7s/"><img src="{ph(20)}" alt="Youth football at Perranporth" loading="lazy"><div class="txt"><div class="tag">Youth</div><h3>Supersonics and Patches the Giraffe</h3><p class="meta">Our Under 9s raise awareness of NF1 on the back of every shirt.</p></div></a>
 </div>''') + section(f'''<div class="head"><div><div class="eyebrow">Saturday football</div><h2>Our senior sides</h2></div></div>
 <div class="seniors">
-  <a class="snr" href="/reserves/"><img src="/assets/champions.jpg" style="object-position:center 30%" alt="First Team" loading="lazy"><div><small>St Piran's League Div 1 West</small><b>First Team</b><span class="pill">5th · played 3, won 3</span></div></a>
-  <a class="snr" href="/second-team/"><img src="{ph(18)}" alt="Second Team" loading="lazy"><div><small>St Piran's League Div 3 West</small><b>Second Team</b><span class="pill">Last result: St. Keverne 0–5 Perranporth</span></div></a>
+  <a class="snr" href="/reserves/"><img src="/assets/champions.jpg" style="object-position:center 30%" alt="First Team" loading="lazy"><div><small>St Piran's League Div 1 West</small><b>First Team</b><span class="pill">4th · Last result: Perranporth 3–0 West Cornwall</span></div></a>
+  <a class="snr" href="/second-team/"><img src="{ph(18)}" alt="Second Team" loading="lazy"><div><small>St Piran's League Div 2 West</small><b>Second Team</b><span class="pill">6th · Last result: Perranporth 5–4 Lanner</span></div></a>
 </div>''', 'cream') + section('''<div class="head"><div><div class="eyebrow">Get involved</div><h2>There's a place for you here</h2></div></div>
 <div class="involve">
 <a href="/contact/"><span>⚽</span><b>Play</b><p>Men's football, and youth teams from Under 7s.</p></a>
@@ -217,16 +228,16 @@ page('/', 'Home', home)
 # ---------- FIRST TEAM ----------
 page('/reserves/', 'First Team', two(
   f'<h2>League table 2026/27</h2><p class="meta">St Piran League Division 1 West</p>{table(FIRST)}'
-  '<h2>Fixtures and results</h2>' + empty_note('First Team fixtures and results for 2026/27 will be listed here.'),
+  f'<h2>Results 2026/27</h2>{results_list(RESULTS1)}',
   side([('Management', people([('Manager', ['Adam Turner'])])), JOIN])),
   hero=('Senior · St Piran League Div 1 West', 'First Team', 'Perranporth AFC First Team, season 2026/27.'))
 
 # ---------- SECOND TEAM ----------
 page('/second-team/', 'Second Team', two(
-  f'<h2>League table 2025/26</h2><p class="meta">St Piran League Division 3 West</p>{table(SECOND)}'
-  f'<h2>Results</h2>{results_list(RESULTS2)}',
+  f'<h2>League table 2026/27</h2><p class="meta">St Piran League Division 2 West</p>{table(SECOND)}'
+  f'<h2>Results 2026/27</h2>{results_list(RESULTS2)}',
   side([('Management', people([('Managers', ['Martin Jeffers', 'Warren Sarjantson'])])), JOIN])),
-  hero=('Senior · St Piran League Div 3 West', 'Second Team', 'Perranporth AFC Second Team.'))
+  hero=('Senior · St Piran League Div 2 West', 'Second Team', 'Perranporth AFC Second Team, season 2026/27.'))
 
 # ---------- YOUTH ----------
 CYFL = '<a href="https://www.cornwallyouthfootballleague.com/">Cornwall Youth Football League</a>'
