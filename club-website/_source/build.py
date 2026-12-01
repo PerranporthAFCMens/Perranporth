@@ -40,7 +40,8 @@ def page(path, title, body, desc='', hero=None):
     hero_html = ''
     if hero:
         eyebrow, h1, sub = hero
-        hero_html = f'<div class="phero"><div class="wrap"><div class="eyebrow">{eyebrow}</div><h1>{h1}</h1>{f"<p>{sub}</p>" if sub else ""}</div></div>'
+        n = sum(map(ord, path)) % 22
+        hero_html = f'<div class="phero" style="--img:url(/assets/ground.jpg)"><div class="wrap"><div class="eyebrow">{eyebrow}</div><h1>{h1}</h1>{f"<p>{sub}</p>" if sub else ""}</div></div>'
     full_title = 'Perranporth AFC' if path == '/' else f'{title} | Perranporth AFC'
     doc = f'''<!doctype html>
 <html lang="en-GB">
@@ -51,12 +52,13 @@ def page(path, title, body, desc='', hero=None):
 <title>{E(full_title)}</title>
 <meta name="description" content="{E(desc or 'Perranporth AFC, senior and youth football at Ponsmere Valley, Perranporth, Cornwall.')}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="icon" href="/assets/crest.jpg">
 <link rel="stylesheet" href="/assets/style.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<div class="topstrip"><div class="wrap"><span>Ponsmere Valley, Perranporth</span><span><a href="/the-thirsty-pilchard/">The Thirsty Pilchard</a> · <a href="/contact/">Join the club</a></span></div></div>
 <header class="site">
   <div class="wrap bar">
     <a class="brand" href="/"><img class="crest" src="/assets/crest.jpg" alt="Perranporth AFC crest" width="48" height="48"><span><b>Perranporth AFC</b><small>Ponsmere Valley · Perranporth</small></span></a>
@@ -157,50 +159,59 @@ def two(main, aside):
 JOIN = ('Want to play?', '<p>New players are always welcome, from Under 7s up to senior football.</p><a class="btn gold" href="/contact/">Contact the club</a>')
 
 # ---------- HOME ----------
+G1 = ['70582420_10219515113613073_6642002241332969472_n-1','69637819_10219515065411868_2243722629468913664_n-1','69676177_10219515061651774_7246362594385068032_n-1','69874110_10219515056211638_3747135820734136320_n-1','69468187_10219515064211838_3503282047412076544_n-1','69390717_10219515112333041_2398330684641902592_n-1','69537016_10219515055491620_7206192697273483264_n','69338068_10219515066571897_3740765619729989632_n','69300642_10219515057771677_370408918888742912_n-1','69407773_10219515056691650_5926429379507781632_n-1']
+G2 = ['67783529_10219362015585718_6590256045854031872_o','67786298_10219362628081030_5648080245635416064_o','67793672_10219362093027654_8096498911897714688_o','67969892_10219362036546242_6270541467773566976_o','68326786_10219362018385788_6902948129067237376_o','68510102_10219362251351612_8010052851000672256_o','68540399_10219362437036254_8769404460502876160_o','68616021_10219362200470340_5721697952183877632_o','68857130_10219362484077430_8994041433451134976_o','69273760_10219362501237859_6827712714496802816_o','67894826_10219361839261310_6797241802727358464_o','67821271_10219361847381513_7135322240786104320_o']
+
 first_top = [r for r in FIRST if r[0] <= 5]
+def ph(i):
+    f = (G1 + G2)[i % len(G1 + G2)]
+    return f"{UP}2020/08/{f}.jpg"
 home = f'''
-<div class="hero"><div class="wrap">
-  <img class="hero-crest" src="/assets/crest.jpg" alt="" width="160" height="160">
-  <div class="eyebrow">St Piran's League · Cornwall Youth League</div>
-  <h1>Perranporth<br>Football Club</h1>
-  <p>Senior and youth football on Cornwall's north coast. Two men's sides, a youth section from Under 7s to Under 14s, and the Thirsty Pilchard bar at Ponsmere Valley.</p>
-  <div class="btns"><a class="btn gold" href="/reserves/">First Team</a><a class="btn ghost" href="/contact/">Join the club</a></div>
+<div class="hero split"><div class="wrap">
+  <div class="hero-card">
+    <div class="eyebrow">Ponsmere Valley · Perranporth</div>
+    <h1>Your club by the sea</h1>
+    <p>Two men's sides, youth football from Under 7s to Under 14s, and the Thirsty Pilchard bar. Everyone's welcome at Perranporth AFC.</p>
+    <div class="btns"><a class="btn" href="/contact/">Join the club</a><a class="btn line" href="/the-thirsty-pilchard/">Visit the bar</a></div>
+  </div>
+  <figure class="hero-photo"><img src="/assets/cup-winners.jpg" alt="Perranporth First Team celebrate winning the Cornwall Junior Cup, 2–1 against Lizard Argyle" width="1080" height="608"><figcaption>🏆 Cornwall Junior Cup winners</figcaption></figure>
 </div></div>
-<div class="wrap match"><div class="cards3">
-  <div class="card"><div class="lbl">League table · First Team 2026/27</div>{table(first_top, compact=True)}<a class="more" href="/reserves/">Full table</a></div>
-  <div class="card"><div class="lbl">Latest result · Second Team</div>
-    <div class="vs"><span>St. Keverne</span><span class="score">0 – 5</span><span>Perranporth</span></div>
-    <div class="meta">Sat 30 Aug 2025 · Div 3 West</div><a class="more" href="/second-team/">All results</a></div>
-  <div class="card"><div class="lbl">Get involved</div>
-    <p class="meta" style="margin:12px 0">Players, coaches, volunteers and sponsors are always welcome at Perranporth AFC.</p>
-    <a class="more" href="/contact/">Contact the club</a></div>
-</div></div>
-''' + section('''<div class="head"><h2>Our teams</h2><p>From Under 7s to the First Team.</p></div><div class="teams">''' + ''.join(
-  f'<a class="team {k}" href="{h}"><div class="top"><small>{a}</small><b>{n}</b></div><div class="bot">{l}</div></a>' for k, h, a, n, l in [
-  ('senior','/reserves/','Senior','First Team','St Piran\'s League Div 1 West'),
-  ('senior','/second-team/','Senior','Second Team','St Piran\'s League Div 3 West'),
-  ('youth','/under-12s-thunder/','Under 14s','Thunder','Cornwall Youth League'),
-  ('youth','/under-10s/','Under 12s','Timberwolves','Cornwall Youth League'),
-  ('youth','/under-9s/','Under 11s','Predators','Cornwall Youth League'),
-  ('youth','/under-7s/','Under 9s','Supersonics','Cornwall Youth League'),
-  ('youth','/perranporth-youth-u7s-pirates/','Under 7s','Pirates','Mini football'),
-  ('youth','/nexgen-perranporth-afc/','Development','NexGen','NexGen @ Perranporth AFC')]) + '</div>', 'teams-s') + section(f'''
-<div class="head"><h2>Around the club</h2><a class="more" href="/news/">All news</a></div>
+''' + section(f'''<div class="intro">
+  <div class="intro-txt"><div class="eyebrow">Welcome</div><h2>More than a football club</h2>
+  <p class="lead">Since 1906 Perranporth AFC has been where the village comes together. Kids learn the game on a Saturday morning, the senior sides play in the St Piran's League, and everyone ends up in the Pilchard afterwards.</p>
+  <p>We're run by volunteers, and there's always room for one more, whether you want to play, coach, help behind the bar or cheer from the touchline.</p>
+  <a class="more" href="/history/">Our story since 1906</a></div>
+  <div class="collage two-up"><img src="/assets/ground.jpg" alt="Ponsmere Valley, our ground, with Perranporth beach behind" loading="lazy"><img src="/assets/champions.jpg" alt="Perranporth First Team, league champions" loading="lazy"></div>
+</div>''') + section('''<div class="head"><div><div class="eyebrow">Youth football</div><h2>Football for every age</h2></div>
+<p>Our youth section is the heart of the club. Training is friendly, coaches are DBS checked, and new players are always welcome.</p></div>
+<div class="ages">''' + ''.join(
+  f'<a class="age" href="{h}"><span class="age-n">{a}</span><b>{n}</b><small>{l}</small></a>' for h, a, n, l in [
+  ('/perranporth-youth-u7s-pirates/','U7','Pirates','Mini football'),
+  ('/under-7s/','U9','Supersonics','Cornwall Youth League'),
+  ('/under-9s/','U11','Predators','Cornwall Youth League'),
+  ('/under-10s/','U12','Timberwolves','Cornwall Youth League'),
+  ('/under-12s-thunder/','U14','Thunder','Cornwall Youth League'),
+  ('/nexgen-perranporth-afc/','NG','NexGen','Development sessions')]) + '''</div>
+<div class="ages-cta"><span>Not sure which team is right for your child?</span><a class="btn" href="/contact/">Ask our youth coaches</a></div>''', 'cream') + section(f'''<div class="pilchard" style="--img:url('/assets/ground.jpg')">
+<div class="pil-txt"><div class="eyebrow">The clubhouse bar</div><h2>The Thirsty Pilchard</h2>
+<p>Pre-match pints, post-match chat and a warm welcome for members, visitors and away fans. Run by our volunteers, with every penny going back into the club.</p>
+<div class="btns"><a class="btn" href="/the-thirsty-pilchard/">Opening times and hire</a></div></div></div>''') + section(f'''<div class="head"><div><div class="eyebrow">What's on</div><h2>Around the club</h2></div><a class="more" href="/news/">All club news</a></div>
 <div class="news">
-  <a class="post" href="/hall-of-fame/"><img src="{UP}2026/01/Hall-of-fame-25-5-1-1024x576.png" alt="Hall of Fame 2025" loading="lazy"><div class="txt"><div class="tag">Club</div><h3>Hall of Fame</h3><p class="meta">Our annual celebration of the people who built the club. Nominations for 2026 are open.</p></div></a>
-  <a class="post" href="/nexgen-perranporth-afc/"><img src="{UP}2026/01/1-1024x576.png" alt="NexGen at Perranporth AFC" loading="lazy"><div class="txt"><div class="tag">Youth</div><h3>NexGen @ Perranporth AFC</h3></div></a>
-  <a class="post" href="/under-7s/"><div class="ph">Under 9s</div><div class="txt"><div class="tag">Youth</div><h3>Supersonics and Patches the Giraffe</h3><p class="meta">Raising awareness of NF1 on the back of every shirt.</p></div></a>
-</div>''', 'sand') + section('''<div class="head"><h2>The club</h2></div><div class="club">
-<a class="tile" href="/history/"><h3>History</h3><p>From the Dunn Cup in 1906 to the Combination title in 2017/18.</p></a>
-<a class="tile" href="/personnel/"><h3>Personnel</h3><p>Committee, coaches, bar staff and volunteers.</p></a>
-<a class="tile" href="/hall-of-fame/"><h3>Hall of Fame</h3><p>Celebrating the people who built the club.</p></a>
-<a class="tile" href="/gallery/"><h3>Gallery</h3><p>Photos from matchdays and events.</p></a></div>''') + section('''<div class="pilchard"><div>
-<div class="eyebrow">The clubhouse bar</div><h2>The Thirsty <em>Pilchard</em></h2>
-<p>Pre-match pints and post-match analysis at Ponsmere Valley. Members, visitors and away fans all welcome.</p>
-<a class="btn gold" href="/the-thirsty-pilchard/">Find out more</a></div>
-<div class="hours"><div><span>Matchdays</span><b>Open</b></div><div><span>Private hire</span><b>Ask us</b></div></div></div>''', 'tight') + section(f'''
-<div class="head"><h2>Our sponsors</h2><a class="more" href="/contact/">Sponsor the club</a></div>
-<div class="sponsors"><a class="sp" href="https://oakley-builders.co.uk/"><img src="{UP}2025/03/Oakley-Builders-Contractors-SW-Ltd-Logo-scaled.webp" alt="Oakley Builders" loading="lazy"></a><a class="sp txt" href="/hall-of-fame/">Perran Signs</a></div>''', 'sand')
+  <a class="post" href="/hall-of-fame/"><img src="{UP}2026/01/Hall-of-fame-25-5-1-1024x576.png" alt="Hall of Fame 2025" loading="lazy"><div class="txt"><div class="tag">Club night</div><h3>Hall of Fame</h3><p class="meta">Our yearly celebration of the people who built the club. Nominations for 2026 are open.</p></div></a>
+  <a class="post" href="/nexgen-perranporth-afc/"><img src="{UP}2026/01/1-1024x576.png" alt="NexGen at Perranporth AFC" loading="lazy"><div class="txt"><div class="tag">Youth</div><h3>NexGen @ Perranporth AFC</h3><p class="meta">Development sessions for young players who want to take the next step.</p></div></a>
+  <a class="post" href="/under-7s/"><img src="{ph(20)}" alt="Youth football at Perranporth" loading="lazy"><div class="txt"><div class="tag">Youth</div><h3>Supersonics and Patches the Giraffe</h3><p class="meta">Our Under 9s raise awareness of NF1 on the back of every shirt.</p></div></a>
+</div>''') + section(f'''<div class="head"><div><div class="eyebrow">Saturday football</div><h2>Our senior sides</h2></div></div>
+<div class="seniors">
+  <a class="snr" href="/reserves/"><img src="/assets/champions.jpg" style="object-position:center 30%" alt="First Team" loading="lazy"><div><small>St Piran's League Div 1 West</small><b>First Team</b><span class="pill">5th · played 3, won 3</span></div></a>
+  <a class="snr" href="/second-team/"><img src="{ph(18)}" alt="Second Team" loading="lazy"><div><small>St Piran's League Div 3 West</small><b>Second Team</b><span class="pill">Last result: St. Keverne 0–5 Perranporth</span></div></a>
+</div>''', 'cream') + section('''<div class="head"><div><div class="eyebrow">Get involved</div><h2>There's a place for you here</h2></div></div>
+<div class="involve">
+<a href="/contact/"><span>⚽</span><b>Play</b><p>Men's football, and youth teams from Under 7s.</p></a>
+<a href="/contact/"><span>📋</span><b>Coach</b><p>Help run a youth team. We'll support your badges and DBS.</p></a>
+<a href="/personnel/"><span>🍺</span><b>Volunteer</b><p>Bar shifts, matchdays, pitch days and events.</p></a>
+<a href="/contact/"><span>🤝</span><b>Sponsor</b><p>Put your business on a shirt, a board or a team.</p></a>
+</div>''') + section(''.join(['<div class="strip">'] + [f'<a href="/gallery/"><img src="{ph(i)}" alt="Club photo" loading="lazy"></a>' for i in (1,5,11,14,17,21)] + ['</div><div class="center"><a class="more" href="/gallery/">See the gallery</a></div>']), 'tight') + section(f'''<div class="head"><div><div class="eyebrow">Thank you</div><h2>Our sponsors</h2></div><a class="more" href="/contact/">Sponsor the club</a></div>
+<div class="sponsors"><a class="sp" href="https://oakley-builders.co.uk/"><img src="{UP}2025/03/Oakley-Builders-Contractors-SW-Ltd-Logo-scaled.webp" alt="Oakley Builders" loading="lazy"></a><a class="sp txt" href="/hall-of-fame/">Perran Signs</a></div>''', 'cream')
 page('/', 'Home', home)
 
 # ---------- FIRST TEAM ----------
@@ -347,8 +358,6 @@ page('/hall-of-fame/', 'Hall of Fame', section(f'''<div class="two"><div class="
   hero=('Since 2024', 'Hall of Fame', 'Celebrating the people who built the club.'))
 
 # ---------- GALLERY ----------
-G1 = ['70582420_10219515113613073_6642002241332969472_n-1','69637819_10219515065411868_2243722629468913664_n-1','69676177_10219515061651774_7246362594385068032_n-1','69874110_10219515056211638_3747135820734136320_n-1','69468187_10219515064211838_3503282047412076544_n-1','69390717_10219515112333041_2398330684641902592_n-1','69537016_10219515055491620_7206192697273483264_n','69338068_10219515066571897_3740765619729989632_n','69300642_10219515057771677_370408918888742912_n-1','69407773_10219515056691650_5926429379507781632_n-1']
-G2 = ['67783529_10219362015585718_6590256045854031872_o','67786298_10219362628081030_5648080245635416064_o','67793672_10219362093027654_8096498911897714688_o','67969892_10219362036546242_6270541467773566976_o','68326786_10219362018385788_6902948129067237376_o','68510102_10219362251351612_8010052851000672256_o','68540399_10219362437036254_8769404460502876160_o','68616021_10219362200470340_5721697952183877632_o','68857130_10219362484077430_8994041433451134976_o','69273760_10219362501237859_6827712714496802816_o','67894826_10219361839261310_6797241802727358464_o','67821271_10219361847381513_7135322240786104320_o']
 def gal(title, files):
     imgs = ''.join(f'<a href="{UP}2020/08/{f}.jpg" class="gi"><img src="{UP}2020/08/{f}.jpg" alt="{E(title)}" loading="lazy"></a>' for f in files)
     return f'<h2>{E(title)}</h2><div class="gallery">{imgs}</div>'
@@ -366,7 +375,7 @@ page('/the-thirsty-pilchard/', 'The Thirsty Pilchard', section('<div class="narr
 # ---------- assets ----------
 os.makedirs(os.path.join(OUT, 'assets'), exist_ok=True)
 src = os.path.dirname(os.path.abspath(__file__))
-for f in ('style.css', 'site.js', 'crest.jpg'):
+for f in ('style.css', 'site.js', 'crest.jpg', 'cup-winners.jpg', 'champions.jpg', 'ground.jpg'):
     shutil.copy(os.path.join(src, f), os.path.join(OUT, 'assets', f))
 with open(os.path.join(OUT, 'robots.txt'), 'w') as f:
     f.write('User-agent: *\nDisallow: /\n')
