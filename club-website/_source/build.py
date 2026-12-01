@@ -341,7 +341,7 @@ TEAMS = [('First Team',['Adam Turner']),('Second Team',['Martin Jeffers','Warren
  ('Under 14s Thunder',['Dan Tommasi (Manager)']),('Under 12s Timberwolves',['Donovan Hodgkin (Manager)','Guy Bonham (Coach)']),
  ('Under 11s Predators',['Craig Shorter (Manager)','Donovan Hodgkin (Assistant Manager)']),('Under 9s Supersonics',['Philip Vowell (Manager)']),
  ('Under 7s',['Dan Tommasi','Harry Tommasi','James Howes']),('NexGen @ Perranporth',['Ross Maynard'])]
-OTHER = [('General Committee',['Jamie Richards','Gary Andrew','Craig Shorter','George Parkes','Gemma Tommasi','Adam Turner','Jordan Myatt','Dan Gilbert','Gavin Counter','Jackie Mather','Glenn Mather','Lucy Johnson','Marcus Jones','Martin Jeffers','Donovan Hodgkin','Warren Sarjantson']),
+OTHER = [('General Committee',['Jamie Richards','Gary Andrew','Craig Shorter','George Parkes','Gemma Tommasi','Adam Turner','Dan Gilbert','Gavin Counter','Jackie Mather','Glenn Mather','Lucy Johnson','Marcus Jones','Martin Jeffers','Donovan Hodgkin','Warren Sarjantson']),
  ('Bar Staff',['Dan Tommasi','Gemma Tommasi','Sam Harper','Lucy Johnson','Marcus Jones','Gavin Counter']),('Groundsman',['Gary Andrew']),
  ('Club Assistant Referee',['Jamie Richards']),('Website and Social Media',['Dan Tommasi','Gemma Tommasi','Jamie Richards'])]
 page('/personnel/', 'Personnel', section(f'<h2>Club officers</h2>{people(PERS)}<h2>Team management</h2>{people(TEAMS)}<h2>Committee and volunteers</h2>{people(OTHER)}'),
